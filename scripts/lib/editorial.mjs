@@ -13,6 +13,50 @@ export const HUMAN_LED_TYPES = new Set(['Opinion', 'Essay', 'Ideas', 'Review']);
 export const REQUIRED_CHECKS = ['Acquire editorial visual', 'Build Nuvellum', 'Security checks', 'CodeQL', 'Editorial duplicate guard'];
 export const HOLD_LABELS = new Set(['hold', 'do-not-publish', 'needs-human']);
 
+// --- The narrow human-only set -------------------------------------------------
+// A sensitive story that passed the independent verification pass may publish
+// automatically. These three families never do: allegations of wrongdoing against a
+// named private individual, a death or a court proceeding, and anything naming a
+// minor. The newsroom engine parks them and sets humanReview; this module checks the
+// article text again so a missed model flag cannot publish one of them.
+// Deliberately over-inclusive: a false positive parks a story for a person, while a
+// false negative would publish an allegation, a death or a minor without one.
+const LEGAL_DEATH = /\b(died|dead|deaths?|death toll|killed|killing|fatal\w*|body (?:was )?found|autops\w*|suicide|obituar\w*)\b/i;
+const LEGAL_COURT = /\b(court (?:case|hearing|ruling|filing|order|battle|proceeding)|in court|appeared in court|trial|jury|judge|verdict|sentenc\w*|indict\w*|lawsuit|sued|prosecutor\w*|prosecution|arraign\w*|plea (?:deal|agreement)|testif\w*|testimony|subpoena|injunction|extradition)\b/i;
+const LEGAL_MINOR = /\b(minors?|juvenile|under-?18|child (?:victim|abuse|pornograph\w*)|(?:1[0-7]|[1-9])[- ]year[- ]old|(?:1[0-7]|[1-9]) years? old|school(?:girl|boy|pupil)s?)\b/i;
+const LEGAL_ALLEGATION = /\b(accused|accuses|alleged|alleging|allegations?|charged with|investigated (?:for|over)|sued (?:for|by)|raped|assaulted|molested|abused|harassed|defrauded|embezzl\w*|stalked|threatened|blackmailed)\b/i;
+const PERSON_NAME = /\b([A-Z][a-z][a-z'’.\-]+)\s+(?:[A-Z]\.\s+)?([A-Z][a-z][a-z'’.\-]+)\b/g;
+const PUBLIC_ROLE = /\b(President|Prime Minister|Minister|Chancellor|Senator|Governor|Mayor|Judge|Justice|General|Colonel|Admiral|Sheriff|Chief|Commissioner|Secretary|Spokesperson|Spokesman|Spokeswoman|CEO|Chair|Chairman|Director|Coach|Professor|Doctor|Dr|King|Queen|Prince|Princess|Pope|Imam|Rabbi|Bishop|Captain|Officer|Ambassador|MP|Congressman|Congresswoman)\b/;
+const NOT_A_PERSON = new Set(['New', 'Los', 'Las', 'San', 'Santa', 'Saint', 'Hong', 'United', 'Wall', 'Silicon', 'North', 'South', 'East', 'West', 'Middle', 'Saudi', 'Tel', 'Cape', 'Grand', 'Port', 'World', 'National', 'Federal', 'European', 'African', 'Asian', 'American', 'British', 'Daily', 'Times', 'Post', 'Guardian', 'Financial', 'Associated', 'Press', 'Apple', 'Meta', 'Google', 'Microsoft', 'Amazon', 'Tesla', 'OpenAI', 'Netflix', 'Disney', 'Paramount']);
+
+/**
+ * Reasons a story belongs to the narrow human-only legal-risk set. Empty when it does not.
+ * @param {object} data parsed frontmatter
+ * @param {string} body article body (title and dek are read from data)
+ * @returns {string[]}
+ */
+export function legalRiskReasons(data, body) {
+  // A death, a court proceeding or a minor is judged on the headline and standfirst: the
+  // story has to be about it, not mention it in passing. The allegation rule is judged
+  // sentence by sentence across the whole article.
+  const headline = [data?.title, data?.dek].map((v) => String(v || '')).join(' ');
+  const text = [headline, body].map((v) => String(v || '')).join(' ');
+  if (!text.trim()) return [];
+  if (LEGAL_MINOR.test(headline)) return ['names a minor or a person under 18'];
+  if (LEGAL_DEATH.test(headline)) return ['reports a death'];
+  if (LEGAL_COURT.test(headline)) return ['reports a court or legal proceeding'];
+  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+    if (!LEGAL_ALLEGATION.test(sentence)) continue;
+    for (const match of sentence.matchAll(PERSON_NAME)) {
+      const [whole, first, last] = match;
+      if (NOT_A_PERSON.has(first) || NOT_A_PERSON.has(last)) continue;
+      if (PUBLIC_ROLE.test(sentence.slice(Math.max(0, match.index - 40), match.index))) continue;
+      return [`allegation of wrongdoing against a named individual (${first} ${last})`];
+    }
+  }
+  return [];
+}
+
 export const ARTICLE_PATH_RE = /^src\/content\/articles\/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
 export const AI_ART_PATH_RE = /^public\/generated\/ai\/([a-z0-9]+(?:-[a-z0-9]+)*)\.svg$/;
 export const PHOTO_PATH_RE = /^public\/uploads\/articles\/([a-z0-9]+(?:-[a-z0-9]+)*)\.(?:jpe?g|png|webp)$/i;
@@ -149,15 +193,17 @@ export function evaluatePublication({ pr, repo, files, article, runs }) {
     } else if (data.risk === 'sensitive') {
       if (data.verification !== 'cleared') fail(`sensitive story verification is "${data.verification ?? 'missing'}", not "cleared"`);
       if (String(data.reviewedBy || '').trim() !== VERIFICATION_REVIEWER) fail(`sensitive story reviewedBy is not "${VERIFICATION_REVIEWER}"`);
-      // A model verifying against the source is not independent corroboration.
-      // Hold for a human editor instead of allowing a purely automatic merge.
-      fail('sensitive reporting requires human editorial approval; automatic merge is disabled');
+      // A sensitive story that passed the independent verification pass publishes
+      // automatically. The narrow legal-risk set below is the only human stop.
     } else {
       fail(`risk is "${data.risk ?? 'missing'}"`);
     }
 
     const text = String(article);
     const body = text.slice(text.indexOf('\n---', 3) + 4);
+    // Human stops that no model verdict can override.
+    if (String(data.humanReview || '').trim()) fail(`parked for human review: ${data.humanReview}`);
+    for (const reason of legalRiskReasons(data, body)) fail(`legal-risk hold: ${reason}`);
     const hasAiArt = (files || []).some(f => AI_ART_PATH_RE.test(f.filename));
     const hasPhoto = (files || []).some(f => PHOTO_PATH_RE.test(f.filename));
     if (hasPhoto && slug) {

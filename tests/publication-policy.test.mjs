@@ -55,13 +55,36 @@ test('low-risk: blocked when status is review', () => no(input({ fields: { statu
 test('low-risk: blocked if a verification ran and did not clear', () => no(input({ fields: { verification: 'uncertain' } }), /verification/));
 
 // ---- Sensitive ---------------------------------------------------------
-test('sensitive: pipeline clearance alone is not human approval; hold automated merge', () => no(input({ fields: sensitiveCleared }), /human editorial approval/));
+test('sensitive: a verified sensitive story publishes automatically', () => ok(input({ fields: sensitiveCleared })));
 test('sensitive: blocked when verification failed', () => no(input({ fields: { ...sensitiveCleared, verification: 'failed' } }), /verification/));
 test('sensitive: blocked when verification uncertain', () => no(input({ fields: { ...sensitiveCleared, verification: 'uncertain' } }), /verification/));
 test('sensitive: blocked when verification missing', () => no(input({ fields: { risk: 'sensitive', reviewedBy: VERIFICATION_REVIEWER } }), /verification/));
 test('sensitive: blocked when reviewer is not the verification pipeline', () => no(input({ fields: { ...sensitiveCleared, reviewedBy: 'Someone' } }), /reviewedBy/));
 test('sensitive: blocked when status is still review', () => no(input({ fields: { ...sensitiveCleared, status: 'review' } }), /status/));
 test('unknown risk is blocked', () => no(input({ fields: { risk: undefined } }), /risk/));
+
+// ---- The narrow legal-risk set -----------------------------------------
+const LEGAL_BODY = (sentence) => `---\ntitle: "A new story"\ndek: "${sentence}"\nsection: "World"\ntype: "News"\nstatus: "published"\norigin: "automation"\nrisk: "sensitive"\neditorialReview: "passed"\nverification: "cleared"\nreviewedBy: "${VERIFICATION_REVIEWER}"\nregions: ["north-america"]\ncountries: ["United States"]\nsourceUrls: ["https://example.com/a"]\nsourceNote: "Prepared from Example News reporting."\nimage: "/generated/ai/a-new-story.svg"\n---\n\n${BODY}\n\n${sentence}\n`;
+
+test('legal risk: a death keeps a verified sensitive story parked for a person', () =>
+  no(input({ article: LEGAL_BODY('The driver died at the scene, police said.') }), /legal-risk hold: reports a death/));
+test('legal risk: a court proceeding is parked', () =>
+  no(input({ article: LEGAL_BODY('The case is now before a federal court hearing in Ohio.') }), /legal-risk hold: reports a court/));
+test('legal risk: naming a minor is parked', () =>
+  no(input({ article: LEGAL_BODY('The school said the 15-year-old was not injured.') }), /legal-risk hold: names a minor/));
+test('legal risk: an allegation against a named private individual is parked', () =>
+  no(input({ article: LEGAL_BODY('The filing alleges that Marcus Webb defrauded investors for years.') }), /legal-risk hold: allegation of wrongdoing/));
+test('legal risk: the engine can also park a story by field', () =>
+  no(input({ fields: { ...sensitiveCleared, humanReview: 'reports a death' } }), /parked for human review/));
+test('legal risk: an official role does not turn a public statement into a named-individual hold', () =>
+  ok(input({ article: LEGAL_BODY('President Marisol Duarte denied that her government hid the report.') })));
+test('legal risk: a story about a basketball court is not a legal proceeding', () =>
+  ok(input({ article: LEGAL_BODY('She returned to the court after the injury and scored 24 points.') })));
+test('legal risk: a death mentioned in passing does not park a story', () => {
+  const passing = LEGAL_BODY('A breakdown of creative playthrough ideas.')
+    .replace('The reporting describes a measured development', 'A death in the game changes the run. The reporting describes a measured development');
+  ok(input({ article: passing }));
+});
 
 // ---- Checks ------------------------------------------------------------
 test('blocked while a required check is still running', () => {

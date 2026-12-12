@@ -157,7 +157,7 @@ for (const [i, pr] of candidates.entries()) {
     // Explicit editorial/safety blocks need a person, not repeated automatic
     // retries. Mark them so observability excludes them from the stuck queue.
     const humanReviewRequired = result.reasons.some(reason =>
-      /sensitive reporting requires human editorial approval|sensitive story verification|reviewedBy is not|status is "review"|editorialReview is|human-led formats|reclassification required|required check .* (?:concluded failure|has not run)/i.test(reason)
+      /legal-risk hold|parked for human review|sensitive story verification|reviewedBy is not|status is "review"|editorialReview is|human-led formats|reclassification required|required check .* (?:concluded failure|has not run)/i.test(reason)
     );
     if (!dryRun && humanReviewRequired && !(pr.labels || []).some(l => HOLD_LABELS.has(String(l.name || l).toLowerCase()))) {
       try {

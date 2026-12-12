@@ -48,7 +48,7 @@ test('auto-publish flags articles requiring human judgement instead of calling t
   const publisher = readFileSync('scripts/auto-publish.mjs', 'utf8');
   assert.match(publisher, /name: 'needs-human'/);
   assert.match(publisher, /human editorial review or correction/);
-  assert.match(publisher, /sensitive reporting requires human editorial approval/);
+  assert.match(publisher, /legal-risk hold\|parked for human review/);
   assert.match(publisher, /required check \..*concluded failure\|has not run/);
 });
 

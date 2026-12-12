@@ -1,7 +1,10 @@
 import datetime as dt
 import importlib.util
+import io
+import os
 from pathlib import Path
 import unittest
+from unittest import mock
 
 SPEC = importlib.util.spec_from_file_location("newsroom_engine", Path(__file__).parents[1] / "scripts" / "newsroom-engine.py")
 engine = importlib.util.module_from_spec(SPEC)
@@ -124,11 +127,190 @@ class NewsroomMigrationTests(unittest.TestCase):
 
     @staticmethod
     def valid_draft():
-        sentence = "NASA published research findings based on observations and described the methods used in the study. "
-        return {"title": "NASA reports findings from scientific research", "dek": "NASA has reported scientific findings from new observations.",
-                "section": "Science", "type": "News", "risk": "low",
-                "tags": ["NASA", "research"], "countries": [], "regions": [],
-                "bodyMarkdown": "## Context\n" + sentence * 7 + "\n\n## Findings\n" + sentence * 8}
+        return valid_draft()
+
+
+SENTENCE = "NASA published research findings based on observations and described the methods used in the study. "
+
+
+def valid_draft():
+    return {"title": "NASA reports findings from scientific research",
+            "dek": "NASA has reported scientific findings from new observations.",
+            "section": "Science", "type": "News", "risk": "low",
+            "tags": ["NASA", "research"], "countries": [], "regions": [],
+            "bodyMarkdown": "## Context\n" + SENTENCE * 7 + "\n\n## Findings\n" + SENTENCE * 8}
+
+
+class SensitiveVerdictTests(unittest.TestCase):
+    """The verifier's real verdict is written through, and the narrow legal-risk set still stops."""
+
+    def test_cleared_sensitive_story_is_written_as_cleared(self):
+        article = engine.validate_draft(valid_draft(), {"title": "Police arrest suspect after fatal attack"}, "")
+        self.assertEqual(article["risk"], "sensitive")
+        slug, md = engine.frontmatter(article, {"link": "https://bbc.com/x", "outlet": "BBC"},
+                                      published=True, verification="cleared")
+        self.assertIn('verification: "cleared"', md)
+        self.assertIn('reviewedBy: "Nuvellum Verification Pipeline"', md)
+        self.assertIn('status: "published"', md)
+        self.assertNotIn("humanReview", md)
+
+    def test_parked_story_keeps_its_reason(self):
+        article = engine.validate_draft(valid_draft(), {"title": "Police arrest suspect after fatal attack"}, "")
+        _, md = engine.frontmatter(article, {"link": "https://bbc.com/x", "outlet": "BBC"},
+                                   published=False, verification="uncertain", human_review="reports a death")
+        self.assertIn('verification: "uncertain"', md)
+        self.assertIn('status: "review"', md)
+        self.assertIn('reviewedBy: ""', md)
+        self.assertIn('humanReview: "reports a death"', md)
+
+    def test_low_risk_story_writes_no_verification_fields(self):
+        article = engine.validate_draft(valid_draft(), {"title": "NASA research changes"}, "")
+        _, md = engine.frontmatter(article, {"link": "https://nasa.gov/a", "outlet": "NASA"}, published=True)
+        self.assertNotIn("verification:", md)
+        self.assertIn('status: "published"', md)
+
+
+class LegalRiskHoldTests(unittest.TestCase):
+    def test_legal_risk_set_is_detected(self):
+        cases = {
+            "The driver died at the scene.": "death",
+            "The case returns to a federal court hearing next week.": "court",
+            "The school said the 15-year-old was treated for injuries.": "minor",
+        }
+        for headline, expected in cases.items():
+            with self.subTest(headline=headline):
+                reason = engine.legal_risk_hold({"title": headline, "dek": "Summary", "body": ""})
+                self.assertIn(expected, reason)
+        # An accusation against a named private individual can sit anywhere in the article.
+        self.assertIn("allegation", engine.legal_risk_hold(
+            {"title": "Report", "dek": "Summary", "body": "The filing alleges that Marcus Webb defrauded investors."}))
+
+    def test_a_death_mentioned_in_passing_does_not_park_a_story(self):
+        self.assertEqual(engine.legal_risk_hold(
+            {"title": "Fallout 4 players share eight self-imposed rules",
+             "dek": "A breakdown of creative playthrough concepts.",
+             "body": "Players describe how a death in the game changes the run."}), "")
+
+    def test_ordinary_stories_are_not_parked(self):
+        for headline in (
+            "She returned to the court after the injury and scored 24 points.",
+            "President Marisol Duarte denied that her government hid the report.",
+            "The company reported revenue growth of 12 percent.",
+        ):
+            with self.subTest(headline=headline):
+                self.assertEqual(engine.legal_risk_hold({"title": headline, "dek": "Summary", "body": ""}), "")
+
+
+class RiskTermTests(unittest.TestCase):
+    """The deterministic net covers five families and leaves the rest to the model."""
+
+    def test_narrowed_terms_do_not_escalate_ordinary_headlines(self):
+        for headline in (
+            "Company president steps down after a decade",
+            "Minister calls for calm as ferry strike ends",
+            "Ten films to watch on streaming this weekend",
+            "Apple charged me twice for the same app",
+        ):
+            with self.subTest(headline=headline):
+                self.assertFalse(engine.risk_escalation(headline))
+
+    def test_a_single_risk_word_in_the_dek_is_not_enough(self):
+        self.assertFalse(engine.risk_escalation("Awards season turns nasty", "Talk of category fraud grows."))
+        self.assertTrue(engine.risk_escalation("Awards season turns nasty", "A lawsuit and a fraud allegation follow."))
+
+    def test_narrowed_terms_still_escalate_the_real_families(self):
+        for headline in (
+            "Election officials certify the result",
+            "Airstrikes hit the northern border",
+            "Man charged with fraud after indictment",
+            "Floods kill at least twelve people",
+        ):
+            with self.subTest(headline=headline):
+                self.assertTrue(engine.risk_escalation(headline))
+
+
+class RunQuotaTests(unittest.TestCase):
+    """One run works more than one candidate, and the Gemini budget still stops it."""
+
+    def run_engine(self, candidates, *, max_submissions=3, draft=None, verdict=None, write=True):
+        written = []
+
+        def fake_write(slug, markdown, candidate, token):
+            written.append((slug, markdown))
+            return "incoming/" + slug
+
+        patches = [
+            mock.patch.object(engine, "collect_feeds", return_value=([], [])),
+            mock.patch.object(engine, "select_candidates", side_effect=lambda items, n: candidates[:n]),
+            mock.patch.object(engine, "index_and_prs", return_value=(set(), [])),
+            mock.patch.object(engine, "duplicate_check", return_value=False),
+            mock.patch.object(engine, "request", return_value="<html></html>"),
+            mock.patch.object(engine, "source_text", return_value="word " * 300),
+            mock.patch.object(engine, "draft_story", side_effect=lambda c, s, k: dict(draft or valid_draft())),
+            mock.patch.object(engine, "review_story", return_value={}),
+            mock.patch.object(engine, "verify_sensitive", return_value=verdict or {"publishable": True, "issues": [], "risk_score": 5}),
+            mock.patch.object(engine, "local_repository_gate", return_value=None),
+            mock.patch.object(engine, "github_write", side_effect=fake_write),
+        ]
+        env = {"GOOGLE_GEMINI_API_KEY": "test", "NUVELLUM_USE_DEPLOY_KEY": "on",
+               "NUVELLUM_ALLOW_AUTOPUBLISH": "on"}
+        out = io.StringIO()
+        for p in patches:
+            p.start()
+        try:
+            with mock.patch.dict(os.environ, env, clear=False), mock.patch("sys.stdout", out):
+                code = engine.main(["--write", "--max-candidates", "6", "--max-submissions", str(max_submissions)])
+        finally:
+            for p in patches:
+                p.stop()
+        return code, out.getvalue(), written
+
+    @staticmethod
+    def candidates(n=4):
+        return [{"title": f"NASA research update number {i}", "link": f"https://nasa.gov/news/{i}",
+                 "summary": "Summary", "outlet": "NASA", "section": "Science", "timestamp": 1_777_000_000 - i}
+                for i in range(n)]
+
+    def test_one_run_submits_several_stories(self):
+        code, out, written = self.run_engine(self.candidates(4), max_submissions=3)
+        self.assertEqual(code, 0)
+        self.assertEqual(len(written), 3, out)
+        self.assertIn('"stage": "submitted"', out)
+
+    def test_max_submissions_one_restores_the_single_story_run(self):
+        _, _, written = self.run_engine(self.candidates(4), max_submissions=1)
+        self.assertEqual(len(written), 1)
+
+    def test_quota_stops_at_the_configured_number(self):
+        _, out, written = self.run_engine(self.candidates(5), max_submissions=2)
+        self.assertEqual(len(written), 2)
+        self.assertIn("run_quota_reached", out)
+
+    def test_a_legal_risk_story_is_still_submitted_but_parked(self):
+        draft = valid_draft()
+        draft["title"] = "Driver died at the scene, police say"
+        _, out, written = self.run_engine(
+            [{"title": "Police arrest suspect after fatal attack", "link": "https://bbc.com/x",
+              "summary": "Summary", "outlet": "BBC", "section": "Crime", "timestamp": 1_777_000_000}],
+            max_submissions=1, draft=draft)
+        self.assertEqual(len(written), 1)
+        slug, markdown = written[0]
+        self.assertIn('status: "review"', markdown)
+        self.assertIn('verification: "uncertain"', markdown)
+        self.assertIn("humanReview:", markdown)
+        self.assertIn("legal_risk_hold", out)
+
+    def test_a_verified_sensitive_story_reaches_the_publish_path(self):
+        _, out, written = self.run_engine(
+            [{"title": "Police arrest suspect in election fraud inquiry", "link": "https://bbc.com/x",
+              "summary": "Summary", "outlet": "BBC", "section": "Crime", "timestamp": 1_777_000_000}],
+            max_submissions=1)
+        self.assertEqual(len(written), 1)
+        _, markdown = written[0]
+        self.assertIn('status: "published"', markdown)
+        self.assertIn('verification: "cleared"', markdown)
+        self.assertIn('reviewedBy: "Nuvellum Verification Pipeline"', markdown)
+        self.assertNotIn("legal_risk_hold", out)
 
 
 if __name__ == "__main__":

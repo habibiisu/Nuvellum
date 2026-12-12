@@ -10,3 +10,7 @@ n8n/raw/
 *.raw.json
 .env.*
 !.env.example
+
+# Python bytecode from the newsroom engine tests
+__pycache__/
+*.pyc
