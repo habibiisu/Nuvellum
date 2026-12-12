@@ -160,6 +160,11 @@
       "permanent": true
     },
     {
+      "source": "/article/taiwan-creative-content-fest-opens-with-focus-on-intellectual-property-and-artificial-inte",
+      "destination": "/article/taiwan-creative-content-fest-intellectual-property-and-artificial-intelligence",
+      "permanent": true
+    },
+    {
       "source": "/article.html",
       "destination": "/latest",
       "permanent": true
