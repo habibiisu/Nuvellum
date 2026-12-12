@@ -58,6 +58,30 @@ Failed or uncertain stories never publish, and this is enforced in two places:
 
 Sensitive coverage includes politics and elections, armed conflict, crime accusations, deaths or serious harm, security/privacy incidents, lawsuits, and serious legal or reputational claims.
 
+### The human stop
+
+A sensitive story that passed the verification pass publishes automatically, exactly like a low-risk one. Three narrow families still wait for a person, whatever the models say:
+
+- allegations of wrongdoing against a named private individual;
+- a death or a court proceeding;
+- anything naming a minor.
+
+`scripts/newsroom-engine.py` checks the headline and standfirst for a death, a court proceeding or a minor, and every sentence for an allegation against a named individual, then writes `humanReview: "<reason>"` with `status: "review"` and `verification: "uncertain"`. The gate repeats the same check on the article text (`legalRiskReasons` in `scripts/lib/editorial.mjs`), so a missed model flag cannot publish one of these. Those PRs carry `needs-human` and are listed in the holds report below.
+
+The deterministic escalation that marks a story sensitive in the first place is narrow too: politics and elections, armed conflict, crime, legal allegations and serious harm, matched in the headline, or by two distinct terms in the standfirst. Everything else is left to the review and verification passes. Measured on 528 live feed items, the previous list escalated 23% of them; this one escalates 12%.
+
+## The GitHub Actions newsroom
+
+`scripts/newsroom-engine.py` runs from `.github/workflows/newsroom-migration.yml` (cron `2,17,32,47 * * * *`, every 15 minutes) as an alternative to n8n. Without `--write` it never touches GitHub.
+
+- One run submits up to `--max-submissions` stories (default 3) from up to `--max-candidates` candidates (default 6), inside the per-run Gemini request budget. A run that exhausts the budget stops cleanly and reports `gemini_budget_exhausted`.
+- GitHub's scheduler is best-effort. Measured 2026-11-08 to 2026-12-12, this workflow ran two or three times a day whatever its cron asked for, and every other scheduled workflow in the repository behaved the same way, so the cadence is a platform limit rather than a cron bug. The workflow keeps the cron and also accepts `workflow_dispatch` with `mode: production`, which runs the same production path (`--write`, auto-publish, kill switch honoured). An external scheduler can drive that mode when GitHub drops runs.
+- The publication gate still merges at most one story per 12 minutes and at most 72 a day, so a multi-story run does not burst past the Vercel build budget.
+
+## Holds report
+
+`scripts/newsroom-holds.mjs` runs in the observability workflow and refreshes one issue, **"Newsroom: waiting on a human"** (label `ops-report`), with every open `incoming/**` PR that is parked, why, and what to do with it. It pings the owner at most once a day. Held PRs are never merged and never closed by the gate, so this list is what keeps them from rotting silently.
+
 Articles published before these fields existed are unaffected. The new rules only restrict values that are present, and the gate only acts on new PRs.
 
 ## Rollout and kill switch

@@ -1,5 +1,5 @@
 ---
-title: "veteran gaming executives discuss industry shifts, education, and ai tools"
+title: "Veteran gaming executives discuss industry shifts, education, and AI tools"
 dek: "Industry veterans Bing Gordon and Danny Bilson share insights on game education, the adoption of Hollywood project-based models, and the rise of artificial intelligence in development."
 section: "Gaming"
 type: "News"

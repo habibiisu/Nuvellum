@@ -47,6 +47,7 @@ n8n drafts, reviews and verifies a story, then commits it to `incoming/<slug>-<h
 
 - **Low risk:** `editorialReview: "passed"`.
 - **Sensitive:** also `verification: "cleared"` and `reviewedBy: "Nuvellum Verification Pipeline"`.
+- **Never automatic:** allegations of wrongdoing against a named private individual, a death or a court proceeding, and anything naming a minor. Those park for Sam and are listed in the holds issue.
 - The PR adds exactly one new article, plus its own AI art.
 - The quality rules pass.
 - Every required check is green on the exact head SHA.

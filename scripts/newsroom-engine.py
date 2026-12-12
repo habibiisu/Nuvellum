@@ -65,9 +65,71 @@ REGIONS = {"north-america", "latin-america-caribbean", "europe-central-asia", "m
 BLOCKED_PATH = re.compile(r"/(?:video|watch|liveblog|live-updates|podcast|audio|gallery|in-pictures|pictures|photos|slideshow|newsletter|quiz)(?:/|-)", re.I)
 BLOCKED_TITLE = re.compile(r"^(?:live|watch|video|listen|podcast|gallery|photos?|quiz)\b|\blive(?: blog| updates|:)\b|\bas it happened\b", re.I)
 COMMENTARY = re.compile(r"\b(opinion|editorial|review|best of|buyers? guide|gift guide|ranking|listicle)\b", re.I)
-RISK_TERMS = re.compile(r"\b(election\w*|candidate\w*|politic\w*|minister\w*|president\w*|parliament\w*|war|missile|attack\w*|"
-                        r"fatal|kill(?:ed|ing)?|died|deaths?|injur\w*|lawsuit|court|arrest\w*|charged|accused|"
-                        r"allegation|rape|sex abuse|data breach|privacy breach|terror|hostage|crime)\b", re.I)
+# Deterministic escalation on top of the model's own risk label. Deliberately narrow:
+# politics and elections, armed conflict, crime, legal allegations and serious harm.
+# The previous list also escalated on "president", "minister", "attack", "court", "crime",
+# "charged" and "fraud", which tripped about a quarter of live feed items and starved the
+# publication gate for no editorial gain. Everything outside these five families is left
+# to the review and verification passes, which judge every story against its own source.
+RISK_TERMS = re.compile(
+    r"\b(elections?|electoral|ballots?|referend(?:um|a)|voter fraud|impeach\w*|parliament\w*|coup|"
+    r"war|warfare|airstrikes?|missiles?|drone attack|invasion|ceasefire|troops|militants?|insurgen\w*|"
+    r"terror\w*|hostages?|bombing|shelling|"
+    r"murder\w*|homicide|manslaughter|shooting|stabbed|assault\w*|arrest\w*|indict\w*|convicted|sentenced|"
+    r"plea deal|lawsuit|sued|allegations?|misconduct|corruption|bribery|"
+    r"sexual (?:abuse|assault|harassment)|rape|"
+    r"died|deaths?|kill(?:ed|s|ing)?|fatal\w*|casualt\w*|data breach|ransomware|cyberattack)\b", re.I)
+
+
+def risk_escalation(headline, dek=""):
+    """True when a headline is about one of the five families, or two show up in the dek.
+
+    A single word in a standfirst is not enough: "category fraud" in an awards piece or
+    "war" in a game title is not sensitive reporting, and the review and verification
+    passes already judge those stories on their source.
+    """
+    if RISK_TERMS.search(headline or ""):
+        return True
+    return len({m.group(0).lower() for m in RISK_TERMS.finditer(dek or "")}) >= 2
+
+
+# The narrow set that always needs a person, even after a clean verification pass:
+# allegations of wrongdoing against a named private individual, a death or a court
+# proceeding, and anything naming a minor. Checked deterministically on the finished
+# article here, and again by the publication gate (scripts/lib/editorial.mjs), so a
+# missed model flag cannot publish one of these.
+LEGAL_DEATH = re.compile(
+    r"\b(died|dead|deaths?|death toll|killed|killing|fatal\w*|body (?:was )?found|"
+    r"autops\w*|suicide|obituar\w*)\b", re.I)
+LEGAL_COURT = re.compile(
+    r"\b(court (?:case|hearing|ruling|filing|order|battle|proceeding)|in court|"
+    r"appeared in court|trial|jury|judge|verdict|sentenc\w*|indict\w*|lawsuit|sued|"
+    r"prosecutor\w*|prosecution|arraign\w*|plea (?:deal|agreement)|testif\w*|testimony|"
+    r"subpoena|injunction|extradition)\b", re.I)
+LEGAL_MINOR = re.compile(
+    r"\b(minors?|juvenile|under-?18|child (?:victim|abuse|pornograph\w*)|"
+    r"(?:1[0-7]|[1-9])[- ]year[- ]old|(?:1[0-7]|[1-9]) years? old|school(?:girl|boy|pupil)s?)\b",
+    re.I)
+LEGAL_ALLEGATION = re.compile(
+    r"\b(accused|accuses|alleged|alleging|allegations?|charged with|investigated (?:for|over)|"
+    r"sued (?:for|by)|raped|assaulted|molested|abused|harassed|defrauded|embezzl\w*|"
+    r"stalked|threatened|blackmailed)\b", re.I)
+PERSON_NAME = re.compile(r"\b([A-Z][a-z][a-z'\u2019.-]+)\s+(?:[A-Z]\.\s+)?([A-Z][a-z][a-z'\u2019.-]+)\b")
+PUBLIC_ROLE = re.compile(
+    r"\b(President|Prime Minister|Minister|Chancellor|Senator|Governor|Mayor|Judge|Justice|"
+    r"General|Colonel|Admiral|Sheriff|Chief|Commissioner|Secretary|Spokesperson|Spokesman|"
+    r"Spokeswoman|CEO|Chair|Chairman|Director|Coach|Professor|Doctor|Dr|King|Queen|Prince|"
+    r"Princess|Pope|Imam|Rabbi|Bishop|Captain|Officer|Ambassador|MP|Congressman|"
+    r"Congresswoman)\b")
+# Place and organisation words that the name pattern would otherwise read as a person.
+NOT_A_PERSON = {
+    "New", "Los", "Las", "San", "Santa", "Saint", "Hong", "United", "Wall", "Silicon",
+    "North", "South", "East", "West", "Middle", "Saudi", "Tel", "Cape", "Grand", "Port",
+    "World", "National", "Federal", "European", "African", "Asian", "American", "British",
+    "Daily", "Times", "Post", "Guardian", "Financial", "Associated", "Press", "Apple", "Meta",
+    "Google", "Microsoft", "Amazon", "Tesla", "OpenAI", "Netflix", "Disney", "Paramount",
+}
+VERIFICATION_REVIEWER = "Nuvellum Verification Pipeline"
 TRACK = re.compile(r"^(utm_.*|at_.*|fbclid|gclid|dclid|msclkid|yclid|igshid|mc_cid|mc_eid|_ga|_gl|ref|ref_src|source|src|partner|share)$", re.I)
 USER_AGENT = "NuvellumNewsroom/6.5 (+https://nuvellum.news)"
 MAX_BYTES = 2_000_000
@@ -415,6 +477,41 @@ def draft_story(candidate, text, api_key):
     return gemini(prompt, api_key)
 
 
+def legal_risk_hold(article, candidate=None):
+    """Return a short reason when a story belongs to the human-only legal-risk set.
+
+    A death, a court proceeding or a minor is judged on the headline and standfirst: the
+    story has to be about it, not mention it in passing two thousand words down. The
+    allegation rule is judged sentence by sentence across the whole article, because an
+    accusation against a named person can appear anywhere in it.
+
+    Deliberately over-inclusive within those bounds: a false positive parks a story for a
+    person, while a false negative would publish an allegation, a death or a minor
+    without one.
+    """
+    headline = " ".join(str(article.get(key) or "") for key in ("title", "dek"))
+    if candidate and candidate.get("title"):
+        headline += " " + str(candidate["title"])
+    if LEGAL_MINOR.search(headline):
+        return "names a minor or a person under 18"
+    if LEGAL_DEATH.search(headline):
+        return "reports a death"
+    if LEGAL_COURT.search(headline):
+        return "reports a court or legal proceeding"
+    text = " ".join(str(article.get(key) or "") for key in ("title", "dek", "body"))
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        if not LEGAL_ALLEGATION.search(sentence):
+            continue
+        for match in PERSON_NAME.finditer(sentence):
+            first, last = match.group(1), match.group(2)
+            if first in NOT_A_PERSON or last in NOT_A_PERSON:
+                continue
+            if PUBLIC_ROLE.search(sentence[max(0, match.start() - 40):match.start()]):
+                continue
+            return f"allegation of wrongdoing against a named individual ({first} {last})"
+    return ""
+
+
 def validate_draft(d, candidate, text):
     if d.get("skip") is True:
         raise ValueError("commentary or other ineligible source")
@@ -448,7 +545,7 @@ def validate_draft(d, candidate, text):
     if not isinstance(countries, list) or len(countries) > 12 or not all(isinstance(x, str) for x in countries) or len(set(countries)) != len(countries):
         raise ValueError("invalid countries")
     # A model's low-risk label cannot override deterministic escalation.
-    elevated = candidate.get("section") == "Crime" or RISK_TERMS.search(title + " " + candidate["title"] + " " + dek)
+    elevated = candidate.get("section") == "Crime" or risk_escalation(title + " " + candidate["title"], dek)
     risk = "sensitive" if elevated else d.get("risk")
     if risk not in ("low", "sensitive"):
         raise ValueError("invalid risk")
@@ -479,12 +576,21 @@ def review_story(article, candidate, source, api_key):
 
 
 def verify_sensitive(article, candidate, source, api_key):
-    """Independent second-model pass is an additional check, never human approval."""
+    """Independent second-model pass for sensitive reporting.
+
+    A pass here is the pipeline's verification verdict, and it is written into the
+    article so the publication gate can act on it. A story in the narrow legal-risk set
+    (allegations against a named private individual, a death or court proceeding, a
+    minor) is still parked for a person: the model reports that flag and the engine also
+    checks it deterministically in legal_risk_hold().
+    """
     prompt = ("Nuvellum sensitive reporting second-pass verification. Reject fabricated facts, "
               "unattributed disputed claims, inferred guilt or causation, partisan language, altered "
               "quotes, unsupported headlines, omissions or opinion disguised as news. "
               "Return JSON: publishable (boolean), risk_score (number), issues (array of strings), "
-              "reason (string). Be strict. This model check is NOT human approval.\n" +
+              "legal_risk (boolean), legal_risk_reason (string), reason (string). "
+              "Set legal_risk true when the story alleges wrongdoing by a named private individual, "
+              "reports a death or a court proceeding, or names a minor. Be strict.\n" +
               json.dumps({"headline": article["title"], "dek": article["dek"], "source": source,
                           "body": article["body"], "outlet": candidate["outlet"]}, ensure_ascii=False))
     verdict = gemini(prompt, api_key)
@@ -493,7 +599,7 @@ def verify_sensitive(article, candidate, source, api_key):
     return verdict
 
 
-def frontmatter(article, candidate, *, published):
+def frontmatter(article, candidate, *, published, verification="", human_review=""):
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     published_at = now.isoformat().replace("+00:00", "Z")
     slug = re.sub(r"[^a-z0-9]+", "-", article["title"].lower().encode("ascii", "ignore").decode()).strip("-")[:90].rstrip("-")
@@ -510,10 +616,14 @@ def frontmatter(article, candidate, *, published):
         ("sourceUrls", [candidate["link"]]),
         ("sourceNote", f"Prepared from {outlet} reporting and reviewed by the Nuvellum editorial pipeline."),
         ("origin", "automation"), ("risk", article["risk"]), ("editorialReview", "passed"),
-        ("reviewedBy", ""),
+        ("reviewedBy", VERIFICATION_REVIEWER if verification == "cleared" else ""),
     ]
     if article["risk"] == "sensitive":
-        fields.append(("verification", "uncertain"))
+        # The verification pass's real verdict, not a placeholder: the gate refuses a
+        # sensitive story unless this says "cleared".
+        fields.append(("verification", verification or "uncertain"))
+    if human_review:
+        fields.append(("humanReview", human_review))
     def quote(v):
         if isinstance(v, list):
             return json.dumps(v, ensure_ascii=False)
@@ -602,12 +712,19 @@ def main(argv=None):
     global _GEMINI_HTTP_REQUESTS
     _GEMINI_HTTP_REQUESTS = 0
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="Submit one qualified story to an incoming branch")
-    parser.add_argument("--max-candidates", type=int, default=5)
+    parser.add_argument("--write", action="store_true", help="Submit qualified stories to incoming branches")
+    parser.add_argument("--max-candidates", type=int, default=6,
+                        help="Candidates examined in one run (1-10)")
+    # The GitHub scheduler delivers a handful of runs a day rather than the four an hour
+    # its cron asks for, so one run has to carry more than one story.
+    parser.add_argument("--max-submissions", type=int, default=3,
+                        help="Stories one run may submit (1-5)")
     parser.add_argument("--feeds-only", action="store_true", help="No AI calls; check feed discovery")
     args = parser.parse_args(argv)
-    if not 1 <= args.max_candidates <= 5:
-        parser.error("--max-candidates must be between 1 and 5")
+    if not 1 <= args.max_candidates <= 10:
+        parser.error("--max-candidates must be between 1 and 10")
+    if not 1 <= args.max_submissions <= 5:
+        parser.error("--max-submissions must be between 1 and 5")
     api_key = os.getenv("GOOGLE_GEMINI_API_KEY", "")
     token = os.getenv("NUVELLUM_EDITORIAL_TOKEN", "") or os.getenv("GITHUB_TOKEN", "")
     if args.write and (not api_key or not (os.getenv("NUVELLUM_EDITORIAL_TOKEN") or os.getenv("NUVELLUM_USE_DEPLOY_KEY") == "on")):
@@ -624,7 +741,13 @@ def main(argv=None):
     except Exception as e:
         print(f"Fail closed: published index or GitHub PR checks unavailable ({type(e).__name__})", file=sys.stderr)
         return 1
+    submitted = 0
+    approved = 0
     for candidate in candidates:
+        if approved >= args.max_submissions:
+            print(json.dumps({"stage": "run_quota_reached", "submissions": submitted,
+                              "max_submissions": args.max_submissions}, ensure_ascii=False))
+            break
         try:
             if source_key(candidate["link"]) in existing:
                 print("Skip exact-source duplicate:", candidate["link"])
@@ -640,25 +763,42 @@ def main(argv=None):
             generated = draft_story(candidate, source, api_key)
             article = validate_draft(generated, candidate, source)
             review_story(article, candidate, source, api_key)
+            verdict = None
             if article["risk"] == "sensitive":
-                verify_sensitive(article, candidate, source, api_key)
-            # Sensitive stories are human-review candidates, NEVER auto-published.
-            is_low_risk = article["risk"] == "low"
+                verdict = verify_sensitive(article, candidate, source, api_key)
+            # The narrow legal-risk set still stops for a person, whatever the models said.
+            hold = legal_risk_hold(article, candidate)
+            if not hold and verdict and verdict.get("legal_risk") is True:
+                hold = str(verdict.get("legal_risk_reason") or "verification flagged legal risk")
+            verification = ""
+            if article["risk"] == "sensitive":
+                verification = "uncertain" if hold else "cleared"
+            publishable = not hold and (article["risk"] == "low" or verification == "cleared")
             # Test-stage writes remain review-only, even if the existing auto-publish gate is on.
-            can_autopublish = is_low_risk and os.getenv("NUVELLUM_ALLOW_AUTOPUBLISH") == "on"
-            slug, markdown = frontmatter(article, candidate, published=can_autopublish)
+            can_autopublish = publishable and os.getenv("NUVELLUM_ALLOW_AUTOPUBLISH") == "on"
+            slug, markdown = frontmatter(article, candidate, published=can_autopublish,
+                                        verification=verification, human_review=hold)
             local_repository_gate(slug, markdown)
+            if hold:
+                print(json.dumps({"stage": "legal_risk_hold", "slug": slug, "title": article["title"][:120],
+                                  "reason": hold, "parked_for": "human review"}, ensure_ascii=False))
             if not args.write:
                 print(json.dumps({"stage": "dry_run_approved", "slug": slug,
                                   "risk": article["risk"], "section": article["section"],
-                                  "eligible_for_future_autopublish": is_low_risk,
+                                  "verification": verification or None,
+                                  "human_review": hold or None,
+                                  "eligible_for_future_autopublish": publishable,
                                   "status": "published" if can_autopublish else "review"}, ensure_ascii=False))
-                return 0
+                approved += 1
+                continue
             branch = github_write(slug, markdown, candidate, token)
+            approved += 1
+            submitted += 1
             print(json.dumps({"stage": "submitted", "branch": branch,
-                              "review_only": not can_autopublish,
-                              "sensitive_human_review_required": not is_low_risk}))
-            return 0  # Always one approved story per run.
+                              "risk": article["risk"], "verification": verification or None,
+                              "review_only": not can_autopublish, "human_review": hold or None,
+                              "submitted_this_run": submitted}, ensure_ascii=False))
+            continue
         except GeminiBudgetExhausted as e:
             print(json.dumps({"stage": "gemini_budget_exhausted", "title": candidate["title"][:100],
                               "requests_used": _GEMINI_HTTP_REQUESTS,
@@ -671,8 +811,10 @@ def main(argv=None):
             if args.write and isinstance(e, (urllib.error.HTTPError, urllib.error.URLError)):
                 return 1
     print(json.dumps({"stage": "run_summary", "gemini_requests_used": _GEMINI_HTTP_REQUESTS,
-                      "gemini_request_cap": GEMINI_HTTP_REQUEST_CAP}, ensure_ascii=False))
-    print("No eligible candidate survived the gates; no write.")
+                      "gemini_request_cap": GEMINI_HTTP_REQUEST_CAP,
+                      "submitted_this_run": submitted}, ensure_ascii=False))
+    if not approved:
+        print("No eligible candidate survived the gates; no write.")
     return 0
 
 
