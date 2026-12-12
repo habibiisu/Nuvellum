@@ -96,7 +96,8 @@ const green = () => REQUIRED_CHECKS.map(name => ({ name, event: 'push', status: 
 
 function prFor(number, slug, sha, extra = {}) {
   return {
-    number, state: 'open', draft: false, labels: [], base: { ref: 'main' }, created_at: new Date().toISOString(),
+    number, state: 'open', draft: false, labels: [], base: { ref: 'main' },
+    created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
     head: { ref: `incoming/${slug}-1a2b3c4d`, sha, repo: { full_name: REPO } },
     files: [{ filename: `src/content/articles/${slug}.md`, status: 'added' }],
     ...extra
@@ -125,6 +126,18 @@ function scenario() {
   };
 }
 
+// A verified sensitive story that belongs to the human-only legal-risk set: it passed
+// verification, and it still must never merge on its own.
+function legalScenario() {
+  const state = scenario();
+  const legal = md({ title: 'Sensitive death', status: 'published', origin: 'automation', risk: 'sensitive', editorialReview: 'passed', verification: 'cleared', reviewedBy: VERIFICATION_REVIEWER, section: 'Crime', type: 'News', sourceUrls: ['https://ex.com/s3'], sourceNote: 'Prepared from Example reporting.' })
+    .replace('A measured, sourced paragraph of reporting with names and figures.', 'The driver died at the scene, police said.');
+  state.branches['incoming/sens-legal-1a2b3c4d'] = { sha: 'sha-legal', first: '1', files: [['src/content/articles/sens-legal.md', legal]] };
+  state.prs.push(prFor(5, 'sens-legal', 'sha-legal'));
+  state.runs['sha-legal'] = green();
+  return state;
+}
+
 test('auto-publish: merges ONE cleared story per cadence gap, pinned to head SHA; the rest stay queued', async () => {
   const state = scenario();
   const { server, url } = await mockGitHub(state);
@@ -136,20 +149,24 @@ test('auto-publish: merges ONE cleared story per cadence gap, pinned to head SHA
     assert.equal(state.merged[0].sha, 'sha-low');
     assert.deepEqual(state.deleted, ['incoming/low-1a2b3c4d']);
     assert.match(r.out, /WAIT {2}3 open incoming PR\(s\): publication limit reached \(1 per cadence slot, 12 min apart; 72 per 24h\)/);
-    assert.equal(state.prs.find(p => p.number === 2).state, 'open', 'the approved sensitive story stays queued');
+    assert.equal(state.prs.find(p => p.number === 2).state, 'open', 'the approved sensitive story waits for the next cadence slot, not for a person');
   } finally { server.close(); }
 });
 
-test('auto-publish: a cadence slot cannot bypass the human hold on sensitive stories', async () => {
-  const state = scenario();
+test('auto-publish: after the cadence gap a verified sensitive story publishes; the legal-risk one stays parked', async () => {
+  const state = legalScenario();
   const { server, url } = await mockGitHub(state);
   try {
     await run('auto-publish.mjs', { GITHUB_API_URL: url, NUVELLUM_AUTOPUBLISH: 'on' });
-    const again = await run('auto-publish.mjs', { GITHUB_API_URL: url, NUVELLUM_AUTOPUBLISH: 'on' });
-    assert.deepEqual(state.merged.map(m => m.number), [1], again.out);
+    assert.deepEqual(state.merged.map(m => m.number), [1], 'the low-risk story takes the first slot');
     state.prs.find(p => p.number === 1).merged_at = new Date(Date.now() - 57 * 60000).toISOString();
+    await run('auto-publish.mjs', { GITHUB_API_URL: url, NUVELLUM_AUTOPUBLISH: 'on' });
+    assert.deepEqual(state.merged.map(m => m.number), [1, 2], 'the verified sensitive story publishes automatically');
+    state.prs.find(p => p.number === 2).merged_at = new Date(Date.now() - 57 * 60000).toISOString();
     const later = await run('auto-publish.mjs', { GITHUB_API_URL: url, NUVELLUM_AUTOPUBLISH: 'on' });
-    assert.deepEqual(state.merged.map(m => m.number), [1], later.out);
+    assert.deepEqual(state.merged.map(m => m.number), [1, 2], 'the legal-risk story never merges on its own');
+    assert.match(later.out, /HOLD {2}PR #5[\s\S]*legal-risk hold: reports a death/);
+    assert.ok(state.labels.some(x => x.number === 5 && x.labels.includes('needs-human')), 'and it is marked for a person');
   } finally { server.close(); }
 });
 
@@ -185,12 +202,13 @@ test('auto-publish: a time-sensitive candidate waiting over 6h is closed as stal
     assert.deepEqual(state.closed, [1], 'the 7h-old News PR is closed');
     assert.ok(!state.merged.some(m => m.number === 1), 'a stale story is never published');
     assert.deepEqual(state.labels.filter(x => x.labels?.includes('stale')), [{ number: 1, labels: ['stale'] }]);
-    assert.ok(state.labels.some(x => x.number === 2 && x.labels.includes('needs-human')), `sensitive stories are explicitly marked for human review; labels=${JSON.stringify(state.labels)}; output=${r.out}`);
-    assert.ok(state.labels.some(x => x.number === 3 && x.labels.includes('needs-human')), `uncertain sensitive stories are explicitly marked for human review; labels=${JSON.stringify(state.labels)}; output=${r.out}`);
+    assert.ok(!state.labels.some(x => x.number === 2), `a verified sensitive story is no longer marked for a person; labels=${JSON.stringify(state.labels)}`);
     assert.match(state.comments[0].body, /stale.*News candidate waited 7h without publication \(limit 6h\)[\s\S]*Nothing was deleted/);
     assert.ok(!state.deleted.includes('incoming/low-1a2b3c4d'), 'its branch (and article) are kept');
-    assert.deepEqual(state.merged.map(m => m.number), [5], 'the low-risk explainer may publish when sensitive stories are held');
-    assert.equal(state.prs.find(p => p.number === 5).state, 'closed', 'a 9h-old Explainer publishes and closes by merge, rather than expiring as stale');
+    assert.deepEqual(state.merged.map(m => m.number), [2], 'the verified sensitive story takes the freed slot');
+    assert.equal(state.prs.find(p => p.number === 3).state, 'open', 'the uncertain story stays queued for the next sweep, not closed');
+    assert.equal(state.prs.find(p => p.number === 5).state, 'open', 'an old Explainer is queued, never expired as stale');
+    assert.ok(!state.labels.some(x => x.number === 5 && x.labels.includes('stale')));
     assert.match(r.out, /STALE PR #1 .* closed/);
   } finally { server.close(); }
 });
@@ -204,9 +222,10 @@ test('auto-publish: failed required CI is held and labelled for human repair, ne
   try {
     const r = await run('auto-publish.mjs', { GITHUB_API_URL: url, NUVELLUM_AUTOPUBLISH: 'on' });
     assert.equal(r.code, 0, r.out);
-    assert.deepEqual(state.merged.map(m => m.number), [], 'a failed CI story must never merge');
+    assert.ok(!state.merged.some(m => m.number === 1), 'a failed CI story must never merge');
     assert.ok(state.labels.some(x => x.number === 1 && x.labels.includes('needs-human')),
       'failed CI is explicitly held for human repair');
+    assert.deepEqual(state.merged.map(m => m.number), [2], 'the verified sensitive story takes the slot');
     assert.match(r.out, /FLAGGED PR #1 .* for human review or CI repair/);
   } finally { server.close(); }
 });
@@ -230,20 +249,20 @@ test('auto-publish: kill switch off means evaluate only, never merge; every rule
     assert.equal(state.merged.length, 0);
     assert.equal(state.labels, undefined, 'dry-run must not create or apply labels');
     assert.match(r.out, /READY PR #1/);
-    assert.match(r.out, /HOLD {2}PR #2[\s\S]*human editorial approval/);
+    assert.match(r.out, /READY PR #2/, 'a verified sensitive story is publishable');
     assert.match(r.out, /HOLD {2}PR #3[\s\S]*uncertain/);
     assert.match(r.out, /HOLD {2}PR #4[\s\S]*CodeQL" is in_progress/);
   } finally { server.close(); }
 });
 
 test('auto-publish: HEAD_BRANCH limits evaluation to one PR', async () => {
-  const state = scenario();
+  const state = legalScenario();
   const { server, url } = await mockGitHub(state);
   try {
-    const r = await run('auto-publish.mjs', { GITHUB_API_URL: url, NUVELLUM_AUTOPUBLISH: 'on', HEAD_BRANCH: 'incoming/sens-ok-1a2b3c4d' });
+    const r = await run('auto-publish.mjs', { GITHUB_API_URL: url, NUVELLUM_AUTOPUBLISH: 'on', HEAD_BRANCH: 'incoming/sens-legal-1a2b3c4d' });
     assert.equal(r.code, 0, r.out);
     assert.deepEqual(state.merged.map(m => m.number), []);
-    assert.match(r.out, /human editorial approval/);
+    assert.match(r.out, /legal-risk hold: reports a death/);
   } finally { server.close(); }
 });
 
