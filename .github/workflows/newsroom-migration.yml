@@ -10,12 +10,19 @@ on:
       - 'tests/test_newsroom_engine.py'
       - '.github/workflows/newsroom-migration.yml'
   # PRODUCTION: newsroom every 15 minutes. Emergency stop: set Actions variable NUVELLUM_NEWSROOM_LIVE to 'off'.
+  #
+  # GitHub's scheduler is best-effort and this repository sees a fraction of the fires it
+  # asks for: measured over 2026-11-08..2026-12-12, every scheduled workflow here ran about
+  # three times a day whatever its cron said (newsroom 96/day requested, 2-3 delivered).
+  # The cron stays, one run now submits several stories (--max-submissions), and the
+  # `production` dispatch mode below lets an external scheduler drive the same production
+  # path when the GitHub scheduler drops runs.
   schedule:
     - cron: '2,17,32,47 * * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: "feed_check = no Gemini; dry_run = Gemini without writes; submit_for_review = review-only branch"
+        description: "feed_check = no Gemini; dry_run = Gemini without writes; submit_for_review = review-only branch; production = the scheduled path (writes + auto-publish)"
         type: choice
         required: true
         default: feed_check
@@ -23,6 +30,7 @@ on:
           - feed_check
           - dry_run
           - submit_for_review
+          - production
 
 permissions:
   contents: read
@@ -68,19 +76,21 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.NUVELLUM_NEWSROOM_LIVE != 'off')
     needs: tests
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       GOOGLE_GEMINI_API_KEY: ${{ secrets.NUVELLUM_GEMINI_API_KEY }}
       NUVELLUM_EDITORIAL_TOKEN: ${{ secrets.NUVELLUM_EDITORIAL_TOKEN }}
-      NUVELLUM_USE_DEPLOY_KEY: ${{ (inputs.mode == 'submit_for_review' || (github.event_name == 'schedule' && vars.NUVELLUM_NEWSROOM_LIVE != 'off')) && secrets.NUVELLUM_DEPLOY_KEY != '' && 'on' || 'off' }}
+      # The scheduled path and the `production` dispatch are the same production path.
+      NUVELLUM_USE_DEPLOY_KEY: ${{ (inputs.mode == 'submit_for_review' || inputs.mode == 'production' || (github.event_name == 'schedule' && vars.NUVELLUM_NEWSROOM_LIVE != 'off')) && secrets.NUVELLUM_DEPLOY_KEY != '' && 'on' || 'off' }}
       GITHUB_TOKEN: ${{ github.token }}
-      ALLOW_EDITORIAL_WRITES: ${{ (inputs.mode == 'submit_for_review' || (github.event_name == 'schedule' && vars.NUVELLUM_NEWSROOM_LIVE != 'off')) && 'on' || 'off' }}
-      NUVELLUM_ALLOW_AUTOPUBLISH: ${{ github.event_name == 'schedule' && vars.NUVELLUM_NEWSROOM_LIVE != 'off' && 'on' || 'off' }}
+      ALLOW_EDITORIAL_WRITES: ${{ (inputs.mode == 'submit_for_review' || inputs.mode == 'production' || (github.event_name == 'schedule' && vars.NUVELLUM_NEWSROOM_LIVE != 'off')) && 'on' || 'off' }}
+      NUVELLUM_ALLOW_AUTOPUBLISH: ${{ (inputs.mode == 'production' || github.event_name == 'schedule') && vars.NUVELLUM_NEWSROOM_LIVE != 'off' && 'on' || 'off' }}
       NUVELLUM_GEMINI_MODEL: gemini-3.5-flash-lite
+      MODE: ${{ inputs.mode }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ssh-key: ${{ (inputs.mode == 'submit_for_review' || github.event_name == 'schedule') && secrets.NUVELLUM_DEPLOY_KEY || '' }}
+          ssh-key: ${{ (inputs.mode == 'submit_for_review' || inputs.mode == 'production' || github.event_name == 'schedule') && secrets.NUVELLUM_DEPLOY_KEY || '' }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -91,26 +101,29 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$MODE" = "production" ]; then
             test "$ALLOW_EDITORIAL_WRITES" = "on" && test -n "$GOOGLE_GEMINI_API_KEY" && test "$NUVELLUM_USE_DEPLOY_KEY" = "on" || {
               echo "::error::Scheduled publishing is not fully enabled or configured"; exit 1;
             }
-            python scripts/newsroom-engine.py --write --max-candidates 5
+            # One run carries several stories: the scheduler delivers far fewer runs than
+            # the cron asks for, and the publication gate still merges at most one story
+            # per 12 minutes.
+            python scripts/newsroom-engine.py --write --max-candidates 6 --max-submissions 3
             exit $?
           fi
-          case "${{ inputs.mode }}" in
+          case "$MODE" in
             feed_check)
               python scripts/newsroom-engine.py --feeds-only
               ;;
             dry_run)
               test -n "$GOOGLE_GEMINI_API_KEY" || { echo "Missing NUVELLUM_GEMINI_API_KEY"; exit 1; }
-              python scripts/newsroom-engine.py
+              python scripts/newsroom-engine.py --max-candidates 6
               ;;
             submit_for_review)
               test -n "$GOOGLE_GEMINI_API_KEY" && { test "$NUVELLUM_USE_DEPLOY_KEY" = "on" || test -n "$NUVELLUM_EDITORIAL_TOKEN"; } || {
                 echo "Missing required API credentials"; exit 1;
               }
-              python scripts/newsroom-engine.py --write
+              python scripts/newsroom-engine.py --write --max-candidates 6
               ;;
             *)
               echo "Unsupported mode"; exit 1
