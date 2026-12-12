@@ -1,5 +1,5 @@
 ---
-title: "Ai giant Anthropic sees revenue surge ahead of stock market listing"
+title: "AI giant Anthropic sees revenue surge ahead of stock market listing"
 dek: "Anthropic reportedly revealed a 45% revenue surge to $16.8bn while briefing prospective investors in San Francisco."
 section: "Business"
 type: "News"
