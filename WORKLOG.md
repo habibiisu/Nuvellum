@@ -1178,3 +1178,12 @@ Owner requested the remaining homepage audit and publishing/social defects be fi
 - The canonical n8n export stops forcing section from publisher hostname, strengthens in-prose attribution/category instructions, and rejects excessive unquoted wording overlap. This heuristic is not proof of originality or independent verification. The live private n8n update is NOT deployed: automatic approval review rejected access under the reporting-source restriction. No private n8n workaround was attempted.
 - Sensitive stories still require human editorial approval. Existing exhausted Threads failures were not silently marked successful or bulk reposted. Channels without credentials remain disabled.
 - Validation: 413 site tests passed; 28 focused publisher/Threads tests passed; production build and post-build check (133 articles) passed; npm audit reports zero vulnerabilities. Local Chromium screenshot capture was unavailable because the browser download failed; live visual inspection remains part of deployment verification.
+
+## 2026-12-13 — Telegram assistant bot
+
+Owner asked for a Telegram bot with a model behind it: the BotFather bot had no code.
+- Added `api/telegram.js`, one more Vercel function on this project, so the bot runs where the site already deploys. Nothing on the site itself changed: no page, markup, stylesheet, locked asset or article was touched.
+- The bot's voice, model and memory size live in `scripts/lib/telegram/persona.mjs`, the single place to edit its tone. It answers text in the sender's language, keeps a short rolling window per chat (Upstash when `KV_REST_API_URL`/`KV_REST_API_TOKEN` are set, instance memory otherwise), `/start` and `/reset` clear that window, non-text updates are ignored gracefully, and a model failure answers instead of silence.
+- Requests must carry the `X-Telegram-Bot-Api-Secret-Token` header that Telegram copies from `setWebhook`'s `secret_token`; anything else gets 403. The endpoint answers 503 until `TELEGRAM_BOT_TOKEN` and `GEMINI_API_KEY` are set. Gemini calls use `store: false`. No secret is in the repository: they are Vercel environment variables only.
+- Added `tests/telegram.test.mjs` (nine cases, stubbed fetch, no network) and `docs/TELEGRAM_BOT.md` (setup, webhook registration, how to edit the persona).
+- Validation: `node --test tests/telegram.test.mjs` 9 passed locally; CI runs `npm test` and `npm run build` on the pull request. Deployment and webhook registration are separate operational steps, not part of this commit.
