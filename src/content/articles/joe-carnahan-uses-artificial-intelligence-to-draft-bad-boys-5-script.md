@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-12"
 publishedAt: "2026-12-12T23:23:38Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["artificial intelligence", "Joe Carnahan", "Bad Boys", "filmmaking"]
 regions: ["north-america"]
