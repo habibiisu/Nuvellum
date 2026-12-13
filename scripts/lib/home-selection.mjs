@@ -77,6 +77,12 @@ export function selectAcrossDesks(articles, limit = 5) {
 export const LATEST_ROWS = 5;
 /** How far down the newest stories the hero may look for one with a picture. */
 export const HERO_WINDOW = 6;
+/**
+ * How many days older than the newest filing the lead may be. The lead is a World story while World is
+ * filing; once World has been quiet for longer than this, the newest story leads instead, so the front
+ * page cannot sit on a months-old lead while other desks publish every day.
+ */
+export const LEAD_MAX_AGE_DAYS = 3;
 const LATEST_FILTERS = [
   { key: 'all', label: 'All', href: '/latest', match: () => true },
   { key: 'world', label: 'World', href: '/section/world', match: s => s === 'world' },
@@ -87,24 +93,37 @@ const LATEST_FILTERS = [
   { key: 'sports', label: 'Sports', href: '/section/sports', match: s => s === 'sports' }
 ];
 
+const stamp = (article) => Date.parse(article.publishedAt || (article.date ? `${article.date}T12:00:00Z` : '')) || 0;
+/** Whole days between two stories' filing times (0 when either has no usable date). */
+const daysApart = (a, b) => Math.abs(stamp(a) - stamp(b)) / 86400000;
+
 /**
  * Homepage placement from published stories (any order; they are sorted newest first here).
- *  hero: the newest World story with a real or representative image among the six newest World stories,
- *        otherwise the newest story with an image among the six newest overall, otherwise (no image anywhere
- *        near the top) the newest World story / newest story as before. A text-led hero leaves a huge empty
- *        ivory slot, so a strong story with a picture leads when one is this fresh.
+ *  hero: the newest World story with a real or representative image among the six newest World stories while
+ *        World is filing, else the newest World story; and whenever that World story is more than
+ *        LEAD_MAX_AGE_DAYS older than the newest filing, the newest story overall instead (with a picture if
+ *        one of the newest few has one). A deliberate pin overrides the rule; see options.pinnedSlug.
+ *        A text-led hero leaves a huge empty ivory slot, so a strong story with a picture leads when one is fresh.
  *  supporting: the newest story from each of three other sections, topped up with the newest remaining
  *  latestFilters: per filter, up to five of the newest stories not already shown above
  *  focusStories: In Focus (a World analysis first, then analysis/explainer/opinion formats)
  */
-export function selectHome(published) {
+export function selectHome(published, { pinnedSlug = '' } = {}) {
   const articles = [...published].filter(a => a.status === undefined || a.status === 'published').sort(byNewest);
   if (!articles.length) throw new Error('Editorial homepage requires at least one published story.');
   const world = articles.filter(a => String(a.section).toLowerCase() === 'world');
-  const hero = world.slice(0, HERO_WINDOW).find(hasStoryImage)
-    || world[0]
-    || articles.slice(0, HERO_WINDOW).find(hasStoryImage)
-    || world[0] || articles[0];
+  const newest = articles[0];
+  const pin = String(pinnedSlug || '').trim();
+  const pinned = pin ? articles.find(a => a.slug === pin) : null;
+  // A story may lead only if it is not materially older than the newest filing.
+  const current = (article) => Boolean(article) && daysApart(article, newest) <= LEAD_MAX_AGE_DAYS;
+  const worldPicture = world.slice(0, HERO_WINDOW).find(hasStoryImage) || null;
+  const anyPicture = articles.slice(0, HERO_WINDOW).find(hasStoryImage) || null;
+  const hero = pinned
+    || (current(worldPicture) && worldPicture)
+    || (current(world[0]) && world[0])
+    || (current(anyPicture) && anyPicture)
+    || newest;
   const supporting = [];
   // Choose supporting stories across broad desks, not three subcategories of
   // entertainment. The Latest ticker/list still remains chronological.
