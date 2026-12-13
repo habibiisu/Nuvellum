@@ -32,9 +32,27 @@ const route = article => `/article/${article.slug}`;
 // (see TEXT-LED below) rather than dressed in section art that does not depict them.
 const art = article => storyImage(article);
 
+// Deliberate lead pin, set by the owner in src/data/home-lead.json. Empty by default, and the homepage then
+// leads with the newest eligible filing. An expired pin, or one naming an unpublished story, is ignored, so a
+// leftover pin can never hold the front page.
+const LEAD_PIN = (() => {
+  try {
+    const pin = JSON.parse(readFileSync(join(root, 'src', 'data', 'home-lead.json'), 'utf8'));
+    const slug = String(pin.slug || '').trim();
+    const expires = String(pin.expires || '').trim();
+    if (!slug) return {};
+    const today = new Date().toISOString().slice(0, 10);
+    if (!expires || expires < today) {
+      console.warn(`home-lead.json: pin "${slug}" is ${expires ? `expired on ${expires}` : 'missing an expiry'} and is ignored.`);
+      return {};
+    }
+    return { pinnedSlug: slug };
+  } catch { return {}; }
+})();
+
 // Placement rules live in scripts/lib/home-selection.mjs (tested there). Every published story takes part,
 // manual (Editorial Desk) and automated (newsroom) alike.
-const { articles, world, hero, supporting, onTop, latestFilters, focusStories } = selectHome(loadPublished(articlesDir));
+const { articles, world, hero, supporting, onTop, latestFilters, focusStories } = selectHome(loadPublished(articlesDir), LEAD_PIN);
 const [focusLead, ...focusSide] = focusStories;
 
 const regionMap = storiesByRegion(articles);

@@ -1,0 +1,5 @@
+{
+  "slug": "",
+  "expires": "",
+  "note": "Deliberate lead pin. Set slug to a published article slug and expires to a YYYY-MM-DD date; while that date is today or later that story leads the homepage. Leave slug empty and the homepage leads with the newest eligible filing. An expired pin, or one naming an unpublished story, is ignored."
+}
