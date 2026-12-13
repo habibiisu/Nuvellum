@@ -23,7 +23,12 @@ export const HOLD_LABELS = new Set(['hold', 'do-not-publish', 'needs-human']);
 // false negative would publish an allegation, a death or a minor without one.
 const LEGAL_DEATH = /\b(died|dead|deaths?|death toll|killed|killing|fatal\w*|body (?:was )?found|autops\w*|suicide|obituar\w*)\b/i;
 const LEGAL_COURT = /\b(court (?:case|hearing|ruling|filing|order|battle|proceeding)|in court|appeared in court|trial|jury|judge|verdict|sentenc\w*|indict\w*|lawsuit|sued|prosecutor\w*|prosecution|arraign\w*|plea (?:deal|agreement)|testif\w*|testimony|subpoena|injunction|extradition)\b/i;
-const LEGAL_MINOR = /\b(minors?|juvenile|under-?18|child (?:victim|abuse|pornograph\w*)|(?:1[0-7]|[1-9])[- ]year[- ]old|(?:1[0-7]|[1-9]) years? old|school(?:girl|boy|pupil)s?)\b/i;
+// A minor is judged in two steps. Explicit terms always park. A bare age parks only when
+// the same sentence names a person: "a 12-year-old Bengal tiger", "a 12-year-old company"
+// and "a 12-year-old stadium" are not minors, and parking them buries real stories.
+const LEGAL_MINOR_EXPLICIT = /\b(minors?|juvenile|under-?18|child (?:victim|abuse|pornograph\w*)|school(?:girl|boy|pupil)s?)\b/i;
+const LEGAL_MINOR_AGE = /\b(?:1[0-7]|[1-9])[- ]year[- ]old\b|\b(?:1[0-7]|[1-9]) years? old\b/i;
+const LEGAL_PERSON_CONTEXT = /\b(child|children|boy|girl|teen|teens|teenager|student|pupil|school|son|daughter|brother|sister|victim|suspect|witness|family|police said)\b/i;
 const LEGAL_ALLEGATION = /\b(accused|accuses|alleged|alleging|allegations?|charged with|investigated (?:for|over)|sued (?:for|by)|raped|assaulted|molested|abused|harassed|defrauded|embezzl\w*|stalked|threatened|blackmailed)\b/i;
 const PERSON_NAME = /\b([A-Z][a-z][a-z'’.\-]+)\s+(?:[A-Z]\.\s+)?([A-Z][a-z][a-z'’.\-]+)\b/g;
 const PUBLIC_ROLE = /\b(President|Prime Minister|Minister|Chancellor|Senator|Governor|Mayor|Judge|Justice|General|Colonel|Admiral|Sheriff|Chief|Commissioner|Secretary|Spokesperson|Spokesman|Spokeswoman|CEO|Chair|Chairman|Director|Coach|Professor|Doctor|Dr|King|Queen|Prince|Princess|Pope|Imam|Rabbi|Bishop|Captain|Officer|Ambassador|MP|Congressman|Congresswoman)\b/;
@@ -42,7 +47,10 @@ export function legalRiskReasons(data, body) {
   const headline = [data?.title, data?.dek].map((v) => String(v || '')).join(' ');
   const text = [headline, body].map((v) => String(v || '')).join(' ');
   if (!text.trim()) return [];
-  if (LEGAL_MINOR.test(headline)) return ['names a minor or a person under 18'];
+  if (LEGAL_MINOR_EXPLICIT.test(headline)) return ['names a minor or a person under 18'];
+  for (const sentence of headline.split(/(?<=[.!?])\s+/)) {
+    if (LEGAL_MINOR_AGE.test(sentence) && LEGAL_PERSON_CONTEXT.test(sentence)) return ['names a minor or a person under 18'];
+  }
   if (LEGAL_DEATH.test(headline)) return ['reports a death'];
   if (LEGAL_COURT.test(headline)) return ['reports a court or legal proceeding'];
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {
