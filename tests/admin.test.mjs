@@ -171,6 +171,18 @@ test('every existing article round-trips through the serializer unchanged', () =
   }
 });
 
+test('a parked story keeps its humanReview note through the serializer', () => {
+  const src = [
+    '---', 'title: "A parked story"', 'dek: "Standfirst"', 'section: "World"', 'type: "News"',
+    'status: "review"', 'origin: "automation"', 'risk: "sensitive"', 'editorialReview: "passed"',
+    'verification: "uncertain"', 'reviewedBy: ""', 'humanReview: "reports a death"', '---', '',
+    'Body text for the story.', ''
+  ].join('\n');
+  const a = parseArticle(src, 'parked.md');
+  const b = parseArticle(serializeArticle(a.data, a.body), 'parked.md');
+  assert.equal(b.data.humanReview, 'reports a death', 'the reason a person is needed must survive an edit');
+});
+
 test('unsafe Markdown and HTML are rejected, and the preview renders them inert', () => {
   const bad = { html: 'Hello <img src=x onerror=alert(1)> world', script: 'Hi <script>alert(1)</script>', js: '[x](javascript:alert(1))', data: '[x](data:text/html;base64,PHNjcmlwdD4=)', vb: '[x](vbscript:msgbox)', ref: '[x][1]\n\n[1]: javascript:alert(1)', proto: '[x](//evil.example/x)' };
   for (const [name, body] of Object.entries(bad)) {
