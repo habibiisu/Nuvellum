@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/australia-and-new-zealand-draw-first-test-after-resilient-tail-end-partnership.jpg"
+imageAlt: "Ausvsnz 08 adelaide scoreboard"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Ausvsnz 08 adelaide scoreboard"
+imageCredit: "Richard Woods from Adelaide, Australia"
+imageLicense: "CC BY-SA 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Ausvsnz_08_adelaide_scoreboard.jpg"
 ---
 
 ## Perth Test ends in stalemate
