@@ -72,6 +72,19 @@ test('legal risk: a court proceeding is parked', () =>
   no(input({ article: LEGAL_BODY('The case is now before a federal court hearing in Ohio.') }), /legal-risk hold: reports a court/));
 test('legal risk: naming a minor is parked', () =>
   no(input({ article: LEGAL_BODY('The school said the 15-year-old was not injured.') }), /legal-risk hold: names a minor/));
+test('legal risk: an animal, a company or a stadium is not a minor', () => {
+  ok(input({ article: LEGAL_BODY('A 12-year-old Bengal tiger was recaptured alive.') }));
+  ok(input({ article: LEGAL_BODY('The 12-year-old company was sold to a rival.') }));
+  ok(input({ article: LEGAL_BODY('A 9-year-old stadium reopens after repairs.') }));
+});
+test('legal risk: a bare age in a person sentence still parks', () => {
+  no(input({ article: LEGAL_BODY('A 12-year-old boy was reported missing on Friday.') }), /names a minor/);
+  no(input({ article: LEGAL_BODY('Police said the 16-year-old student was unhurt.') }), /names a minor/);
+});
+test('legal risk: the explicit terms always park, whatever the context', () => {
+  no(input({ article: LEGAL_BODY('The report named no minors.') }), /names a minor/);
+  no(input({ article: LEGAL_BODY('The report named no juvenile offenders.') }), /names a minor/);
+});
 test('legal risk: an allegation against a named private individual is parked', () =>
   no(input({ article: LEGAL_BODY('The filing alleges that Marcus Webb defrauded investors for years.') }), /legal-risk hold: allegation of wrongdoing/));
 test('legal risk: the engine can also park a story by field', () =>
