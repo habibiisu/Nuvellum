@@ -27,7 +27,7 @@ Nuvellum (https://nuvellum.vercel.app, "Beyond the headline.") is an automated i
 | `scripts/lib/svg-safety.mjs` | Allowlist validator for AI editorial SVGs. |
 | `n8n/` | Canonical workflow export (sanitized), prompts, generated Code-node snippets. |
 | `engines/` | Non-blocking social/media engines. Social distribution and Shorts/Reels remain dry-run until explicitly promoted. |
-| `.github/workflows/` | Checks, auto-open PR, publication gate, cleanup. |
+| `.github/workflows/` | Checks, auto-open PR, publication gate, cleanup, and `ticker.yml`, which drives the gate and the newsroom by dispatch (see `docs/SCHEDULING.md`). |
 | `docs/` | Architecture, pipeline, recovery, source matrix, baseline. (Distribution/Shorts engines live on branch `engines/distribution-shorts`, outside production.) |
 | `WORKLOG.md` | Chronological engineering log. Append to it. |
 
@@ -54,6 +54,8 @@ n8n drafts, reviews and verifies a story, then commits it to `incoming/<slug>-<h
 - The kill switch `NUVELLUM_AUTOPUBLISH` is `on`.
 
 Vercel then deploys `main`. Details: `docs/EDITORIAL_PIPELINE.md`.
+
+Neither workflow depends on GitHub's scheduler: `ticker.yml` dispatches both of them, because the scheduler here delivers two or three fires a day out of the hundreds requested. See `docs/SCHEDULING.md`.
 
 ## Before you finish any change
 
