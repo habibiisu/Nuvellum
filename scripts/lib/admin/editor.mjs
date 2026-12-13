@@ -43,6 +43,8 @@ export function buildArticle(form, { existing = null, wasPublished = existing?.s
   data.editorialReview = oneLine(f.editorialReview, 20) || undefined;
   data.verification = oneLine(f.verification, 20) || undefined;
   data.reviewedBy = oneLine(f.reviewedBy, 120);
+  // The newsroom parks a story for a person and records why. An edit must not drop that note.
+  data.humanReview = oneLine(f.humanReview, 200) || undefined;
   // Dashboard-created stories are manual; edits keep the story's origin (automation rules keep applying).
   data.origin = existing ? existing.origin : 'manual';
   if (existing && !data.sourceNote && existing.sourceNote) data.sourceNote = existing.sourceNote;
