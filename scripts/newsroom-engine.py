@@ -106,10 +106,17 @@ LEGAL_COURT = re.compile(
     r"appeared in court|trial|jury|judge|verdict|sentenc\w*|indict\w*|lawsuit|sued|"
     r"prosecutor\w*|prosecution|arraign\w*|plea (?:deal|agreement)|testif\w*|testimony|"
     r"subpoena|injunction|extradition)\b", re.I)
-LEGAL_MINOR = re.compile(
+# A minor is judged in two steps. Explicit terms always park. A bare age parks only when
+# the same sentence names a person: "a 12-year-old Bengal tiger", "a 12-year-old company"
+# and "a 12-year-old stadium" are not minors, and parking them buries real stories.
+LEGAL_MINOR_EXPLICIT = re.compile(
     r"\b(minors?|juvenile|under-?18|child (?:victim|abuse|pornograph\w*)|"
-    r"(?:1[0-7]|[1-9])[- ]year[- ]old|(?:1[0-7]|[1-9]) years? old|school(?:girl|boy|pupil)s?)\b",
-    re.I)
+    r"school(?:girl|boy|pupil)s?)\b", re.I)
+LEGAL_MINOR_AGE = re.compile(
+    r"\b(?:1[0-7]|[1-9])[- ]year[- ]old\b|\b(?:1[0-7]|[1-9]) years? old\b", re.I)
+LEGAL_PERSON_CONTEXT = re.compile(
+    r"\b(child|children|boy|girl|teen|teens|teenager|student|pupil|school|son|daughter|"
+    r"brother|sister|victim|suspect|witness|family|police said)\b", re.I)
 LEGAL_ALLEGATION = re.compile(
     r"\b(accused|accuses|alleged|alleging|allegations?|charged with|investigated (?:for|over)|"
     r"sued (?:for|by)|raped|assaulted|molested|abused|harassed|defrauded|embezzl\w*|"
@@ -492,8 +499,11 @@ def legal_risk_hold(article, candidate=None):
     headline = " ".join(str(article.get(key) or "") for key in ("title", "dek"))
     if candidate and candidate.get("title"):
         headline += " " + str(candidate["title"])
-    if LEGAL_MINOR.search(headline):
+    if LEGAL_MINOR_EXPLICIT.search(headline):
         return "names a minor or a person under 18"
+    for sentence in re.split(r"(?<=[.!?])\s+", headline):
+        if LEGAL_MINOR_AGE.search(sentence) and LEGAL_PERSON_CONTEXT.search(sentence):
+            return "names a minor or a person under 18"
     if LEGAL_DEATH.search(headline):
         return "reports a death"
     if LEGAL_COURT.search(headline):

@@ -259,7 +259,7 @@ export function articleErrors(src, name, ctx = {}) {
 // ---------------------------------------------------------------------------
 export const FIELD_ORDER = Object.freeze(['title','dek','section','type','author','date','publishedAt','updated','readingTime',
   'image','imageAlt','imageProvider','imageKind','imageCaption','imageCredit','imageLicense','imageLicenseUrl','imageSourcePage',
-  'status','tags','regions','countries','sourceUrls','sourceNote','origin','risk','editorialReview','verification','reviewedBy']);
+  'status','tags','regions','countries','sourceUrls','sourceNote','origin','risk','editorialReview','verification','reviewedBy','humanReview']);
 
 function fmValue(v) {
   if (Array.isArray(v)) return JSON.stringify(v.map(x => String(x)));
