@@ -4,6 +4,34 @@ Append new entries at the top. Record what changed, the commits, the tests with 
 
 ---
 
+## 2026-12-13: The gate and the newsroom are driven by dispatch, not by cron
+
+**Why.** GitHub's scheduler delivered 1 scheduled gate sweep and 1 scheduled newsroom run in
+four hours on 2026-12-13, against crons asking for 72 and 96 fires a day. Measured across
+2026-11-08..2026-12-13 every scheduled workflow here ran two or three times a day. A cleared
+story sat in the queue behind that.
+
+- New `.github/workflows/ticker.yml`: each tick dispatches the publication gate
+  (`dry_run=false`), dispatches the newsroom (`mode=production`) every fourth tick, sleeps one
+  interval, then dispatches the next tick. `actions: write` and `contents: read` only; it never
+  writes to the repository and never touches `NUVELLUM_AUTOPUBLISH` or `NUVELLUM_NEWSROOM_LIVE`.
+- Defaults: 13-minute interval (just over the gate's 12-minute publication gap), newsroom
+  hourly. Overridable with `NUVELLUM_TICK_INTERVAL_MINUTES` and `NUVELLUM_TICK_NEWSROOM_EVERY`.
+- Kill switch: `NUVELLUM_TICKER=off`. The tick in flight finishes and does not hand on.
+- The ticker keeps its own cron as a backstop; a scheduled fire stands down when a chain is
+  already running, so it can restart a dead chain but never doubles one.
+- `docs/SCHEDULING.md` documents the mechanism, the kill switches, the runner cost, and the
+  Vercel Schedules alternative that was not built (it needs a second GitHub token in a second
+  system).
+- `tests/ticker-workflow.test.mjs`: six static tests over the workflow, including that the gate
+  is dispatched with `dry_run=false` (the default would evaluate and merge nothing), that the
+  interval is not shorter than the publication gap, and that no untrusted input is interpolated
+  into a shell step.
+
+**Blocked, needs the owner.** Nothing. The ticker uses the run's own `GITHUB_TOKEN`.
+
+---
+
 ## 2026-09-30: Production redeploy trigger after editorial queue merge
 
 - Editorial PRs #127–#133 and social-card publishing are merged into current `main`.
