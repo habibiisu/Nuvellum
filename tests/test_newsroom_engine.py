@@ -185,6 +185,28 @@ class LegalRiskHoldTests(unittest.TestCase):
         self.assertIn("allegation", engine.legal_risk_hold(
             {"title": "Report", "dek": "Summary", "body": "The filing alleges that Marcus Webb defrauded investors."}))
 
+    def test_an_animal_company_or_stadium_age_is_not_a_minor(self):
+        cases = (
+            ("Escaped Bengal tiger recaptured alive in India",
+             "A 12-year-old Bengal tiger escaped from a rescue centre."),
+            ("Rival buys the business", "The 12-year-old company was sold on Monday."),
+            ("Ground reopens", "A 9-year-old stadium reopens after repairs."),
+        )
+        for title, dek in cases:
+            with self.subTest(dek=dek):
+                self.assertEqual(engine.legal_risk_hold({"title": title, "dek": dek, "body": ""}), "")
+
+    def test_a_bare_age_in_a_person_sentence_still_parks(self):
+        for dek in ("A 12-year-old boy was reported missing.",
+                    "Police said the 16-year-old student was unhurt."):
+            with self.subTest(dek=dek):
+                self.assertIn("minor", engine.legal_risk_hold({"title": "Report", "dek": dek, "body": ""}))
+
+    def test_explicit_terms_always_park(self):
+        for dek in ("The report named no minors.", "The report named no juvenile offenders."):
+            with self.subTest(dek=dek):
+                self.assertIn("minor", engine.legal_risk_hold({"title": "Report", "dek": dek, "body": ""}))
+
     def test_a_death_mentioned_in_passing_does_not_park_a_story(self):
         self.assertEqual(engine.legal_risk_hold(
             {"title": "Fallout 4 players share eight self-imposed rules",
