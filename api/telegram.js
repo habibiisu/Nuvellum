@@ -130,17 +130,25 @@ function answerText(interaction) {
  * a busy model answers 429/5xx, a bad request does not.
  */
 async function requestAnswer({ env, fetchImpl, messages, model }) {
-  const res = await fetchImpl(GEMINI_API, {
-    method: 'POST',
-    headers: { 'x-goog-api-key': env.GEMINI_API_KEY || '', 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model,
-      input: conversationSteps(messages),
-      system_instruction: PERSONA,
-      store: false
-    }),
-    signal: AbortSignal.timeout(MODEL_TIMEOUT_MS)
-  });
+  let res;
+  try {
+    res = await fetchImpl(GEMINI_API, {
+      method: 'POST',
+      headers: { 'x-goog-api-key': env.GEMINI_API_KEY || '', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model,
+        input: conversationSteps(messages),
+        system_instruction: PERSONA,
+        store: false
+      }),
+      signal: AbortSignal.timeout(MODEL_TIMEOUT_MS)
+    });
+  } catch (cause) {
+    // A slow model, a dropped connection or a timeout is worth one more try on another model.
+    const error = new Error(`model call failed: ${cause && cause.message}`);
+    error.retryable = true;
+    throw error;
+  }
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
     const error = new Error(`model refused the request (${res.status}): ${JSON.stringify(body).slice(0, 300)}`);

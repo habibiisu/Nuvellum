@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createTelegramHandler } from '../api/telegram.js';
-import { PERSONA, GREETING, RESET_REPLY, FAILURE_REPLY } from '../scripts/lib/telegram/persona.mjs';
+import { PERSONA, MODEL, FALLBACK_MODELS, GREETING, RESET_REPLY, FAILURE_REPLY } from '../scripts/lib/telegram/persona.mjs';
 
 const ENV = { TELEGRAM_BOT_TOKEN: 'test-token', TELEGRAM_WEBHOOK_SECRET: 'test-secret', GEMINI_API_KEY: 'test-key' };
 const SECRET_HEADER = { 'x-telegram-bot-api-secret-token': 'test-secret' };
@@ -122,7 +122,7 @@ test('a busy model falls through to the next one instead of apologising', async 
     const body = init.body ? JSON.parse(init.body) : null;
     calls.push({ url, body });
     if (String(url).includes('generativelanguage')) {
-      if (body.model === 'gemini-3.8-flash') {
+      if (body.model === MODEL) {
         return new Response(JSON.stringify({ error: { message: 'high demand', code: 'service_unavailable' } }), { status: 503 });
       }
       return new Response(JSON.stringify({ status: 'completed', steps: [{ type: 'model_output', content: [{ type: 'text', text: 'From the fallback.' }] }] }), { status: 200 });
@@ -132,7 +132,7 @@ test('a busy model falls through to the next one instead of apologising', async 
   const handler = createTelegramHandler({ env: ENV, fetchImpl });
   await post(handler, textUpdate(21, 'hello'));
   const models = calls.filter((c) => c.url.includes('generativelanguage')).map((c) => c.body.model);
-  assert.deepEqual(models, ['gemini-3.8-flash', 'gemini-3.5-flash-lite']);
+  assert.deepEqual(models, [MODEL, FALLBACK_MODELS[0]]);
   const sent = calls.filter((c) => String(c.url).includes('sendMessage')).map((c) => c.body.text);
   assert.deepEqual(sent, ['From the fallback.']);
 });
@@ -143,4 +143,27 @@ test('a request the model rejects outright is not retried', async () => {
   await post(handler, textUpdate(22, 'hello'));
   assert.equal(calls.filter((c) => c.url.includes('generativelanguage')).length, 1);
   assert.deepEqual(sent(), [FAILURE_REPLY]);
+});
+
+test('a model that times out falls through to the next one', async () => {
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    const body = init.body ? JSON.parse(init.body) : null;
+    calls.push({ url, body });
+    if (String(url).includes('generativelanguage')) {
+      if (body.model === MODEL) {
+        const abort = new Error('The operation was aborted due to timeout');
+        abort.name = 'TimeoutError';
+        throw abort;
+      }
+      return new Response(JSON.stringify({ status: 'completed', steps: [{ type: 'model_output', content: [{ type: 'text', text: 'Answered by the second model.' }] }] }), { status: 200 });
+    }
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+  };
+  const handler = createTelegramHandler({ env: ENV, fetchImpl });
+  await post(handler, textUpdate(31, 'hello'));
+  const models = calls.filter((c) => c.url.includes('generativelanguage')).map((c) => c.body.model);
+  assert.deepEqual(models, [MODEL, FALLBACK_MODELS[0]]);
+  const sent = calls.filter((c) => String(c.url).includes('sendMessage')).map((c) => c.body.text);
+  assert.deepEqual(sent, ['Answered by the second model.']);
 });
