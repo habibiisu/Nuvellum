@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-13"
 publishedAt: "2026-12-13T17:47:21Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Rivian", "autonomous vehicles", "Uber", "artificial intelligence", "robotaxis"]
 regions: ["north-america"]
