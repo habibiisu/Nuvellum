@@ -6,14 +6,17 @@
 //  Setup and webhook steps: docs/TELEGRAM_BOT.md.
 // =============================================================================
 
-/** Which Gemini model answers first. Flash is fast and cheap enough for a chat. */
-export const MODEL = 'gemini-3.8-flash';
+/**
+ * Which Gemini model answers first. A chat needs a quick answer more than a deep one:
+ * the lite model replies in a couple of seconds where the big ones can take 20s or more.
+ */
+export const MODEL = 'gemini-3.5-flash-lite';
 
 /**
  * Tried in order when the model above is busy (a demand spike answers 503).
  * Every model here must accept the same request shape as MODEL.
  */
-export const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
+export const FALLBACK_MODELS = ['gemini-3.6-flash', 'gemini-flash-lite-latest'];
 
 /** How many recent messages (your turns and the bot's, together) it keeps per chat. */
 export const HISTORY_MESSAGES = 8;
