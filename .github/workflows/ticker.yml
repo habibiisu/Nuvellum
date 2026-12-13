@@ -1,0 +1,103 @@
+name: Nuvellum ticker
+
+# Drives the gate and the newsroom with workflow_dispatch instead of cron.
+#
+# GitHub's scheduler is best-effort and this repository sees a small fraction of the
+# fires it asks for: measured 2026-11-08..2026-12-13, every scheduled workflow here ran
+# two or three times a day whatever its cron said (the newsroom asks for 96 a day and got
+# 2-3; the gate asked for 72 and swept once in a morning). A dispatch is a queued request
+# with a run attached, not a hint, so this workflow chains itself: each tick dispatches
+# the gate, dispatches the newsroom when the tick is due, waits one interval, then
+# dispatches the next tick.
+#
+# Stop it: set the repository variable NUVELLUM_TICKER to "off". The tick in flight
+# finishes and does not hand on, so the chain stops within one interval. Nothing else
+# changes: each workflow it dispatches keeps its own kill switch (NUVELLUM_AUTOPUBLISH
+# for the gate, NUVELLUM_NEWSROOM_LIVE for the newsroom), and those still decide whether
+# a dispatched run may write or merge.
+#
+# Cadence, both overridable as repository variables:
+# - NUVELLUM_TICK_INTERVAL_MINUTES (default 13): one tick every 13 minutes, just over the
+#   gate's 12-minute publication gap, so a cleared story is picked up in the next slot.
+# - NUVELLUM_TICK_NEWSROOM_EVERY (default 4): a newsroom run every fourth tick, which is
+#   the hourly cadence the owner asked for on 2026-10-01. Set 0 to stop newsroom ticks and
+#   drive only the gate.
+#
+# The schedule below is a backstop, not the driver: if the chain ever dies (a dispatch
+# fails, the chain is cancelled, Actions is paused) a scheduled fire restarts it. It stands
+# down when a chain is already running.
+
+on:
+  schedule:
+    - cron: "9,24,39,54 * * * *"
+  workflow_dispatch:
+    inputs:
+      tick:
+        description: "Tick number in the chain (informational; the chain passes it on)"
+        required: false
+        default: "1"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: nuvellum-ticker
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    if: vars.NUVELLUM_TICKER != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      TICK: ${{ inputs.tick || '1' }}
+      INTERVAL_MINUTES: ${{ vars.NUVELLUM_TICK_INTERVAL_MINUTES || '13' }}
+      NEWSROOM_EVERY: ${{ vars.NUVELLUM_TICK_NEWSROOM_EVERY || '4' }}
+    steps:
+      - name: Stand down if a chain is already running
+        if: github.event_name == 'schedule'
+        run: |
+          set -euo pipefail
+          active=$(gh run list --repo "$REPO" --workflow ticker.yml --limit 20 \
+            --json status --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length')
+          echo "Active ticker runs: $active"
+          if [ "$active" -gt 1 ]; then
+            echo "A chain is already running; this backstop stands down."
+            echo "STAND_DOWN=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Dispatch the publication gate
+        if: env.STAND_DOWN != '1'
+        run: |
+          set -euo pipefail
+          gh workflow run auto-publish.yml --repo "$REPO" --ref main -f dry_run=false
+          echo "Tick $TICK: dispatched the publication gate."
+
+      - name: Dispatch the newsroom when this tick is due
+        if: env.STAND_DOWN != '1'
+        run: |
+          set -euo pipefail
+          if [ "$NEWSROOM_EVERY" = "0" ]; then
+            echo "Tick $TICK: newsroom ticks are off (NUVELLUM_TICK_NEWSROOM_EVERY=0)."
+            exit 0
+          fi
+          if [ $(( TICK % NEWSROOM_EVERY )) -ne 1 ]; then
+            echo "Tick $TICK: newsroom not due yet (every $NEWSROOM_EVERY ticks)."
+            exit 0
+          fi
+          gh workflow run newsroom-migration.yml --repo "$REPO" --ref main -f mode=production
+          echo "Tick $TICK: dispatched the newsroom."
+
+      - name: Wait one interval
+        if: env.STAND_DOWN != '1'
+        run: sleep $(( INTERVAL_MINUTES * 60 ))
+
+      - name: Hand the chain on
+        if: env.STAND_DOWN != '1'
+        run: |
+          set -euo pipefail
+          gh workflow run ticker.yml --repo "$REPO" --ref main -f tick=$(( TICK + 1 ))
+          echo "Tick $TICK: handed on tick $(( TICK + 1 ))."
