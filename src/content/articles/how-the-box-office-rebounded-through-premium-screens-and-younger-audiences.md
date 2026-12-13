@@ -1,5 +1,5 @@
 ---
-title: "how the box office rebounded through premium screens and younger audiences"
+title: "How the box office rebounded through premium screens and younger audiences"
 dek: "Driven by blockbuster hits and a surge in young cinemagoers, the film industry has returned to pre-pandemic profits, though total admissions remain below 2019 levels."
 section: "Film & TV"
 type: "News"
