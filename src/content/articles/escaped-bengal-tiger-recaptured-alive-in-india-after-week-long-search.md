@@ -19,6 +19,15 @@ editorialReview: "passed"
 reviewedBy: ""
 verification: "uncertain"
 humanReview: "names a minor or a person under 18"
+image: "/uploads/articles/escaped-bengal-tiger-recaptured-alive-in-india-after-week-long-search.jpg"
+imageAlt: "Eye Of A Tiger (93600277)"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Eye Of A Tiger (93600277)"
+imageCredit: "Rohit Varma"
+imageLicense: "CC BY-SA 3.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Eye_Of_A_Tiger_(93600277).jpeg"
 ---
 
 ## Recapture after extensive search
