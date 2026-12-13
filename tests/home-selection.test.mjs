@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { selectHome, selectAcrossDesks, loadPublished, byNewest, HERO_WINDOW } from '../scripts/lib/home-selection.mjs';
+import { selectHome, selectAcrossDesks, loadPublished, byNewest, HERO_WINDOW, LEAD_MAX_AGE_DAYS } from '../scripts/lib/home-selection.mjs';
 import { storyImage, hasStoryImage } from '../src/lib/story-image.js';
 
 let n = 0;
@@ -144,9 +144,17 @@ test('the repository homepage: the real manual story is placed, and every origin
     const newest = published.find((a) => a.origin === origin);
     assert.ok(onPage.has(newest.slug), `${newest.slug} (${origin}) is on the homepage`);
   }
+  // The lead is a World story while World is filing, and the newest eligible filing once World has gone quiet.
+  const newest = [...published].sort(byNewest)[0];
+  const gapDays = (a) => Math.abs(Date.parse(a.publishedAt || a.date) - Date.parse(newest.publishedAt || newest.date)) / 86400000;
+  const current = (a) => Boolean(a) && gapDays(a) <= LEAD_MAX_AGE_DAYS;
+  const byRecency = [...published].sort(byNewest);
   const world = published.filter((a) => a.section === 'World');
-  const expected = world.slice(0, HERO_WINDOW).find(hasStoryImage) || world[0] || published.slice(0, HERO_WINDOW).find(hasStoryImage);
-  assert.equal(home.hero.slug, expected.slug, 'hero = newest World story with a picture (then any recent story with one)');
+  const worldPicture = world.slice(0, HERO_WINDOW).find(hasStoryImage);
+  const anyPicture = byRecency.slice(0, HERO_WINDOW).find(hasStoryImage);
+  const expected = (current(worldPicture) && worldPicture) || (current(world[0]) && world[0]) || (current(anyPicture) && anyPicture) || newest;
+  assert.equal(home.hero.slug, expected.slug, 'hero = a current World story, else the newest eligible filing');
+  assert.ok(gapDays(home.hero) <= LEAD_MAX_AGE_DAYS, 'the lead is never more than LEAD_MAX_AGE_DAYS behind the newest filing');
 });
 
 test('hero: a fresh story with a picture leads instead of a text-led hero; nothing changes without pictures', () => {
@@ -178,7 +186,7 @@ test('images: manual stories show only their own image; text-led ones produce no
 
 test('renderer and legacy injector both place every origin, and never emit an image without a source', () => {
   const renderer = readFileSync(new URL('../scripts/render-editorial-home.mjs', import.meta.url), 'utf8');
-  assert.match(renderer, /selectHome\(loadPublished\(articlesDir\)\)/);
+  assert.match(renderer, /selectHome\(loadPublished\(articlesDir\), LEAD_PIN\)/);
   assert.doesNotMatch(renderer, /origin\s*===\s*'automation'/);
   const injector = readFileSync(new URL('../scripts/inject-home-content.mjs', import.meta.url), 'utf8');
   assert.doesNotMatch(injector, /\.filter\(a => a\.origin === 'automation'\)/, 'no origin filter on homepage stories');
@@ -203,4 +211,42 @@ test('Across the Desks favours several editorial beats instead of five consecuti
   ];
   assert.deepEqual(slugs(selectAcrossDesks(stories)), ['film1','world1','business1','tech1','sports1']);
   assert.deepEqual(slugs(selectAcrossDesks(stories.slice(0,3))), ['film1','anime1','game1']);
+});
+
+test('the lead follows the newest filing once World has gone quiet', () => {
+  const at = (date) => ({ date, publishedAt: `${date}T09:00:00Z` });
+  const oldWorld = story({ slug: 'world-old', section: 'World', ...at('2026-10-18'), image: '/uploads/articles/w.jpg' });
+  const sport = story({ slug: 'sport-new', section: 'Sports', ...at('2026-12-13'), image: '/uploads/articles/s.jpg' });
+  const film = story({ slug: 'film-new', section: 'Film & TV', ...at('2026-12-13') });
+  assert.equal(selectHome([sport, film, oldWorld]).hero.slug, 'sport-new', 'a fresh pictured story leads instead of a two-month-old World lead');
+  // Nothing fresh has a picture: the newest filing still leads, text-led.
+  assert.equal(selectHome([film, oldWorld]).hero.slug, 'film-new');
+});
+
+test('World keeps the lead while World is filing', () => {
+  const at = (date) => ({ date, publishedAt: `${date}T09:00:00Z` });
+  const world = story({ slug: 'world-new', section: 'World', ...at('2026-12-13'), image: '/uploads/articles/w.jpg' });
+  const film = story({ slug: 'film-new', section: 'Film & TV', ...at('2026-12-13') });
+  assert.equal(selectHome([world, film]).hero.slug, 'world-new');
+});
+
+test('the lead never lags the newest filing by more than LEAD_MAX_AGE_DAYS', () => {
+  const at = (date) => ({ date, publishedAt: `${date}T09:00:00Z` });
+  const newest = story({ slug: 'newest', section: 'Film & TV', ...at('2026-12-13') });
+  for (const gap of [0, 1, 2, 3]) {
+    const day = String(13 - gap).padStart(2, '0');
+    const world = story({ slug: `world-${gap}`, section: 'World', ...at(`2026-12-${day}`), image: '/uploads/articles/w.jpg' });
+    assert.equal(selectHome([newest, world]).hero.slug, `world-${gap}`, `a World story ${gap} day(s) older still leads`);
+  }
+  const stale = story({ slug: 'world-stale', section: 'World', ...at('2026-12-09'), image: '/uploads/articles/w.jpg' });
+  assert.equal(selectHome([newest, stale]).hero.slug, 'newest', 'four days behind the newest filing, freshness wins');
+});
+
+test('a deliberate pin leads; an expired or unpublished pin is ignored', () => {
+  const at = (date) => ({ date, publishedAt: `${date}T09:00:00Z` });
+  const newest = story({ slug: 'newest', section: 'Film & TV', ...at('2026-12-13') });
+  const older = story({ slug: 'pinned', section: 'World', ...at('2026-11-01'), image: '/uploads/articles/p.jpg' });
+  assert.equal(selectHome([newest, older], { pinnedSlug: 'pinned' }).hero.slug, 'pinned');
+  assert.equal(selectHome([newest, older], { pinnedSlug: 'not-published' }).hero.slug, 'newest');
+  assert.equal(selectHome([newest, older], { pinnedSlug: '' }).hero.slug, 'newest');
 });
