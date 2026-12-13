@@ -13,7 +13,7 @@
 //
 // Setup, webhook registration and troubleshooting: docs/TELEGRAM_BOT.md
 
-import { PERSONA, MODEL, HISTORY_MESSAGES, GREETING, RESET_REPLY, FAILURE_REPLY } from '../scripts/lib/telegram/persona.mjs';
+import { PERSONA, MODEL, FALLBACK_MODELS, HISTORY_MESSAGES, GREETING, RESET_REPLY, FAILURE_REPLY } from '../scripts/lib/telegram/persona.mjs';
 
 const TELEGRAM_API = 'https://api.telegram.org';
 const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta/interactions';
@@ -22,6 +22,7 @@ const DEDUPE_TTL_SECONDS = 10 * 60;
 const MAX_INPUT_CHARS = 4000;
 const TELEGRAM_MAX_CHARS = 4000;
 const REQUEST_TIMEOUT_MS = 30000;
+const MODEL_TIMEOUT_MS = 20000;
 const NON_TEXT_REPLY = 'I can only read text for now. Send me a message and I will answer.';
 
 function json(body, status = 200) {
@@ -124,26 +125,58 @@ function answerText(interaction) {
     .trim();
 }
 
-async function askGemini({ env, fetchImpl, messages }) {
+/**
+ * One model call. Errors carry `retryable` when another model or another try could work:
+ * a busy model answers 429/5xx, a bad request does not.
+ */
+async function requestAnswer({ env, fetchImpl, messages, model }) {
   const res = await fetchImpl(GEMINI_API, {
     method: 'POST',
     headers: { 'x-goog-api-key': env.GEMINI_API_KEY || '', 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: env.GEMINI_MODEL || MODEL,
+      model,
       input: conversationSteps(messages),
       system_instruction: PERSONA,
       store: false
     }),
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+    signal: AbortSignal.timeout(MODEL_TIMEOUT_MS)
   });
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`model refused the request (${res.status}): ${JSON.stringify(body).slice(0, 300)}`);
+  if (!res.ok) {
+    const error = new Error(`model refused the request (${res.status}): ${JSON.stringify(body).slice(0, 300)}`);
+    error.retryable = res.status === 429 || res.status >= 500;
+    throw error;
+  }
   if (body.status && body.status !== 'completed' && body.status !== 'incomplete') {
-    throw new Error(`model finished with status ${body.status}`);
+    const error = new Error(`model finished with status ${body.status}`);
+    error.retryable = body.status === 'failed' || body.status === 'in_progress';
+    throw error;
   }
   const text = answerText(body);
   if (!text) throw new Error('model returned no text');
   return text;
+}
+
+/**
+ * Ask the model, walking through the fallback models when one is busy.
+ * A model under heavy demand answers 503 and a different model usually is not,
+ * so a person gets an answer instead of an apology.
+ */
+async function askGemini({ env, fetchImpl, messages }) {
+  const candidates = [env.GEMINI_MODEL || MODEL, ...FALLBACK_MODELS].filter(Boolean);
+  let lastError;
+  for (const model of candidates) {
+    try {
+      const text = await requestAnswer({ env, fetchImpl, messages, model });
+      if (model !== candidates[0]) console.log(`telegram: answered with fallback model ${model}`);
+      return text;
+    } catch (error) {
+      lastError = error;
+      if (!error.retryable) throw error;
+      console.error(`telegram: ${model} not usable right now (${error.message})`);
+    }
+  }
+  throw lastError;
 }
 
 async function sendMessage({ token, chatId, text, fetchImpl }) {
