@@ -115,3 +115,32 @@ test('a retried update is answered once', async () => {
   await post(handler, textUpdate(7, 'hello'));
   assert.equal(sent().length, 1);
 });
+
+test('a busy model falls through to the next one instead of apologising', async () => {
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    const body = init.body ? JSON.parse(init.body) : null;
+    calls.push({ url, body });
+    if (String(url).includes('generativelanguage')) {
+      if (body.model === 'gemini-3.8-flash') {
+        return new Response(JSON.stringify({ error: { message: 'high demand', code: 'service_unavailable' } }), { status: 503 });
+      }
+      return new Response(JSON.stringify({ status: 'completed', steps: [{ type: 'model_output', content: [{ type: 'text', text: 'From the fallback.' }] }] }), { status: 200 });
+    }
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+  };
+  const handler = createTelegramHandler({ env: ENV, fetchImpl });
+  await post(handler, textUpdate(21, 'hello'));
+  const models = calls.filter((c) => c.url.includes('generativelanguage')).map((c) => c.body.model);
+  assert.deepEqual(models, ['gemini-3.8-flash', 'gemini-3.5-flash-lite']);
+  const sent = calls.filter((c) => String(c.url).includes('sendMessage')).map((c) => c.body.text);
+  assert.deepEqual(sent, ['From the fallback.']);
+});
+
+test('a request the model rejects outright is not retried', async () => {
+  const { fetchImpl, calls, sent } = stubs({ geminiStatus: 400 });
+  const handler = createTelegramHandler({ env: ENV, fetchImpl });
+  await post(handler, textUpdate(22, 'hello'));
+  assert.equal(calls.filter((c) => c.url.includes('generativelanguage')).length, 1);
+  assert.deepEqual(sent(), [FAILURE_REPLY]);
+});

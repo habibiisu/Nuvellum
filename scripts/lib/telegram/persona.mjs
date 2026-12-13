@@ -6,8 +6,14 @@
 //  Setup and webhook steps: docs/TELEGRAM_BOT.md.
 // =============================================================================
 
-/** Which Gemini model answers. Flash is fast and cheap enough for a chat. */
+/** Which Gemini model answers first. Flash is fast and cheap enough for a chat. */
 export const MODEL = 'gemini-3.8-flash';
+
+/**
+ * Tried in order when the model above is busy (a demand spike answers 503).
+ * Every model here must accept the same request shape as MODEL.
+ */
+export const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
 
 /** How many recent messages (your turns and the bot's, together) it keeps per chat. */
 export const HISTORY_MESSAGES = 8;
@@ -32,4 +38,4 @@ export const GREETING = `Hi. I am a small assistant that lives in Telegram. Ask 
 export const RESET_REPLY = `Done. I have forgotten this conversation, so the next message starts fresh.`;
 
 /** Sent when the model call fails, so a person never waits in silence. */
-export const FAILURE_REPLY = `Sorry, I could not think of an answer just now. Try again in a moment.`;
+export const FAILURE_REPLY = `The model behind me is overloaded right now, which is not your fault. Send that again in a few seconds and I will answer.`;
