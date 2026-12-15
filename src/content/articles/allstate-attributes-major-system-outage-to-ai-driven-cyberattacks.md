@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-15"
 publishedAt: "2026-12-15T23:53:30Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Cybersecurity", "Artificial Intelligence", "Insurance", "Data Breach"]
 regions: ["north-america"]
