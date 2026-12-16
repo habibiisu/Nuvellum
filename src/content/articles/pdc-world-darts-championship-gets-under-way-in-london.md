@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-16"
 publishedAt: "2026-12-16T20:24:21Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Darts", "Luke Littler", "Alexandra Palace", "World Darts Championship"]
 regions: ["europe-central-asia"]
