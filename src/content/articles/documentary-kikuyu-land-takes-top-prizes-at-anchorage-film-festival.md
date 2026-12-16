@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-16"
 publishedAt: "2026-12-16T20:24:06Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Anchorage International Film Festival", "Documentary", "Kikuyu Land", "Kenya", "Film Awards"]
 regions: ["north-america", "sub-saharan-africa"]
