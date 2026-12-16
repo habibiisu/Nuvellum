@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/early-look-at-the-competitive-2027-game-awards-race.jpg"
+imageAlt: "The Playstack team accepting the Game of the Year Award at the 25th Game Developers Choice Awards"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: The Playstack team accepting the Game of the Year Award at the 25th Game Developers Choice Awards"
+imageCredit: "Official GDC"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Balatro_-_Game_Developers_Choice_Awards_2025.jpg"
 ---
 
 ## Frontrunners and heavy hitters
