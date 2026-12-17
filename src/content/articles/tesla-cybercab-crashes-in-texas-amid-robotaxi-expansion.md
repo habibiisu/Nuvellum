@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-17"
 publishedAt: "2026-12-17T22:58:58Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Tesla", "Cybercab", "autonomous vehicles", "transportation", "regulation"]
 regions: ["north-america"]
