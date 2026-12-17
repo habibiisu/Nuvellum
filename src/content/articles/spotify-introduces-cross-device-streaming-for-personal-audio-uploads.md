@@ -1,12 +1,12 @@
 ---
 title: "Spotify introduces cross-device streaming for personal audio uploads"
 dek: "Users can now upload and stream personal recordings across multiple devices, matching features already offered by competitors."
-section: "Technology"
+section: "Film & TV"
 type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-17"
 publishedAt: "2026-12-17T14:39:51Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Spotify", "audio streaming", "apps"]
 regions: ["north-america"]
