@@ -1,7 +1,26 @@
 import { createPublicKey, verify as verifySignature } from 'node:crypto';
 
 const ISSUER = 'https://token.actions.githubusercontent.com';
+const DEFAULT_REPOSITORY = 'habibiisu/Nuvellum';
 let jwksPromise;
+
+/**
+ * The repository identity a Brief token must name: owner/repo.
+ *
+ * Read from the deployment instead of being frozen in the code, because a rename or
+ * transfer changes every token's `repository` and `workflow_ref` claims at once. An
+ * explicit NUVELLUM_BRIEF_REPOSITORY wins, then the repository Vercel deployed from,
+ * then the current default. This only chooses what to compare against; a token that
+ * names any other repository is still rejected.
+ */
+export function expectedRepository(env = process.env) {
+  const explicit = String(env.NUVELLUM_BRIEF_REPOSITORY || '').trim();
+  if (/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(explicit)) return explicit;
+  const owner = String(env.VERCEL_GIT_REPO_OWNER || '').trim();
+  const slug = String(env.VERCEL_GIT_REPO_SLUG || '').trim();
+  if (owner && slug) return `${owner}/${slug}`;
+  return DEFAULT_REPOSITORY;
+}
 
 const decodeJson = (part) => JSON.parse(Buffer.from(part, 'base64url').toString('utf8'));
 
@@ -28,7 +47,8 @@ const hasAudience = (claim, wanted) => Array.isArray(claim) ? claim.includes(wan
 
 export async function verifyGitHubOidc(token, {
   audience = 'nuvellum-brief-send',
-  repository = 'Sh-010/Nuvellum',
+  env = process.env,
+  repository = expectedRepository(env),
   workflow = '.github/workflows/brief-send.yml',
   ref = 'refs/heads/main',
   now = () => Math.floor(Date.now() / 1000),
