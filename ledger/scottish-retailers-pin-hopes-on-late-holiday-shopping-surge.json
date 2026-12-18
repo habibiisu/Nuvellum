@@ -1,0 +1,79 @@
+{
+  "slug": "scottish-retailers-pin-hopes-on-late-holiday-shopping-surge",
+  "url": "https://www.nuvellum.news/article/scottish-retailers-pin-hopes-on-late-holiday-shopping-surge",
+  "title": "Scottish retailers pin hopes on late holiday shopping surge",
+  "risk": "low",
+  "firstSeenAt": "2026-12-18T23:11:12.014Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T23:11:12.014Z",
+      "remoteId": "219",
+      "remoteUrl": "https://t.me/nuvellum/219",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-18T23:11:12.014Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T23:11:12.014Z",
+      "remoteId": "1277147205491143_122125747563497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125747563497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-18T23:11:12.014Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T23:11:12.014Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T23:11:12.014Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T23:11:12.014Z"
+    },
+    "threads": {
+      "containerId": "17960395923321818",
+      "containerCreatedAt": "2026-12-18T23:11:23.972Z",
+      "updatedAt": "2026-12-18T23:11:12.014Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T23:11:12.014Z",
+      "remoteId": "18141690118636962",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-18T23:11:12.014Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-18T23:11:12.014Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-18T23:11:12.014Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
