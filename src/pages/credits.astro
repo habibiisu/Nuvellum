@@ -3,13 +3,16 @@
 // on article pages, cards and the front page (data: src/data/image-credits.json).
 import InteriorShell from '../components/InteriorShell.astro';
 import { getArticles } from '../lib/articles';
-import { imageCredit } from '../lib/image-credits.js';
+import { resolveCredit } from '../lib/image-credits.js';
 
 const rows = (await getArticles())
-  .map(article => ({ article, credit: article.imageProvider === 'wikimedia' ? { kind:'photo', source:'Wikimedia Commons', caption:article.imageCaption || 'File photo', author:article.imageCredit || 'Unknown creator', license:article.imageLicense || '', licenseUrl:article.imageLicenseUrl || '', descriptionUrl:article.imageSourcePage || '', path:article.image } : imageCredit(article.slug, article.image) }))
-  .filter(r => r.credit && r.article.image)
+  .flatMap(article => {
+    const credit = resolveCredit(article);
+    return credit ? [{ article, credit }] : [];
+  })
   .sort((a, b) => a.article.title.localeCompare(b.article.title));
 const photos = rows.filter(r => r.credit.kind === 'photo').length;
+const illustrations = rows.filter(r => r.credit.kind === 'illustration').length;
 const licence = (c: any) => (/public domain|^pd/i.test(c.license) ? 'Public domain' : c.license);
 ---
 <InteriorShell
@@ -28,8 +31,8 @@ const licence = (c: any) => (/public domain|^pd/i.test(c.license) ? 'Public doma
       <aside class="desk-aside" data-reveal style="--d:220ms">
         <dl class="facts">
           <div><dt>Photographs</dt><dd>{photos}</dd></div>
-          <div><dt>Illustrations</dt><dd>{rows.length - photos}</dd></div>
-          <div><dt>Source</dt><dd style="font-size:15px">Wikimedia Commons</dd></div>
+          <div><dt>Illustrations</dt><dd>{illustrations}</dd></div>
+          <div><dt>Source</dt><dd style="font-size:15px">Wikimedia Commons · Nuvellum</dd></div>
         </dl>
       </aside>
     </header>
@@ -40,7 +43,7 @@ const licence = (c: any) => (/public domain|^pd/i.test(c.license) ? 'Public doma
           <span class="eyebrow">{article.section}</span>
           <div>
             <h3 class="headline"><a href={`/article/${article.slug}`}>{article.title}</a></h3>
-            <p style="-webkit-line-clamp:3">{credit.caption}{credit.kind === 'photo' ? <>. Photo: <a href={credit.descriptionUrl} rel="noopener">{credit.author}</a>, {credit.source}</> : '. Nuvellum editorial illustration'}</p>
+            <p style="-webkit-line-clamp:3">{credit.kind === 'photo' ? <>{credit.caption}. Photo: <a href={credit.descriptionUrl} rel="noopener">{credit.author}</a>, {credit.source}</> : (credit.caption || 'Nuvellum editorial illustration')}</p>
           </div>
           <div class="entry-meta">{credit.kind === 'photo' ? (credit.licenseUrl && !/public domain|^pd/i.test(credit.license) ? <a href={credit.licenseUrl} rel="noopener license">{licence(credit)}</a> : licence(credit)) : 'Nuvellum'}</div>
         </article>

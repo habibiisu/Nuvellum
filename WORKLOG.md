@@ -4,6 +4,31 @@ Append new entries at the top. Record what changed, the commits, the tests with 
 
 ---
 
+## 2026-12-19: Ticker, masthead and image-credit fixes
+
+**What changed.** Three visible defects the owner and the site audit found:
+
+- **Headline ticker.** The marquee scrolled a headline through a 4%-wide edge fade, so a phone
+  reader saw a fragment cut mid-word ("hCrunch announces ... leadi"). Desktop and tablet now fade
+  the edges over a fixed 44px, and at 620px and below the ticker stops scrolling: it shows the
+  newest headline from the left edge, truncated with an ellipsis. The ticker itself stays.
+- **Masthead.** Below 900px the nav was a horizontal scroller with a hidden scrollbar, so Sports
+  and Opinion sat off-screen with no sign they existed, and "Screen & Play" was cut mid-word. The
+  nav now wraps onto as many rows as it needs. Desktop layout is unchanged.
+- **Image credits.** `/credits` reported "Illustrations 0" because only backfilled photographs
+  were counted; Nuvellum's own AI illustrations were dropped. `resolveCredit()` in
+  `src/lib/image-credits.js` now returns an `illustration` row for art under `/generated/ai/`, and
+  the page counts and lists it (5 illustrations in use; the other 3 SVGs belong to risk-flagged
+  stories whose art `storyImage()` correctly withholds).
+
+**Opinion.** The desk has a route, a section page and three draft columns but nothing published,
+so it no longer appears in the masthead. `src/lib/section-nav.js` lists a desk only once it has a
+published story; the link returns by itself when the first column publishes. The route, the
+section page and the sitemap entry are untouched. The footer's Culture column still links
+Opinion.
+
+**Tests.** `npm test` (486 tests, 0 failures), `npm run build`, `git status` clean.
+
 ## 2026-12-19: Thread-based drafting was built, tested, and dropped
 
 **What was tried.** Drafting each story from the thread rather than from one article: before

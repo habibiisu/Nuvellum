@@ -7,6 +7,7 @@ import SiteFooter from './SiteFooter.astro';
 import '../styles/interior.css';
 import { getArticles } from '../lib/articles';
 import { route } from '../lib/interior';
+import { mastheadSections } from '../lib/section-nav.js';
 import { THEME_HEAD, THEME_BODY } from '../lib/theme-boot.js';
 
 type Crumb = { label: string; href?: string };
@@ -49,17 +50,10 @@ const {
   noindex = false
 } = Astro.props;
 
-const nav: [string, string, string][] = [
-  ['world', 'World', '/section/world'],
-  ['business', 'Business', '/section/business'],
-  ['technology', 'Technology', '/section/technology'],
-  ['culture', 'Culture', '/section/culture'],
-  ['entertainment', 'Screen & Play', '/section/entertainment'],
-  ['sports', 'Sports', '/section/sports'],
-  ['opinion', 'Opinion', '/section/opinion']
-];
+const published = await getArticles();
+const nav = mastheadSections(published);
 const letters: [string, string][] = [['n', 'N'], ['u1', 'U'], ['v', 'V'], ['e', 'E'], ['l1', 'L'], ['l2', 'L'], ['u2', 'U'], ['m', 'M']];
-const ticker = (await getArticles()).slice(0, 8);
+const ticker = published.slice(0, 8);
 ---
 <!doctype html>
 <html lang="en">
@@ -97,7 +91,7 @@ const ticker = (await getArticles()).slice(0, 8);
         </div>
       )}
       <nav class="main-nav" aria-label="Primary">
-        {nav.map(([key, label, href]) => <a href={href} aria-current={active === key ? 'page' : undefined}>{label}</a>)}
+        {nav.map(({ key, label, href }) => <a href={href} aria-current={active === key ? 'page' : undefined}>{label}</a>)}
       </nav>
       <div class="header-tools">
         <button class="icon-btn" id="searchOpen" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>

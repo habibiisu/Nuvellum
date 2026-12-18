@@ -16,6 +16,40 @@ export function imageFocus(slug, image) {
   return c?.focus ? `object-position:${c.focus}` : undefined;
 }
 
+/** Nuvellum's own editorial illustrations live under public/generated/ai. */
+const ILLUSTRATION_RE = /^\/generated\/ai\//i;
+
+/**
+ * The credit row for an article's current image, or null when the story has no image at all.
+ * Photographs come from Wikimedia Commons (frontmatter) or the backfill record; Nuvellum's own
+ * AI illustrations are listed as illustrations so the credits page can count them honestly.
+ */
+export function resolveCredit(article) {
+  if (!article || !article.image) return null;
+  if (article.imageProvider === 'wikimedia') {
+    return {
+      kind: 'photo', source: 'Wikimedia Commons',
+      caption: article.imageCaption || 'File photo',
+      author: article.imageCredit || 'Unknown creator',
+      license: article.imageLicense || '',
+      licenseUrl: article.imageLicenseUrl || '',
+      descriptionUrl: article.imageSourcePage || '',
+      path: article.image
+    };
+  }
+  const recorded = imageCredit(article.slug, article.image);
+  if (recorded) return recorded;
+  if (ILLUSTRATION_RE.test(article.image)) {
+    return {
+      kind: 'illustration', source: 'Nuvellum',
+      caption: article.imageCaption || '',
+      author: 'Nuvellum', license: '', licenseUrl: '', descriptionUrl: '',
+      path: article.image
+    };
+  }
+  return null;
+}
+
 /** Plain-text attribution, e.g. "Photo: Jane Doe / Wikimedia Commons, CC BY-SA 4.0". */
 export function creditText(c) {
   if (!c) return '';
