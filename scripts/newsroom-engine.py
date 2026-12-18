@@ -671,7 +671,8 @@ def thread_instructions(thread):
             "to watch next. Do not restate the earlier story, do not repeat a development it already "
             "reported, and never claim a change the source does not report. Do not write \"this "
             "report\", \"the article\", \"the source\" or similar: the reader is reading the story, "
-            "not a summary of it. Keep bodyMarkdown at most 80 words shorter than you otherwise would, "
+            "not a summary of it. Neither sentence may repeat a fact already stated in bodyMarkdown. "
+            "Keep bodyMarkdown at most 80 words shorter than you otherwise would, "
             "so the two additions do not make the story longer. Do not write either sentence inside "
             "bodyMarkdown.\n")
     return (
