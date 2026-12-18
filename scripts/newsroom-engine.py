@@ -15,6 +15,7 @@ import html
 from html.parser import HTMLParser
 import ipaddress
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -137,6 +138,32 @@ NOT_A_PERSON = {
     "Google", "Microsoft", "Amazon", "Tesla", "OpenAI", "Netflix", "Disney", "Paramount",
 }
 VERIFICATION_REVIEWER = "Nuvellum Verification Pipeline"
+# Thread context: what Nuvellum itself has already published about this subject.
+# The archive lookup is pure Python over the search index the run already fetches, so a
+# story costs no extra service and no extra request when there is no earlier coverage.
+THREAD_ARCHIVE_LIMIT = 5        # earlier stories handed to the writer
+THREAD_SHORTLIST_LIMIT = 8      # archive rows the matcher chooses from
+THREAD_MIN_SCORE = 4.0          # idf sum a row needs to reach the shortlist
+THREAD_MIN_TOKEN_IDF = 3.0      # ignore tokens spread across the whole archive
+# Words that are never a subject on their own: they match hundreds of headlines.
+THREAD_STOPWORDS = frozenset("""the a an and or of to in on at by for with from as is are was were be
+been it its this that these those his her their our your my new old first second third last next top
+best more most many much some any all no not now then than into over under after before amid during
+says said say report reports reported update updates live breaking exclusive analysis opinion review
+video photos watch week weeks year years day days month months president prime minister chancellor
+senator governor mayor judge justice general chief secretary director chair chairman ceo king queen
+prince princess united states british american european global world national federal international
+news latest today tomorrow yesterday morning night monday tuesday wednesday thursday friday saturday
+sunday january february march april may june july august september october november december how why
+what who when where which while but if so up out off back down again still just even also very will
+would could should can may might must world business technology science crime sports culture film tv
+anime gaming desk newsroom nuvellum""".split())
+# A draft may only talk about earlier coverage when a thread was actually found.
+EARLIER_COVERAGE_CLAIM = re.compile(
+    r"\b(?:since (?:we|nuvellum) last (?:reported|wrote|covered)|as we (?:reported|wrote)|"
+    r"we (?:reported|wrote) (?:in|earlier|last)|our (?:last|earlier) (?:story|report|coverage)|"
+    r"nuvellum (?:last )?(?:reported|wrote)|in our (?:earlier|previous) (?:story|report|coverage))",
+    re.I)
 TRACK = re.compile(r"^(utm_.*|at_.*|fbclid|gclid|dclid|msclkid|yclid|igshid|mc_cid|mc_eid|_ga|_gl|ref|ref_src|source|src|partner|share)$", re.I)
 USER_AGENT = "NuvellumNewsroom/6.5 (+https://nuvellum.news)"
 MAX_BYTES = 2_000_000
@@ -426,10 +453,13 @@ def index_and_prs(token):
         raise ValueError("GitHub PR list unavailable")
     sources = set()
     published_titles = []
+    archive = []
     pr_titles = []
     for row in indexed:
         if isinstance(row, dict):
             published_titles.append(str(row.get("title", "")))
+            if str(row.get("status") or "published") == "published":
+                archive.append(row)
             for url in row.get("sourceUrls", []):
                 try: sources.add(source_key(url))
                 except ValueError: pass
@@ -439,7 +469,7 @@ def index_and_prs(token):
             try: sources.add(source_key(url))
             except ValueError: pass
     # The live index is newest-first; -100 would compare the *oldest* headlines.
-    return sources, [x for x in pr_titles[:60] + published_titles[:60] if x]
+    return sources, [x for x in pr_titles[:60] + published_titles[:60] if x], archive
 
 
 def duplicate_check(candidate, titles, api_key):
@@ -456,7 +486,113 @@ def duplicate_check(candidate, titles, api_key):
     return d["isDuplicate"]
 
 
-def draft_story(candidate, text, api_key):
+def thread_tokens(text):
+    """Named entities in a headline: capitalised words and the bigrams they form."""
+    tokens = set()
+    caps = [(m.start(), m.end(), m.group(1))
+            for m in re.finditer(r"\b([A-Z][A-Za-z0-9'\u2019&.-]{1,})\b", str(text or ""))]
+    for _, _, word in caps:
+        token = word.lower().strip(".-'\u2019&")
+        if len(token) >= 3 and token not in THREAD_STOPWORDS:
+            tokens.add(token)
+    for (_, end, first), (start, _, second) in zip(caps, caps[1:]):
+        if start - end > 2:
+            continue
+        a, b = first.lower().strip(".-'\u2019&"), second.lower().strip(".-'\u2019&")
+        if a in THREAD_STOPWORDS and b in THREAD_STOPWORDS:
+            continue
+        tokens.add((a + " " + b).strip(".-'\u2019&"))
+    return {token for token in tokens if len(token) >= 3}
+
+
+def thread_shortlist(candidate, archive, limit=THREAD_SHORTLIST_LIMIT):
+    """Earlier Nuvellum stories that share a named entity with this one, newest first.
+
+    A plain lookup over the archive index: no service, no embeddings, no network call.
+    Recall is what matters here, so the bar is low; confirm_thread() decides which of
+    these rows really continue the same thread.
+    """
+    rows = [row for row in archive or [] if isinstance(row, dict) and row.get("title")]
+    if not rows:
+        return []
+    row_tokens = [thread_tokens(" ".join([
+        str(row.get("title") or ""), str(row.get("dek") or ""),
+        " ".join(str(t) for t in row.get("tags") or []),
+        " ".join(str(c) for c in row.get("countries") or [])])) for row in rows]
+    frequency = {}
+    for tokens in row_tokens:
+        for token in tokens:
+            frequency[token] = frequency.get(token, 0) + 1
+    total = len(rows)
+
+    def weight(token):
+        return math.log((total + 1) / (1 + frequency.get(token, 0)))
+
+    wanted = thread_tokens(" ".join([str(candidate.get("title") or ""), str(candidate.get("summary") or "")]))
+    scored = []
+    for row, tokens in zip(rows, row_tokens):
+        shared = [token for token in wanted & tokens if weight(token) >= THREAD_MIN_TOKEN_IDF]
+        if not shared:
+            continue
+        score = sum(weight(token) for token in shared)
+        if score >= THREAD_MIN_SCORE:
+            scored.append((score, str(row.get("publishedAt") or row.get("date") or ""), row))
+    scored.sort(key=lambda item: (item[1], item[0]), reverse=True)
+    return [row for _, _, row in scored[:limit]]
+
+
+def confirm_thread(candidate, shortlist, api_key):
+    """Keep only the shortlisted stories that really continue this subject.
+
+    A wrong "since we last reported" is worse than no line at all, so a shared place,
+    country or first name is not enough: the matcher picks from the real rows or says
+    there is no thread. It cannot invent one, because it may only return row numbers.
+    """
+    if not shortlist:
+        return []
+    stories = [{"number": index + 1,
+                "date": str(row.get("publishedAt") or row.get("date") or "")[:10],
+                "headline": str(row.get("title") or ""),
+                "dek": str(row.get("dek") or "")} for index, row in enumerate(shortlist)]
+    prompt = (
+        "You are Nuvellum's thread matcher. A new story is being drafted. Decide which of "
+        "Nuvellum's earlier stories, if any, belong to the same running story, so that the new one "
+        "is a development of what the earlier one reported: the same named subject or entity, in "
+        "the same context. Return JSON exactly with the key sameThread: an array of story numbers, "
+        "most relevant first, at most five, empty when none belongs to the same running story. A "
+        "shared place, country, section or outlet is not a thread. A different person who shares a "
+        "first name is not a thread. One common word is not a thread. A shared franchise, company "
+        "or person appearing in an unrelated story is not a thread. When in doubt, leave the story "
+        "out.\n"
+        + json.dumps({"newStory": {"headline": str(candidate.get("title") or ""),
+                                   "summary": str(candidate.get("summary") or "")},
+                      "earlierStories": stories}, ensure_ascii=False))
+    picked = gemini(prompt, api_key).get("sameThread")
+    if not isinstance(picked, list):
+        raise ValueError("invalid thread-matcher output")
+    chosen, seen = [], set()
+    for number in picked:
+        if isinstance(number, bool) or not isinstance(number, int) or not 1 <= number <= len(shortlist):
+            continue
+        if number in seen:
+            continue
+        seen.add(number)
+        chosen.append(shortlist[number - 1])
+    return chosen[:THREAD_ARCHIVE_LIMIT]
+
+
+def thread_for(candidate, archive, api_key):
+    """The earlier Nuvellum stories this draft continues, or [] when there are none."""
+    return confirm_thread(candidate, thread_shortlist(candidate, archive), api_key)
+
+
+def thread_payload(thread):
+    return [{"date": str(row.get("publishedAt") or row.get("date") or "")[:10],
+             "headline": str(row.get("title") or ""),
+             "dek": str(row.get("dek") or "")} for row in thread]
+
+
+def draft_story(candidate, text, api_key, thread=()):
     prompt = (
         "You are Nuvellum's senior international news editor. Write one original English-language "
         "reported story based ONLY on the provided source. Never fabricate facts, quotes, dates or "
@@ -477,11 +613,71 @@ def draft_story(candidate, text, api_key):
         "spell out canonical names such as United States, United Kingdom, Türkiye, Palestine. "
         "risk=sensitive for politics, lawsuits, security issues, allegations, deaths, conflict or "
         "serious reputational harm. Human-only opinions and reviews must be skipped.\n"
-        + json.dumps({"sourceOutlet": candidate["outlet"], "sectionHint": candidate["section"],
-                      "sourceHeadline": candidate["title"], "sourceUrl": candidate["link"],
-                      "sourceText": text}, ensure_ascii=False)
+        + thread_instructions(thread)
+        + json.dumps(thread_source(candidate, text, thread), ensure_ascii=False)
     )
     return gemini(prompt, api_key)
+
+
+def thread_review_note(thread):
+    """Reviewers judge the follow-up sentences against our archive, not as invention."""
+    if not thread:
+        return ""
+    return (
+        " The article may also contain one or two sentences about what has changed since Nuvellum's "
+        "own earlier coverage, and what to watch next. earlierNuvellumStories is that coverage and is "
+        "verified internal context: do not fail the article for referring to it, but do fail it if "
+        "those sentences contradict that list, cite an earlier story that is not on it, attribute to "
+        "that earlier coverage something it did not report, describe it as being about a different "
+        "subject, or claim a development the source does not report.\n")
+
+
+def thread_review_payload(article, source, candidate, thread):
+    payload = {"sourceTitle": candidate["title"], "source": source, "article": article}
+    if thread:
+        payload["earlierNuvellumStories"] = thread_payload(thread)
+    return payload
+
+
+def thread_verify_payload(article, candidate, source, thread):
+    payload = {"headline": article["title"], "dek": article["dek"], "source": source,
+               "body": article["body"], "outlet": candidate["outlet"]}
+    if thread:
+        payload["earlierNuvellumStories"] = thread_payload(thread)
+    return payload
+
+
+def thread_source(candidate, text, thread):
+    payload = {"sourceOutlet": candidate["outlet"], "sectionHint": candidate["section"],
+               "sourceHeadline": candidate["title"], "sourceUrl": candidate["link"],
+               "sourceText": text}
+    if thread:
+        payload["earlierNuvellumStories"] = thread_payload(thread)
+    return payload
+
+
+def thread_instructions(thread):
+    """The two additions are required with a thread, and refused without one."""
+    if thread:
+        return (
+            "Nuvellum has already published about this subject: earlierNuvellumStories lists those "
+            "stories, newest first. Add two fields to the JSON object, each plain news prose, never a "
+            "heading or a list, and never a description of a document. whatsNew: one or two sentences, "
+            "grounded only in the source, telling the reader what has changed or become known since "
+            "the most recent story in that list. Open it with \"Since Nuvellum reported in <month "
+            "year> that <what that story reported>,\" using the headline or dek given for that "
+            "story, and then say what the source adds now. watchNext: "
+            "exactly one sentence, grounded only in the source, saying what is still unknown or what "
+            "to watch next. Do not restate the earlier story, do not repeat a development it already "
+            "reported, and never claim a change the source does not report. Do not write \"this "
+            "report\", \"the article\", \"the source\" or similar: the reader is reading the story, "
+            "not a summary of it. Keep bodyMarkdown at most 80 words shorter than you otherwise would, "
+            "so the two additions do not make the story longer. Do not write either sentence inside "
+            "bodyMarkdown.\n")
+    return (
+        "Nuvellum has no earlier story on this subject. Return whatsNew and watchNext as empty "
+        "strings, and never refer to earlier Nuvellum coverage, to what has changed since a "
+        "previous report, or to what happens next in a future story.\n")
 
 
 def legal_risk_hold(article, candidate=None):
@@ -522,7 +718,53 @@ def legal_risk_hold(article, candidate=None):
     return ""
 
 
-def validate_draft(d, candidate, text):
+def thread_month(row):
+    """The month name of the most recent earlier story, for the what-is-new sentence."""
+    raw = str(row.get("publishedAt") or row.get("date") or "")[:10]
+    try:
+        return dt.date.fromisoformat(raw).strftime("%B")
+    except ValueError:
+        return ""
+
+
+def thread_sentence(value, *, field, limit):
+    text = re.sub(r"\s+", " ", str(value or "")).strip()
+    if not text:
+        return ""
+    if re.search(r"<\s*/?\s*[a-z]", text, re.I) or "](" in text or "#" in text:
+        raise ValueError(f"{field} contains markup or a link")
+    if words(text) > limit:
+        raise ValueError(f"{field} is longer than {limit} words")
+    return text
+
+
+def thread_body(body, whats_new, watch_next, thread):
+    """Append what-is-new and what-to-watch, or omit both when there is no thread.
+
+    A thread that was not found must not produce a line about earlier coverage, so the
+    two additions are dropped and a body that claims earlier coverage is refused.
+    """
+    if not thread:
+        if EARLIER_COVERAGE_CLAIM.search(body):
+            raise ValueError("draft refers to earlier Nuvellum coverage but no thread was found")
+        return body
+    if EARLIER_COVERAGE_CLAIM.search(body):
+        raise ValueError("the what-is-new line belongs in whatsNew, not in the body")
+    new = thread_sentence(whats_new, field="whatsNew", limit=55)
+    watch = thread_sentence(watch_next, field="watchNext", limit=35)
+    if not new:
+        raise ValueError("a thread was found but the draft has no what-is-new line")
+    if not watch:
+        raise ValueError("a thread was found but the draft has no what-to-watch line")
+    month = thread_month(thread[0])
+    if month and month.lower() not in new.lower():
+        raise ValueError(f"whatsNew does not say when Nuvellum last reported ({month})")
+    if len(re.findall(r"[.!?](?:\s|$)", watch)) > 1:
+        raise ValueError("whatToWatch must be a single sentence")
+    return body.rstrip() + "\n\n" + new + "\n\n" + watch
+
+
+def validate_draft(d, candidate, text, thread=()):
     if d.get("skip") is True:
         raise ValueError("commentary or other ineligible source")
     title = str(d.get("title", "")).strip()
@@ -545,6 +787,7 @@ def validate_draft(d, candidate, text):
         raise ValueError("human-led or invalid type")
     if d.get("section") not in SECTIONS:
         raise ValueError("invalid section")
+    body = thread_body(body, d.get("whatsNew"), d.get("watchNext"), thread)
     tags = d.get("tags")
     regions = d.get("regions")
     countries = d.get("countries")
@@ -563,7 +806,7 @@ def validate_draft(d, candidate, text):
             "tags": tags, "regions": regions, "countries": countries, "risk": risk}
 
 
-def review_story(article, candidate, source, api_key):
+def review_story(article, candidate, source, api_key, thread=()):
     prompt = (
         "You are Nuvellum's publication review gate. Compare the proposed article against "
         "the complete source text. Fail if any claim, quote, number, location or allegation "
@@ -572,7 +815,8 @@ def review_story(article, candidate, source, api_key):
         "independent corroboration. Return JSON with approved (boolean), risk_score (0-100), "
         "issues (array of strings), sensitive (boolean), decision_reason (string). "
         "Approve only on zero issues, score <=20, and verified grounded reporting.\n"
-        + json.dumps({"sourceTitle": candidate["title"], "source": source, "article": article}, ensure_ascii=False)
+        + thread_review_note(thread)
+        + json.dumps(thread_review_payload(article, source, candidate, thread), ensure_ascii=False)
     )
     decision = gemini(prompt, api_key)
     score = decision.get("risk_score", 100)
@@ -585,7 +829,7 @@ def review_story(article, candidate, source, api_key):
     return decision
 
 
-def verify_sensitive(article, candidate, source, api_key):
+def verify_sensitive(article, candidate, source, api_key, thread=()):
     """Independent second-model pass for sensitive reporting.
 
     A pass here is the pipeline's verification verdict, and it is written into the
@@ -601,8 +845,8 @@ def verify_sensitive(article, candidate, source, api_key):
               "legal_risk (boolean), legal_risk_reason (string), reason (string). "
               "Set legal_risk true when the story alleges wrongdoing by a named private individual, "
               "reports a death or a court proceeding, or names a minor. Be strict.\n" +
-              json.dumps({"headline": article["title"], "dek": article["dek"], "source": source,
-                          "body": article["body"], "outlet": candidate["outlet"]}, ensure_ascii=False))
+              thread_review_note(thread) +
+              json.dumps(thread_verify_payload(article, candidate, source, thread), ensure_ascii=False))
     verdict = gemini(prompt, api_key)
     if verdict.get("publishable") is not True or verdict.get("issues") != [] or not isinstance(verdict.get("risk_score"), (int, float)) or verdict["risk_score"] > 20:
         raise ValueError("sensitive verification declined; human review required")
@@ -747,7 +991,7 @@ def main(argv=None):
         print("Feed-only mode: no generation and no GitHub writes.")
         return 0 if candidates else 1
     try:
-        existing, titles = index_and_prs(token)
+        existing, titles, archive = index_and_prs(token)
     except Exception as e:
         print(f"Fail closed: published index or GitHub PR checks unavailable ({type(e).__name__})", file=sys.stderr)
         return 1
@@ -770,12 +1014,16 @@ def main(argv=None):
             if not source:
                 print("Skip short/off-topic source:", candidate["link"])
                 continue
-            generated = draft_story(candidate, source, api_key)
-            article = validate_draft(generated, candidate, source)
-            review_story(article, candidate, source, api_key)
+            # What Nuvellum already published about this subject, from the archive index
+            # this run has already fetched. No earlier coverage means no thread and no
+            # extra model call, so the two additions are omitted rather than invented.
+            thread = thread_for(candidate, archive, api_key)
+            generated = draft_story(candidate, source, api_key, thread)
+            article = validate_draft(generated, candidate, source, thread)
+            review_story(article, candidate, source, api_key, thread)
             verdict = None
             if article["risk"] == "sensitive":
-                verdict = verify_sensitive(article, candidate, source, api_key)
+                verdict = verify_sensitive(article, candidate, source, api_key, thread)
             # The narrow legal-risk set still stops for a person, whatever the models said.
             hold = legal_risk_hold(article, candidate)
             if not hold and verdict and verdict.get("legal_risk") is True:
@@ -795,6 +1043,7 @@ def main(argv=None):
             if not args.write:
                 print(json.dumps({"stage": "dry_run_approved", "slug": slug,
                                   "risk": article["risk"], "section": article["section"],
+                                  "thread_stories": len(thread),
                                   "verification": verification or None,
                                   "human_review": hold or None,
                                   "eligible_for_future_autopublish": publishable,
@@ -805,7 +1054,8 @@ def main(argv=None):
             approved += 1
             submitted += 1
             print(json.dumps({"stage": "submitted", "branch": branch,
-                              "risk": article["risk"], "verification": verification or None,
+                              "risk": article["risk"], "thread_stories": len(thread),
+                              "verification": verification or None,
                               "review_only": not can_autopublish, "human_review": hold or None,
                               "submitted_this_run": submitted}, ensure_ascii=False))
             continue

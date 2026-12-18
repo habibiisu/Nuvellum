@@ -4,6 +4,41 @@ Append new entries at the top. Record what changed, the commits, the tests with 
 
 ---
 
+## 2026-12-19: The newsroom drafts from the thread, not the single article
+
+**Why.** Every story was written as if Nuvellum had never covered the subject, so a reader who
+follows GTA VI, a studio or an awards race saw the same background again with no word on what was
+new. Sam approved drafting from the thread.
+
+- `scripts/newsroom-engine.py`: before drafting, the engine now looks up the 3-5 most recent
+  published stories about the same subject in the archive index it already fetches
+  (`thread_shortlist`: capitalised-entity overlap, idf-weighted, newest first, no new service and
+  no network call). One small flash-lite call (`confirm_thread`) keeps only the rows that belong
+  to the same running story and may only return row numbers, so it cannot invent one. With no
+  earlier coverage the call is skipped entirely.
+- With a thread, the draft must return two extra fields: `whatsNew` (one or two sentences saying
+  what has changed since the most recent earlier story, naming its month and year) and `watchNext`
+  (one sentence on what is still unknown). `thread_body` appends them as the closing paragraphs and
+  fails closed: no thread means both are dropped and a body that claims earlier coverage is
+  refused; a thread without either sentence, without the month, over 55/35 words, with markup or
+  with a two-sentence watch line is refused.
+- The review and sensitive-verification passes receive the earlier stories as verified context, so
+  a follow-up sentence is judged against our own archive instead of being read as fabrication.
+- Untouched: the publication gate, hold labels, the sensitive/legal-risk rules, the byline,
+  `sourceNote`, the ticker, the Telegram bot and the social publisher. No frontmatter changed.
+- `tests/test_newsroom_engine.py`: retrieval, newest-first ordering, no-earlier-coverage (and no
+  model call), place-is-not-a-thread, matcher cannot return a story that was not offered, invalid
+  matcher output fails closed, the five-story cap, both additions written, both omitted without a
+  thread, a claimed thread with no earlier coverage refused, month/markup/length/sentence guards,
+  and a run that carries the thread into the draft and the committed markdown. 61 tests pass.
+- `npm test` 480 tests pass, `npm run validate` passes, `npm run build` clean, `npm audit` clean.
+- Real comparison on today's Variety BAFTA/GTA 6 piece: current output 295 words; new output 230
+  words plus the two sentences (e.g. "Since Nuvellum reported in November 2026 that Grand Theft
+  Auto VI threatened Hollywood blockbusters and gaming rivals with massive preorders, the title has
+  secured 12 nods on the 2027 BAFTA Game Awards longlist..."). Both pass the review gate.
+
+---
+
 ## 2026-12-13: The gate and the newsroom are driven by dispatch, not by cron
 
 **Why.** GitHub's scheduler delivered 1 scheduled gate sweep and 1 scheduled newsroom run in

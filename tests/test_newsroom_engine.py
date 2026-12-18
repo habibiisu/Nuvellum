@@ -254,8 +254,9 @@ class RiskTermTests(unittest.TestCase):
 class RunQuotaTests(unittest.TestCase):
     """One run works more than one candidate, and the Gemini budget still stops it."""
 
-    def run_engine(self, candidates, *, max_submissions=3, draft=None, verdict=None, write=True):
+    def run_engine(self, candidates, *, max_submissions=3, draft=None, verdict=None, write=True, thread=None):
         written = []
+        drafted = []
 
         def fake_write(slug, markdown, candidate, token):
             written.append((slug, markdown))
@@ -264,11 +265,13 @@ class RunQuotaTests(unittest.TestCase):
         patches = [
             mock.patch.object(engine, "collect_feeds", return_value=([], [])),
             mock.patch.object(engine, "select_candidates", side_effect=lambda items, n: candidates[:n]),
-            mock.patch.object(engine, "index_and_prs", return_value=(set(), [])),
+            mock.patch.object(engine, "index_and_prs", return_value=(set(), [], [])),
+            mock.patch.object(engine, "thread_for", side_effect=lambda c, a, k: list(thread or [])),
             mock.patch.object(engine, "duplicate_check", return_value=False),
             mock.patch.object(engine, "request", return_value="<html></html>"),
             mock.patch.object(engine, "source_text", return_value="word " * 300),
-            mock.patch.object(engine, "draft_story", side_effect=lambda c, s, k: dict(draft or valid_draft())),
+            mock.patch.object(engine, "draft_story",
+                              side_effect=lambda c, s, k, t=(): drafted.append((c["link"], list(t))) or dict(draft or valid_draft())),
             mock.patch.object(engine, "review_story", return_value={}),
             mock.patch.object(engine, "verify_sensitive", return_value=verdict or {"publishable": True, "issues": [], "risk_score": 5}),
             mock.patch.object(engine, "local_repository_gate", return_value=None),
@@ -285,6 +288,7 @@ class RunQuotaTests(unittest.TestCase):
         finally:
             for p in patches:
                 p.stop()
+        self.drafted = drafted
         return code, out.getvalue(), written
 
     @staticmethod
@@ -333,6 +337,218 @@ class RunQuotaTests(unittest.TestCase):
         self.assertIn('verification: "cleared"', markdown)
         self.assertIn('reviewedBy: "Nuvellum Verification Pipeline"', markdown)
         self.assertNotIn("legal_risk_hold", out)
+
+
+def filler_archive(count=300):
+    """An archive the size of the live one, so rarity means what it means in production."""
+    return [{"title": f"Regional council {n} approves its annual budget",
+             "dek": f"Council {n} set spending priorities for the coming year.",
+             "publishedAt": f"2026-09-{(n % 27) + 1:02d}T08:00:00Z", "slug": f"filler-{n}",
+             "section": "World", "tags": [f"Council {n}"], "countries": []} for n in range(count)]
+
+
+ARCHIVE = [
+    {"title": "Grand Theft Auto VI launch threatens Hollywood blockbusters and gaming rivals",
+     "dek": "Rockstar Games' open-world sequel arrives in November with a marketing budget to match.",
+     "publishedAt": "2026-11-14T10:00:00Z", "slug": "gta-vi-launch", "section": "Gaming",
+     "tags": ["Grand Theft Auto VI", "Rockstar Games"], "countries": ["United States"]},
+    {"title": "Before GTA 6, Grand Theft Auto 5 suffered a historic pre-launch leak",
+     "dek": "A decade ago a build of the previous game escaped before release.",
+     "publishedAt": "2026-10-18T09:00:00Z", "slug": "gta-5-leak", "section": "Gaming",
+     "tags": ["Grand Theft Auto", "Rockstar Games"], "countries": []},
+    {"title": "Landman season 3 begins production in Texas",
+     "dek": "The Paramount+ drama returns to the Permian Basin.",
+     "publishedAt": "2026-10-01T09:00:00Z", "slug": "landman", "section": "Film & TV",
+     "tags": ["Landman"], "countries": ["United States"]},
+] + filler_archive()
+
+
+def gta_candidate(**kw):
+    base = {"title": "Rockstar confirms Grand Theft Auto VI release date",
+            "link": "https://www.bbc.com/news/gta-vi-date",
+            "summary": "Rockstar Games said Grand Theft Auto VI will arrive in November.",
+            "outlet": "BBC", "section": "Gaming", "timestamp": 1_777_000_000}
+    base.update(kw)
+    return base
+
+
+class ThreadRetrievalTests(unittest.TestCase):
+    """The thread is a lookup over Nuvellum's own archive, and it is never invented."""
+
+    def test_shortlist_finds_earlier_stories_about_the_same_entity(self):
+        rows = engine.thread_shortlist(gta_candidate(), ARCHIVE)
+        self.assertEqual([row["slug"] for row in rows], ["gta-vi-launch", "gta-5-leak"])
+
+    def test_shortlist_keeps_newest_first(self):
+        rows = engine.thread_shortlist(gta_candidate(), ARCHIVE)
+        self.assertGreater(rows[0]["publishedAt"], rows[1]["publishedAt"])
+
+    def test_shortlist_is_empty_without_a_shared_entity(self):
+        rows = engine.thread_shortlist(
+            {"title": "Wales bans plastic wet wipes ahead of the rest of the United Kingdom",
+             "summary": "The Welsh government will outlaw plastic wet wipes."}, ARCHIVE)
+        self.assertEqual(rows, [])
+
+    def test_no_shortlist_means_no_model_call(self):
+        with mock.patch.object(engine, "gemini", side_effect=AssertionError("no model call expected")):
+            self.assertEqual(engine.thread_for(
+                {"title": "Wales bans plastic wet wipes", "summary": "The Welsh government acts."},
+                ARCHIVE, "key"), [])
+
+    def test_empty_archive_is_not_an_error(self):
+        self.assertEqual(engine.thread_shortlist(gta_candidate(), []), [])
+        self.assertEqual(engine.thread_for(gta_candidate(), [], "key"), [])
+
+    def test_matcher_keeps_only_the_stories_that_continue_the_thread(self):
+        shortlist = engine.thread_shortlist(gta_candidate(), ARCHIVE)
+        with mock.patch.object(engine, "gemini", return_value={"sameThread": [1]}):
+            thread = engine.confirm_thread(gta_candidate(), shortlist, "key")
+        self.assertEqual([row["slug"] for row in thread], ["gta-vi-launch"])
+
+    def test_a_shared_place_is_not_a_thread(self):
+        candidate = {"title": "Tesla Cybercab crashes in Texas", "summary": "A robotaxi was involved."}
+        shortlist = engine.thread_shortlist(candidate, ARCHIVE)
+        # The place alone reaches the shortlist; the matcher is what refuses it.
+        self.assertIn("landman", [row["slug"] for row in shortlist])
+        with mock.patch.object(engine, "gemini", return_value={"sameThread": []}):
+            self.assertEqual(engine.confirm_thread(candidate, shortlist, "key"), [])
+
+    def test_the_matcher_cannot_return_a_story_that_was_not_offered(self):
+        shortlist = engine.thread_shortlist(gta_candidate(), ARCHIVE)
+        with mock.patch.object(engine, "gemini", return_value={"sameThread": [1, 99, "2", True, 1]}):
+            thread = engine.confirm_thread(gta_candidate(), shortlist, "key")
+        self.assertEqual([row["slug"] for row in thread], ["gta-vi-launch"])
+
+    def test_invalid_matcher_output_fails_closed(self):
+        shortlist = engine.thread_shortlist(gta_candidate(), ARCHIVE)
+        with mock.patch.object(engine, "gemini", return_value={"sameThread": "1"}):
+            with self.assertRaisesRegex(ValueError, "thread-matcher"):
+                engine.confirm_thread(gta_candidate(), shortlist, "key")
+
+    def test_at_most_five_earlier_stories_are_passed_on(self):
+        archive = [{"title": f"Grand Theft Auto VI update number {n}",
+                    "dek": "Rockstar Games said more.", "publishedAt": f"2026-11-{n:02d}T00:00:00Z",
+                    "slug": f"gta-{n}", "section": "Gaming", "tags": [], "countries": []}
+                   for n in range(1, 11)] + filler_archive()
+        shortlist = engine.thread_shortlist(gta_candidate(), archive)
+        with mock.patch.object(engine, "gemini", return_value={"sameThread": list(range(1, 11))}):
+            thread = engine.confirm_thread(gta_candidate(), shortlist, "key")
+        self.assertEqual(len(thread), 5)
+
+
+class ThreadBodyTests(unittest.TestCase):
+    """Both additions with a thread; neither without one."""
+
+    def draft(self, **kw):
+        d = valid_draft()
+        d.update(kw)
+        return d
+
+    def test_a_thread_adds_the_what_is_new_and_what_to_watch_sentences(self):
+        article = engine.validate_draft(
+            self.draft(whatsNew="Since Nuvellum reported in November that the game would slip, "
+                                "Rockstar has named a date.",
+                       watchNext="It is not yet clear whether the launch will hold."),
+            gta_candidate(), "", ARCHIVE[:1])
+        self.assertIn("Since Nuvellum reported in November", article["body"])
+        self.assertTrue(article["body"].rstrip().endswith("whether the launch will hold."))
+        self.assertIn("## Findings", article["body"])
+
+    def test_no_thread_omits_both_additions(self):
+        article = engine.validate_draft(
+            self.draft(whatsNew="Since we last reported on this, much has changed.",
+                       watchNext="Watch this space."),
+            {"title": "NASA research changes"}, "")
+        self.assertNotIn("much has changed", article["body"])
+        self.assertNotIn("Watch this space", article["body"])
+        self.assertEqual(article["body"], valid_draft()["bodyMarkdown"].strip())
+
+    def test_a_thread_without_the_what_is_new_line_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "what-is-new"):
+            engine.validate_draft(self.draft(watchNext="Watch this space."), gta_candidate(), "", ARCHIVE[:1])
+
+    def test_a_thread_without_the_what_to_watch_line_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "what-to-watch"):
+            engine.validate_draft(self.draft(whatsNew="Since Nuvellum reported in November, much has changed."),
+                                  gta_candidate(), "", ARCHIVE[:1])
+
+    def test_a_body_that_claims_earlier_coverage_without_a_thread_is_refused(self):
+        d = self.draft()
+        d["bodyMarkdown"] += "\n\nSince we last reported on this subject, the picture has changed."
+        with self.assertRaisesRegex(ValueError, "no thread"):
+            engine.validate_draft(d, {"title": "NASA research changes"}, "")
+
+    def test_the_what_is_new_line_must_say_when_we_last_reported(self):
+        with self.assertRaisesRegex(ValueError, "when Nuvellum last reported"):
+            engine.validate_draft(self.draft(whatsNew="Since our last story, the game has slipped again.",
+                                             watchNext="It is unclear."),
+                                  gta_candidate(), "", ARCHIVE[:1])
+
+    def test_the_additions_may_not_carry_markup(self):
+        with self.assertRaisesRegex(ValueError, "markup"):
+            engine.validate_draft(self.draft(whatsNew="Since <b>we</b> last reported, things changed.",
+                                             watchNext="It is unclear."),
+                                  gta_candidate(), "", ARCHIVE[:1])
+
+    def test_the_what_to_watch_line_is_one_sentence(self):
+        with self.assertRaisesRegex(ValueError, "single sentence"):
+            engine.validate_draft(self.draft(whatsNew="Since Nuvellum reported in November, a date was named.",
+                                             watchNext="It is unclear. More may follow."),
+                                  gta_candidate(), "", ARCHIVE[:1])
+
+    def test_an_overlong_addition_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "longer than"):
+            engine.validate_draft(self.draft(whatsNew="Since Nuvellum reported in November, " + "word " * 60,
+                                             watchNext="It is unclear."),
+                                  gta_candidate(), "", ARCHIVE[:1])
+
+    def test_the_reviewer_is_given_the_earlier_coverage(self):
+        payload = engine.thread_review_payload({"body": "x"}, "source", gta_candidate(), ARCHIVE[:1])
+        self.assertEqual(payload["earlierNuvellumStories"][0]["headline"], ARCHIVE[0]["title"])
+        self.assertEqual(engine.thread_review_note([]), "")
+        self.assertIn("earlierNuvellumStories", engine.thread_review_note(ARCHIVE[:1]))
+
+    def test_the_draft_prompt_carries_the_thread_and_asks_for_both_fields(self):
+        with mock.patch.object(engine, "gemini", return_value={}) as fake:
+            engine.draft_story(gta_candidate(), "source text", "key", ARCHIVE[:2])
+        prompt = fake.call_args[0][0]
+        self.assertIn("earlierNuvellumStories", prompt)
+        self.assertIn("whatsNew", prompt)
+        self.assertIn("watchNext", prompt)
+
+    def test_the_draft_prompt_forbids_earlier_coverage_without_a_thread(self):
+        with mock.patch.object(engine, "gemini", return_value={}) as fake:
+            engine.draft_story(gta_candidate(), "source text", "key", [])
+        prompt = fake.call_args[0][0]
+        self.assertNotIn("earlierNuvellumStories", prompt)
+        self.assertIn("no earlier story on this subject", prompt)
+
+
+class ThreadRunTests(RunQuotaTests):
+    """A real run retrieves the thread once per candidate and writes both sentences."""
+
+    def test_the_run_drafts_from_the_thread_it_found(self):
+        draft = valid_draft()
+        draft["whatsNew"] = "Since Nuvellum reported in November, Rockstar has named a date."
+        draft["watchNext"] = "It is not yet clear whether the date will hold."
+        code, out, written = self.run_engine(self.candidates(1), max_submissions=1, draft=draft,
+                                             thread=ARCHIVE[:1])
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.drafted[0][1], ARCHIVE[:1])
+        _, markdown = written[0]
+        self.assertIn("Since Nuvellum reported in November", markdown)
+        self.assertIn("It is not yet clear whether the date will hold.", markdown)
+        self.assertIn('"thread_stories": 1', out)
+
+    def test_a_run_without_earlier_coverage_writes_no_thread_lines(self):
+        draft = valid_draft()
+        draft["whatsNew"] = "Since we last reported, much has changed."
+        draft["watchNext"] = "Watch this space."
+        _, out, written = self.run_engine(self.candidates(1), max_submissions=1, draft=draft, thread=[])
+        _, markdown = written[0]
+        self.assertNotIn("much has changed", markdown)
+        self.assertNotIn("Watch this space", markdown)
+        self.assertIn('"thread_stories": 0', out)
 
 
 if __name__ == "__main__":
