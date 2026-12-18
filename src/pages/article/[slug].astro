@@ -137,11 +137,8 @@ const tools = [
           <div class="by-text">
             <span class="by-name">By <a href={authorHref}>{article.author}</a></span>
             <span class="by-meta"><time datetime={publishedTime}>{displayDate}</time>{updatedDate && <><span class="dot">●</span>Updated {updatedDate}</>}<span class="dot">●</span>{article.readingTime} read</span>
-            {article.origin === 'automation' && (
-              <span class="by-prov">
-                Produced by Nuvellum's automated newsroom{sourceLinks.length > 0 && <> from reporting by {sourceLinks.map((source, i) => <>{i > 0 && (i === sourceLinks.length - 1 ? ' and ' : ', ')}{source.name}</>)}</>}
-                {' · '}<a href="/about#how-the-stories-are-made">How this story was made</a>
-              </span>
+            {article.origin === 'automation' && sourceLinks.length > 0 && (
+              <span class="by-prov">Produced with AI from {sourceLinks.map((source, i) => <>{i > 0 && (i === sourceLinks.length - 1 ? ' and ' : ', ')}{source.name}{i === sourceLinks.length - 1 ? "'s" : ''}</>)} reporting.</span>
             )}
           </div>
           <div class="tools" role="toolbar" aria-label="Article tools">{tools.map(t => <button type="button" class="tool" data-action={t.action} aria-label={t.aria}>{t.label}</button>)}</div>
