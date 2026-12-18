@@ -19,11 +19,16 @@ import InstitutionalPage from '../components/InstitutionalPage.astro';
   <p>If you subscribe to the Brief, Nuvellum stores your email address, the time of sign-up, the consent wording you accepted and the page from which you subscribed. That information is used only to deliver the Brief and is not sold or supplied for another party’s marketing. Nuvellum keeps its consent record in a private database (Upstash Redis, provided through Vercel) and mirrors active subscriptions to Resend, the email-delivery provider. Neither list is stored in Nuvellum’s public repository or website files.</p>
   <p>To limit abusive sign-up attempts, Nuvellum may count recent attempts using a one-way, keyed fingerprint of your network address that expires within an hour; the address itself is not stored.</p>
   <p>Every Brief carries a personal unsubscribe link. Unsubscribing takes effect in Nuvellum’s subscription record and is mirrored to Resend so future Brief delivery stops. To request deletion of the underlying subscriber record, contact Nuvellum through the <a href="/contact">contact page</a>.</p>
+  <p>A subscriber record is kept while the subscription is active. After you unsubscribe, the record remains with its status set to unsubscribed, so delivery stops and the consent history is preserved, until you ask for the record to be deleted.</p>
+  <h2>Your browser</h2>
+  <p>Your reading list, text size and day or night appearance are kept in your own browser’s storage. They are not sent to Nuvellum and they are removed when you clear this site’s data.</p>
   <h2>Nuvellum Social publishing integration</h2>
   <p>Nuvellum Social is an editorial publishing integration that connects Nuvellum-managed Facebook, Instagram and Threads accounts. It uses access granted through Meta to distribute Nuvellum content. Operational records may include account or post identifiers, publication timestamps, posting outcomes and limited technical errors so that the system can avoid duplicate posts and troubleshoot failures. Access tokens are managed as restricted credentials, not included in the public site or repository files.</p>
   <p>This integration does not provide reader sign-in or require visitors to authorize their personal Meta accounts. Authorized account holders can revoke app access using the relevant Meta account settings. To ask Nuvellum to review and delete data under its control associated with the integration, see the <a href="/data-deletion">data deletion instructions</a>.</p>
   <h2>Additional services</h2>
   <p>If advertising, accounts or other services materially change the collection of reader data, this page will be revised to state their purpose and the service responsible for processing that data.</p>
+  <h2>Contact</h2>
+  <p>Questions about this policy, or any request concerning your data, can be sent to <a href="mailto:sam@nuvellum.news?subject=Privacy%20enquiry">sam@nuvellum.news</a> or through the <a href="/contact">contact page</a>.</p>
   <h2>Changes to this page</h2>
-  <p>This policy is reviewed when the publication’s analytics, newsletter, advertising or account infrastructure changes materially.</p>
+  <p>This policy is reviewed when the publication’s analytics, newsletter, advertising or account infrastructure changes materially. It was last updated on 18 December 2026.</p>
 </InstitutionalPage>
