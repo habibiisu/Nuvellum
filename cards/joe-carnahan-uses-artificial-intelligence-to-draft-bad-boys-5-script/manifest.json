@@ -1,0 +1,130 @@
+{
+  "version": 2,
+  "slug": "joe-carnahan-uses-artificial-intelligence-to-draft-bad-boys-5-script",
+  "url": "https://nuvellum.vercel.app/article/joe-carnahan-uses-artificial-intelligence-to-draft-bad-boys-5-script",
+  "title": "Joe Carnahan uses artificial intelligence to draft 'Bad Boys 5' script",
+  "section": "Film & TV",
+  "variant": "standard",
+  "media": {
+    "mode": "text-led"
+  },
+  "quote": {
+    "skipped": "disabled"
+  },
+  "assets": [
+    {
+      "format": "square",
+      "width": 1080,
+      "height": 1080,
+      "variant": "standard",
+      "image": null,
+      "headline": {
+        "size": 96,
+        "lines": 4,
+        "layout": "normal",
+        "clipped": false
+      },
+      "dek": {
+        "size": 30,
+        "lines": 2,
+        "layout": "normal",
+        "clipped": false
+      },
+      "byline": null,
+      "path": "engines/out/social-cards/joe-carnahan-uses-artificial-intelligence-to-draft-bad-boys-5-script/square.svg",
+      "use": "feed (X, Facebook, LinkedIn, Threads, Telegram)",
+      "safeZone": {
+        "x": 72,
+        "y": 36,
+        "width": 936,
+        "height": 1008
+      }
+    },
+    {
+      "format": "landscape",
+      "width": 1200,
+      "height": 630,
+      "variant": "standard",
+      "image": null,
+      "headline": {
+        "size": 86,
+        "lines": 3,
+        "layout": "normal",
+        "clipped": false
+      },
+      "dek": null,
+      "byline": null,
+      "path": "engines/out/social-cards/joe-carnahan-uses-artificial-intelligence-to-draft-bad-boys-5-script/landscape.svg",
+      "use": "link card / og:image, Telegram, X summary_large_image",
+      "safeZone": {
+        "x": 60,
+        "y": 30,
+        "width": 1080,
+        "height": 570
+      }
+    },
+    {
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "variant": "standard",
+      "image": null,
+      "headline": {
+        "size": 128,
+        "lines": 5,
+        "layout": "normal",
+        "clipped": false
+      },
+      "dek": {
+        "size": 34,
+        "lines": 2,
+        "layout": "normal",
+        "clipped": false
+      },
+      "byline": null,
+      "path": "engines/out/social-cards/joe-carnahan-uses-artificial-intelligence-to-draft-bad-boys-5-script/portrait.svg",
+      "use": "Instagram / Facebook feed",
+      "safeZone": {
+        "x": 72,
+        "y": 36,
+        "width": 936,
+        "height": 1278
+      }
+    },
+    {
+      "format": "story",
+      "width": 1080,
+      "height": 1920,
+      "variant": "standard",
+      "image": null,
+      "headline": {
+        "size": 136,
+        "lines": 5,
+        "layout": "normal",
+        "clipped": false
+      },
+      "dek": {
+        "size": 42,
+        "lines": 3,
+        "layout": "normal",
+        "clipped": false
+      },
+      "byline": null,
+      "path": "engines/out/social-cards/joe-carnahan-uses-artificial-intelligence-to-draft-bad-boys-5-script/story.svg",
+      "use": "Instagram/Facebook Story, Reel/Short cover, TikTok cover",
+      "safeZone": {
+        "x": 80,
+        "y": 250,
+        "width": 920,
+        "height": 1350
+      }
+    }
+  ],
+  "clipped": false,
+  "sourceMode": "text-led",
+  "square": "engines/out/social-cards/joe-carnahan-uses-artificial-intelligence-to-draft-bad-boys-5-script/square.svg",
+  "portrait": "engines/out/social-cards/joe-carnahan-uses-artificial-intelligence-to-draft-bad-boys-5-script/portrait.svg",
+  "landscape": "engines/out/social-cards/joe-carnahan-uses-artificial-intelligence-to-draft-bad-boys-5-script/landscape.svg",
+  "story": "engines/out/social-cards/joe-carnahan-uses-artificial-intelligence-to-draft-bad-boys-5-script/story.svg",
+  "rasterNeededForLivePosting": true
+}
