@@ -1,0 +1,72 @@
+{
+  "slug": "techcrunch-announces-2027-event-calendar-leading-to-disrupt",
+  "url": "https://www.nuvellum.news/article/techcrunch-announces-2027-event-calendar-leading-to-disrupt",
+  "title": "TechCrunch announces 2027 event calendar leading to Disrupt",
+  "risk": "low",
+  "firstSeenAt": "2026-12-18T19:38:33.120Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T19:38:33.120Z",
+      "remoteId": "215",
+      "remoteUrl": "https://t.me/nuvellum/215",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-18T19:38:33.120Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T19:38:33.120Z",
+      "remoteId": "1277147205491143_122125723425497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125723425497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-18T19:38:33.120Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T19:38:33.120Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T19:38:33.120Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T19:38:33.120Z"
+    },
+    "threads": {
+      "status": "failed",
+      "attempts": 1,
+      "error": "threads: HTTP 400 Error validating access token: Session has expired on Monday, 07-Dec-26 05:37:33 PST. The current time is Friday, 18-Dec-26 11:38:47 PST.",
+      "reason": "non-retryable API error",
+      "updatedAt": "2026-12-18T19:38:33.120Z"
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-18T19:38:33.120Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-18T19:38:33.120Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-18T19:38:33.120Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
