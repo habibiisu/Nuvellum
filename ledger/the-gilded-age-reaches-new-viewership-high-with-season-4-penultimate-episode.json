@@ -1,0 +1,79 @@
+{
+  "slug": "the-gilded-age-reaches-new-viewership-high-with-season-4-penultimate-episode",
+  "url": "https://www.nuvellum.news/article/the-gilded-age-reaches-new-viewership-high-with-season-4-penultimate-episode",
+  "title": "‘The Gilded Age’ reaches new viewership high with season 4 penultimate episode",
+  "risk": "low",
+  "firstSeenAt": "2026-12-18T22:27:02.608Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T22:27:02.608Z",
+      "remoteId": "217",
+      "remoteUrl": "https://t.me/nuvellum/217",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-18T22:27:02.608Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T22:27:02.608Z",
+      "remoteId": "1277147205491143_122125743573497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125743573497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-18T22:27:02.608Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T22:27:02.608Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T22:27:02.608Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T22:27:02.608Z"
+    },
+    "threads": {
+      "containerId": "17960392263321818",
+      "containerCreatedAt": "2026-12-18T22:27:14.966Z",
+      "updatedAt": "2026-12-18T22:27:02.608Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T22:27:02.608Z",
+      "remoteId": "17893075416689007",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-18T22:27:02.608Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-18T22:27:02.608Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-18T22:27:02.608Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
