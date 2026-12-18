@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-18"
 publishedAt: "2026-12-18T23:07:26Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["retail", "economy", "shopping", "Scotland"]
 regions: ["europe-central-asia"]
