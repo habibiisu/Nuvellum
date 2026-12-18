@@ -17,6 +17,16 @@ export const ALL_PLATFORMS = [...AUTO, ...Object.keys(MANUAL)];
 const FINAL = new Set(['sent', 'failed']);
 
 /**
+ * When a story became published: its own publication time, not the commit that first added the draft file.
+ * A draft can sit in the repository for weeks before it is published; dating it from the add commit put it
+ * outside the 48-hour window at the moment it went live, so every scheduled run silently skipped it.
+ */
+export function publicationTime(data = {}) {
+  const at = Date.parse(data.publishedAt || `${data.date}T12:00:00Z`);
+  return Number.isFinite(at) ? at : null;
+}
+
+/**
  * @returns {{platform, action: 'post'|'record'|'keep', status?, reason?}[]}
  */
 export function planStory({ ledger = {}, env = {}, live, hasShort = false }) {
