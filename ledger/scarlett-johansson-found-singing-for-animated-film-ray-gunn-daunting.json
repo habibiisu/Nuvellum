@@ -1,0 +1,77 @@
+{
+  "slug": "scarlett-johansson-found-singing-for-animated-film-ray-gunn-daunting",
+  "url": "https://www.nuvellum.news/article/scarlett-johansson-found-singing-for-animated-film-ray-gunn-daunting",
+  "title": "Scarlett Johansson found singing for animated film ‘Ray Gunn’ daunting",
+  "risk": "low",
+  "firstSeenAt": "2026-12-18T22:09:49.601Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T22:09:49.601Z",
+      "remoteId": "216",
+      "remoteUrl": "https://t.me/nuvellum/216",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-18T22:09:49.601Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T22:09:49.601Z",
+      "remoteId": "1277147205491143_122125742013497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125742013497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-18T22:09:49.601Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T22:09:49.601Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T22:09:49.601Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T22:09:49.601Z"
+    },
+    "threads": {
+      "containerId": "17960391255321818",
+      "containerCreatedAt": "2026-12-18T22:10:05.261Z",
+      "updatedAt": "2026-12-18T22:09:49.601Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T22:09:49.601Z",
+      "remoteId": "18078769865487619",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-18T22:09:49.601Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-18T22:09:49.601Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-18T22:09:49.601Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
