@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-18"
 publishedAt: "2026-12-18T02:00:11Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Robert Pattinson", "Matt Reeves", "The Hidden", "New Line"]
 regions: ["north-america"]
