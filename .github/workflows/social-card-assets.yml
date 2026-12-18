@@ -15,6 +15,10 @@ on:
         description: "Slugs to render (space/comma separated). Empty: the request file plus the recent-story sweep."
         required: false
         default: ""
+      cards_only:
+        description: "Render and publish cards without starting the social publisher (a backfill must not post)."
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -146,7 +150,8 @@ jobs:
       # directly, instead of waiting for GitHub's unreliable schedule. The publisher still posts at most one
       # story (newest actionable or a queued retry), only once its page answers 200, and never twice (ledger).
       - name: Start the social publisher
-        if: steps.publish.outcome == 'success'
+        # Skipped by a cards_only dispatch: a backfill renders cards for older stories and posts none of them.
+        if: steps.publish.outcome == 'success' && inputs.cards_only != true
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
