@@ -3,8 +3,8 @@
   "status": "rendered",
   "method": "extractive",
   "tts": "piper",
-  "seconds": 44.43333333333333,
-  "frames": 1333,
+  "seconds": 44.7,
+  "frames": 1341,
   "notes": [
     "extractive article-only script; no paraphrase model used"
   ],
