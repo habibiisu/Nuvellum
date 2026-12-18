@@ -11,8 +11,8 @@ drafting, look up the 3-5 most recent published stories about the same subject i
 index the run already fetches, hand them to the writer, and require a catch-up sentence ("what has
 changed since our last story") and a watch sentence ("what is still unknown").
 
-**Where the work is.** Branch `newsroom/thread-context-20261219`, head commit `f05b544` (PR #798,
-closed unmerged). It is a complete implementation with 65 passing newsroom tests: archive lookup
+**Where the work is.** Head commit `f05b544` in PR #798, closed unmerged; the branch was deleted
+with the PR, so fetch the commit with `git fetch origin refs/pull/798/head`. It is a complete implementation with 65 passing newsroom tests: archive lookup
 with no extra service or network call, a matcher that may only return row numbers so it cannot
 invent a thread, both additions refused when absent or malformed, the catch-up placed under the
 lede, a restatement guard, and interviews and single-person profiles skipped. Recoverable from the
