@@ -1,13 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { telegram, facebook, linkedin, x, telegramMessage, oauth1Header, PostError } from '../publish/adapters.mjs';
-import { planStory, outcome, record, MAX_ATTEMPTS } from '../publish/plan.mjs';
+import { planStory, outcome, record, MAX_ATTEMPTS, publicationTime } from '../publish/plan.mjs';
 import { chooseScheduledCandidate } from '../publish/run.mjs';
 
 const SITE = 'https://www.nuvellum.news';
 const story = (over = {}) => ({ slug: 'a-story', url: SITE + '/article/a-story', title: 'Council <approves> "new" budget & plan', dek: 'The vote was 7–2 after a long debate.', section: 'World', risk: 'low', tags: [], image: '/uploads/articles/a-story.jpg', ...over });
 const TG = { TELEGRAM_BOT_TOKEN: '123456:ABCDEFsecretTOKENvalue', TELEGRAM_CHAT_ID: '@nuvellum' };
 const fakeFetch = (reply, calls = []) => async (url, init = {}) => { calls.push({ url, init }); return typeof reply === 'function' ? reply(url, init) : new Response(JSON.stringify(reply.body), { status: reply.status || 200, headers: reply.headers || {} }); };
+
+test('a story is dated by its publication, not by when its draft file was added', () => {
+  assert.equal(publicationTime({ status: 'published', publishedAt: '2026-12-18T19:34:16Z', date: '2026-12-18' }), Date.parse('2026-12-18T19:34:16Z'));
+  assert.equal(publicationTime({ date: '2026-12-18' }), Date.parse('2026-12-18T12:00:00Z'), 'falls back to the frontmatter date');
+  assert.equal(publicationTime({}), null, 'no date at all is not a date');
+});
 
 test('Telegram: headline, dek, image and tracked link; HTML-safe; photo only for real raster images', () => {
   const m = telegramMessage(story(), SITE);
@@ -119,19 +125,19 @@ test('retries: retryable failures are queued up to MAX_ATTEMPTS, then recorded a
 
 test('scheduled social cadence selects at most one actionable story and prefers queued retry, then newest', () => {
   assert.equal(chooseScheduledCandidate([
-    { slug: 'old', actionable: true, reachedMain: 100 },
-    { slug: 'new', actionable: true, reachedMain: 300 },
-    { slug: 'skip', actionable: false, reachedMain: 999 }
+    { slug: 'old', actionable: true, publishedAt: 100 },
+    { slug: 'new', actionable: true, publishedAt: 300 },
+    { slug: 'skip', actionable: false, publishedAt: 999 }
   ]), 'new');
 
   assert.equal(chooseScheduledCandidate([
-    { slug: 'new', actionable: true, reachedMain: 300 },
-    { slug: 'retry', actionable: true, hasQueued: true, reachedMain: 100 },
-    { slug: 'skip', actionable: false, hasQueued: true, reachedMain: 999 }
+    { slug: 'new', actionable: true, publishedAt: 300 },
+    { slug: 'retry', actionable: true, hasQueued: true, publishedAt: 100 },
+    { slug: 'skip', actionable: false, hasQueued: true, publishedAt: 999 }
   ]), 'retry');
 
   assert.equal(chooseScheduledCandidate([
-    { slug: 'a', actionable: false, reachedMain: 100 },
-    { slug: 'b', actionable: false, reachedMain: 200 }
+    { slug: 'a', actionable: false, publishedAt: 100 },
+    { slug: 'b', actionable: false, publishedAt: 200 }
   ]), null);
 });
