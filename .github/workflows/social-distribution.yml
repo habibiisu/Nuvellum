@@ -27,7 +27,9 @@ jobs:
   test:
     # Also on dispatch, so stacked branches (whose PRs do not target main) can be checked.
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    # Pinned like the card and publisher workflows (#787): ubuntu-latest is Ubuntu 26, where Playwright
+    # 1.56.1 cannot install Chromium, so this job failed before it ran a single test.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
