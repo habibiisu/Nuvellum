@@ -55,6 +55,26 @@ const SCREEN = ['anime', 'film-tv', 'gaming'];
 const active = SCREEN.includes(sectionKey) ? 'entertainment' : sectionKey;
 const sectionHref = `/section/${sectionKey}`;
 const authorHref = `/author/${slugify(article.author)}`;
+// Automated stories are written from another newsroom's published reporting, so the page names that
+// outlet under the byline. The ingestion URLs and the internal source note stay private (see
+// scripts/check-build-output.mjs); only the outlet's name is published.
+const OUTLET_NAMES: Record<string, string> = {
+  'variety.com': 'Variety', 'deadline.com': 'Deadline', 'polygon.com': 'Polygon',
+  'techcrunch.com': 'TechCrunch', 'theverge.com': 'The Verge', 'bbc.co.uk': 'BBC News',
+  'bbc.com': 'BBC News', 'theguardian.com': 'The Guardian', 'dw.com': 'Deutsche Welle',
+  'aljazeera.com': 'Al Jazeera', 'skysports.com': 'Sky Sports', 'france24.com': 'France 24',
+  'gamesindustry.biz': 'GamesIndustry.biz', 'arstechnica.com': 'Ars Technica',
+  'nasa.gov': 'NASA', 'science.nasa.gov': 'NASA', 'sciencedaily.com': 'ScienceDaily',
+  'fortune.com': 'Fortune', 'reuters.com': 'Reuters'
+};
+const sourceLinks = (article.sourceUrls ?? [])
+  .filter((url) => /^https?:\/\//i.test(url))
+  .map((url) => {
+    let host = '';
+    try { host = new URL(url).hostname.replace(/^www\./, ''); } catch { host = ''; }
+    return { url, name: OUTLET_NAMES[host] || host };
+  })
+  .filter((source) => Boolean(source.name));
 const displayDate = longDate(article);
 const updatedDate = article.updated ? new Date(`${article.updated}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
 const storedCredit = imageCredit(article.slug, article.image);
@@ -117,6 +137,12 @@ const tools = [
           <div class="by-text">
             <span class="by-name">By <a href={authorHref}>{article.author}</a></span>
             <span class="by-meta"><time datetime={publishedTime}>{displayDate}</time>{updatedDate && <><span class="dot">●</span>Updated {updatedDate}</>}<span class="dot">●</span>{article.readingTime} read</span>
+            {article.origin === 'automation' && (
+              <span class="by-prov">
+                Produced by Nuvellum's automated newsroom{sourceLinks.length > 0 && <> from reporting by {sourceLinks.map((source, i) => <>{i > 0 && (i === sourceLinks.length - 1 ? ' and ' : ', ')}{source.name}</>)}</>}
+                {' · '}<a href="/about#how-the-stories-are-made">How this story was made</a>
+              </span>
+            )}
           </div>
           <div class="tools" role="toolbar" aria-label="Article tools">{tools.map(t => <button type="button" class="tool" data-action={t.action} aria-label={t.aria}>{t.label}</button>)}</div>
         </div>
