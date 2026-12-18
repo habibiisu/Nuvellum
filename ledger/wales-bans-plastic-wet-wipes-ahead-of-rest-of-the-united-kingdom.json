@@ -1,0 +1,77 @@
+{
+  "slug": "wales-bans-plastic-wet-wipes-ahead-of-rest-of-the-united-kingdom",
+  "url": "https://www.nuvellum.news/article/wales-bans-plastic-wet-wipes-ahead-of-rest-of-the-united-kingdom",
+  "title": "Wales bans plastic wet wipes ahead of rest of the United Kingdom",
+  "risk": "sensitive",
+  "firstSeenAt": "2026-12-18T23:01:40.431Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T23:01:40.431Z",
+      "remoteId": "218",
+      "remoteUrl": "https://t.me/nuvellum/218",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-18T23:01:40.431Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T23:01:40.431Z",
+      "remoteId": "1277147205491143_122125746405497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125746405497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-18T23:01:40.431Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T23:01:40.431Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T23:01:40.431Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-18T23:01:40.431Z"
+    },
+    "threads": {
+      "containerId": "17960395197321818",
+      "containerCreatedAt": "2026-12-18T23:01:51.024Z",
+      "updatedAt": "2026-12-18T23:01:40.431Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-18T23:01:40.431Z",
+      "remoteId": "18035956712884867",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-18T23:01:40.431Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-18T23:01:40.431Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-18T23:01:40.431Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
