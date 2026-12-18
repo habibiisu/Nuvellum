@@ -77,7 +77,7 @@ const [first, second] = label.split(' & ');
 
       {regionCounts && (
         <section class="block" aria-labelledby="bureaus">
-          <div class="section-title" data-reveal><h2 id="bureaus">Regional bureaus</h2><span class="rule"></span><a href="/world-explorer">World Explorer →</a></div>
+          <div class="section-title" data-reveal><h2 id="bureaus">Regional desks</h2><span class="rule"></span><a href="/world-explorer">World Explorer →</a></div>
           <div class="bureaus">
             {REGIONS.map((r, i) => (
               <a class="bureau" href={`/world/${r.slug}`} data-reveal style={`--d:${(i % 4) * 70}ms`}>
