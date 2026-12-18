@@ -86,7 +86,7 @@ const titleSize = country.name.length > 26 ? 'font-size:clamp(46px,5.6vw,88px)' 
           <span class="mark" aria-hidden="true">✦</span>
           <div>
             <h2>No reporting from {country.name} has been filed yet.</h2>
-            <p>When a Nuvellum story names {country.name}, it will lead this desk. Meanwhile, the <a href={`/world/${region.slug}`}>{region.label} bureau</a> carries the region’s reporting{regional.length ? ', with the latest below' : ''}.</p>
+            <p>When a Nuvellum story names {country.name}, it will lead this desk. Meanwhile, the <a href={`/world/${region.slug}`}>{region.label} desk</a> carries the region’s reporting{regional.length ? ', with the latest below' : ''}.</p>
           </div>
         </div>
       )}
@@ -106,7 +106,7 @@ const titleSize = country.name.length > 26 ? 'font-size:clamp(46px,5.6vw,88px)' 
       )}
 
       <section class="block" aria-labelledby="bureau">
-        <div class="section-title" data-reveal><h2 id="bureau">Also on the {region.label} desk</h2><span class="rule"></span><span class="note">✦ marks direct reporting</span></div>
+        <div class="section-title" data-reveal><h2 id="bureau">Also on the {region.label} desk</h2><span class="rule"></span><span class="note">✦ marks coverage</span></div>
         <Gazetteer countries={bureau} counts={counts} current={country.name} />
       </section>
     </div>

@@ -41,6 +41,9 @@ body.night .strip-mark{color:var(--wine-ink)}
 .by-text{display:grid;gap:3px;min-width:0}
 .by-name{font-size:17px}.by-name a{color:var(--wine-ink);border-bottom:1px solid transparent;transition:border-color .25s}.by-name a:hover{border-color:var(--wine-soft)}
 .by-meta{font-size:13.5px;color:var(--muted)}.by-meta .dot{font-size:8px;padding:0 8px;position:relative;top:-2px}
+.by-prov{display:block;margin-top:5px;font-size:13px;line-height:1.45;color:var(--muted)}
+.by-prov a{color:var(--wine-ink);border-bottom:1px solid transparent;transition:border-color .25s}
+.by-prov a:hover{border-color:var(--wine-soft)}
 
 /* ---- Lead figure ---- */
 .lead-figure{margin-top:34px;margin-bottom:0}

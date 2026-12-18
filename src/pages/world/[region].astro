@@ -28,25 +28,25 @@ const [first, second] = region.label.split(' & ');
 ---
 <InteriorShell
   title={`${region.label} — World Desk — Nuvellum`}
-  description={`Nuvellum's regional desk for ${region.label}: reporting, country desks and the World Explorer atlas.`}
+  description={`Nuvellum's regional desk for ${region.label}: coverage, country pages and the World Explorer atlas.`}
   active="world"
   noindex={articles.length === 0}
   folio={[{ label: 'World', href: '/section/world' }, { label: 'World Desk', href: '/section/world' }, { label: region.label }]}
-  folioNote="Regional bureau"
+  folioNote="Regional desk"
 >
   <div class="shell page">
     <header class="desk-head">
       <div>
-        <div class="desk-kicker" data-reveal><span>✦ World Desk</span><span class="sep">/</span><span>Regional bureau</span></div>
+        <div class="desk-kicker" data-reveal><span>✦ World Desk</span><span class="sep">/</span><span>Regional desk</span></div>
         <h1 class="desk-title" data-reveal style="--d:80ms">{second ? <>{first} <em>&amp;</em> {second}</> : region.label}</h1>
-        <p class="desk-dek" data-reveal style="--d:160ms">Reporting filed from {region.label}, organised by country and connected to the World Explorer atlas.</p>
+        <p class="desk-dek" data-reveal style="--d:160ms">Stories about {region.label}, organised by country and connected to the World Explorer atlas.</p>
       </div>
       <aside class="desk-aside" data-reveal style="--d:220ms">
         <Locator region={slug} label={`${region.label} on the Nuvellum atlas`} caption={`${region.label} · Natural Earth 1:50m`} />
         <dl class="facts">
           <div><dt>Reports on this desk</dt><dd>{articles.length}</dd></div>
           <div><dt>Countries &amp; territories</dt><dd>{countries.length}</dd></div>
-          <div><dt>With direct reporting</dt><dd>{covered.length}</dd></div>
+          <div><dt>Countries with stories</dt><dd>{covered.length}</dd></div>
         </dl>
       </aside>
     </header>
@@ -62,15 +62,15 @@ const [first, second] = region.label.split(' & ');
         <Story article={lead} variant="wide" eager>
           {secondary.map(a => <Story article={a} variant="second" d={200} />)}
           <div class="side-note" data-reveal style="--d:260ms">
-                <span class="eyebrow">Bureau notes</span>
-                <p>{covered.length ? <>Direct reporting so far names {covered.slice(0, 5).map((c, i) => <>{i > 0 && (i === Math.min(covered.length, 5) - 1 ? ' and ' : ', ')}<a href={`/country/${countrySlug(c.name)}`}>{c.name}</a></>)}.</> : <>Country desks below collect reporting as it is filed.</>} Every country and territory in this bureau has its own desk.</p>
+                <span class="eyebrow">Desk notes</span>
+                <p>{covered.length ? <>Coverage so far names {covered.slice(0, 5).map((c, i) => <>{i > 0 && (i === Math.min(covered.length, 5) - 1 ? ' and ' : ', ')}<a href={`/country/${countrySlug(c.name)}`}>{c.name}</a></>)}.</> : <>Country desks below collect reporting as it is filed.</>} Every country and territory in this region has its own desk.</p>
               </div>
         </Story>
       ) : !lead && (
         <div class="quiet-note" data-reveal>
           <span class="mark" aria-hidden="true">✦</span>
           <div>
-            <h2>No reporting has been filed to this bureau yet.</h2>
+            <h2>No stories have been filed to this desk yet.</h2>
             <p>Stories are placed here when their geography names {region.label}. Until then, follow the <a href="/section/world">World section</a> or explore the region on the <a href="/world-explorer">World Explorer globe</a>.</p>
           </div>
         </div>
@@ -84,7 +84,7 @@ const [first, second] = region.label.split(' & ');
       )}
 
       <section class="block" aria-labelledby="gazetteer">
-        <div class="section-title" data-reveal><h2 id="gazetteer">Countries &amp; territories</h2><span class="rule"></span><span class="note">✦ marks direct reporting</span></div>
+        <div class="section-title" data-reveal><h2 id="gazetteer">Countries &amp; territories</h2><span class="rule"></span><span class="note">✦ marks coverage</span></div>
         <Gazetteer countries={countries} counts={counts} />
       </section>
     </div>
@@ -93,6 +93,6 @@ const [first, second] = region.label.split(' & ');
   <ExplorerBand
     region={slug}
     title={`${region.label} on the globe`}
-    text="Turn the World Explorer to this bureau to see where reporting has been filed, then open any country desk from the map."
+    text="Turn the World Explorer to this region to see where stories have been filed, then open any country page from the map."
   />
 </InteriorShell>
