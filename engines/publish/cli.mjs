@@ -18,11 +18,11 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { loadStory, REPO_ROOT } from '../shared/article.mjs';
+import { loadStory, parseArticle, REPO_ROOT } from '../shared/article.mjs';
 import { generateFeedCopy } from '../distribution/copy.mjs';
 import { BRAND } from '../shared/brand.mjs';
 import { ADAPTERS, telegramMessage } from './adapters.mjs';
-import { WINDOW_HOURS, planStory } from './plan.mjs';
+import { WINDOW_HOURS, planStory, publicationTime } from './plan.mjs';
 import { processStory, needsCards, runScope, chooseScheduledCandidate, isSweepTrigger } from './run.mjs';
 import { prepareCardAssets } from './assets.mjs';
 
@@ -50,8 +50,17 @@ const now = Date.now();
 const readEntry = (slug) => { const f = join(ledgerDir, slug + '.json'); try { return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null; } catch { return null; } };
 const writeEntry = (entry) => { if (live) writeFileSync(join(ledgerDir, entry.slug + '.json'), JSON.stringify(entry, null, 2) + '\n'); };
 
-/** When the article file first reached main (commit time), from git history. */
-function reachedMain(slug) {
+/**
+ * When the story became a published story: its frontmatter publication time. Only when that is missing does it
+ * fall back to the commit that first added the file. Drafts are not candidates at all.
+ */
+function publishedAt(slug) {
+  try {
+    const { data } = parseArticle(readFileSync(join(REPO_ROOT, 'src', 'content', 'articles', slug + '.md'), 'utf8'));
+    if (data.status !== 'published') return null;
+    const at = publicationTime(data);
+    if (at) return at;
+  } catch { /* fall through to git history */ }
   try {
     const out = execFileSync('git', ['log', '--diff-filter=A', '--format=%cI', '-1', '--', `src/content/articles/${slug}.md`], { cwd: REPO_ROOT, encoding: 'utf8' }).trim();
     return out ? Date.parse(out) : null;
@@ -63,7 +72,7 @@ function candidateSlugs() {
   const set = new Set();
   for (const f of readdirSync(join(REPO_ROOT, 'src', 'content', 'articles')).filter((f) => f.endsWith('.md'))) {
     const slug = f.slice(0, -3);
-    const t = reachedMain(slug);
+    const t = publishedAt(slug);
     if (t && now - t <= WINDOW_HOURS * 3600e3) set.add(slug);
   }
   for (const f of readdirSync(ledgerDir).filter((f) => f.endsWith('.json'))) {
@@ -95,7 +104,7 @@ async function selectedCandidates() {
     assessed.push({
       slug,
       url: story.url,
-      reachedMain: reachedMain(slug),
+      publishedAt: publishedAt(slug),
       hasQueued: Object.values(entry.platforms || {}).some((p) => p.status === 'queued'),
       actionable: plan.some((step) => step.action === 'post')
     });
