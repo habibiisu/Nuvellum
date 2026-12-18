@@ -1,72 +1,71 @@
 {
-  "slug": "robert-pattinson-and-matt-reeves-team-up-to-produce-the-hidden-remake",
-  "url": "https://www.nuvellum.news/article/robert-pattinson-and-matt-reeves-team-up-to-produce-the-hidden-remake",
-  "title": "Robert Pattinson and Matt Reeves team up to produce 'The Hidden' remake",
-  "risk": "low",
-  "firstSeenAt": "2026-12-18T19:14:00.007Z",
-  "platforms": {
-    "telegram": {
-      "status": "sent",
-      "attempts": 1,
-      "sentAt": "2026-12-18T19:14:00.007Z",
-      "remoteId": "214",
-      "remoteUrl": "https://t.me/nuvellum/214",
-      "kind": "card",
-      "reason": null,
-      "updatedAt": "2026-12-18T19:14:00.007Z"
-    },
-    "facebook": {
-      "status": "sent",
-      "attempts": 1,
-      "sentAt": "2026-12-18T19:14:00.007Z",
-      "remoteId": "1277147205491143_122125719987497904",
-      "remoteUrl": "https://www.facebook.com/1277147205491143_122125719987497904",
-      "kind": "link",
-      "reason": null,
-      "updatedAt": "2026-12-18T19:14:00.007Z"
-    },
-    "linkedin": {
-      "status": "skipped",
-      "reason": "not configured",
-      "updatedAt": "2026-12-18T19:14:00.007Z"
-    },
-    "x": {
-      "status": "skipped",
-      "reason": "not configured",
-      "updatedAt": "2026-12-18T19:14:00.007Z"
-    },
-    "instagram": {
-      "status": "skipped",
-      "reason": "not configured",
-      "updatedAt": "2026-12-18T19:14:00.007Z"
-    },
-    "threads": {
-      "status": "failed",
-      "attempts": 1,
-      "error": "threads: HTTP 400 Error validating access token: Session has expired on Monday, 07-Dec-26 05:37:33 PST. The current time is Friday, 18-Dec-26 11:14:11 PST.",
-      "reason": "non-retryable API error",
-      "updatedAt": "2026-12-18T19:14:00.007Z"
-    },
-    "youtube": {
-      "status": "skipped",
-      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
-      "updatedAt": "2026-12-18T19:14:00.007Z"
-    },
-    "tiktok": {
-      "status": "skipped",
-      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
-      "updatedAt": "2026-12-18T19:14:00.007Z"
-    }
+ "slug": "robert-pattinson-and-matt-reeves-team-up-to-produce-the-hidden-remake",
+ "url": "https://www.nuvellum.news/article/robert-pattinson-and-matt-reeves-team-up-to-produce-the-hidden-remake",
+ "title": "Robert Pattinson and Matt Reeves team up to produce 'The Hidden' remake",
+ "risk": "low",
+ "firstSeenAt": "2026-12-18T19:14:00.007Z",
+ "platforms": {
+  "telegram": {
+   "status": "sent",
+   "attempts": 1,
+   "sentAt": "2026-12-18T19:14:00.007Z",
+   "remoteId": "214",
+   "remoteUrl": "https://t.me/nuvellum/214",
+   "kind": "card",
+   "reason": null,
+   "updatedAt": "2026-12-18T19:14:00.007Z"
   },
-  "cards": {
-    "status": "rendered",
-    "at": "2026-12-18T19:14:00.007Z",
-    "variant": "standard",
-    "formats": [
-      "square",
-      "landscape",
-      "portrait",
-      "story"
-    ]
+  "facebook": {
+   "status": "sent",
+   "attempts": 1,
+   "sentAt": "2026-12-18T19:14:00.007Z",
+   "remoteId": "1277147205491143_122125719987497904",
+   "remoteUrl": "https://www.facebook.com/1277147205491143_122125719987497904",
+   "kind": "link",
+   "reason": null,
+   "updatedAt": "2026-12-18T19:14:00.007Z"
+  },
+  "linkedin": {
+   "status": "skipped",
+   "reason": "not configured",
+   "updatedAt": "2026-12-18T19:14:00.007Z"
+  },
+  "x": {
+   "status": "skipped",
+   "reason": "not configured",
+   "updatedAt": "2026-12-18T19:14:00.007Z"
+  },
+  "instagram": {
+   "status": "skipped",
+   "reason": "not configured",
+   "updatedAt": "2026-12-18T19:14:00.007Z"
+  },
+  "threads": {
+   "status": "queued",
+   "attempts": 1,
+   "reason": "retrying after token refresh",
+   "updatedAt": "2026-12-18T21:45:00.000Z"
+  },
+  "youtube": {
+   "status": "skipped",
+   "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+   "updatedAt": "2026-12-18T19:14:00.007Z"
+  },
+  "tiktok": {
+   "status": "skipped",
+   "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+   "updatedAt": "2026-12-18T19:14:00.007Z"
   }
+ },
+ "cards": {
+  "status": "rendered",
+  "at": "2026-12-18T19:14:00.007Z",
+  "variant": "standard",
+  "formats": [
+   "square",
+   "landscape",
+   "portrait",
+   "story"
+  ]
+ }
 }
