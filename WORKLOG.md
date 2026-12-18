@@ -32,10 +32,18 @@ new. Sam approved drafting from the thread.
   thread, a claimed thread with no earlier coverage refused, month/markup/length/sentence guards,
   and a run that carries the thread into the draft and the committed markdown. 61 tests pass.
 - `npm test` 480 tests pass, `npm run validate` passes, `npm run build` clean, `npm audit` clean.
-- Real comparison on today's Variety BAFTA/GTA 6 piece: current output 295 words; new output 230
-  words plus the two sentences (e.g. "Since Nuvellum reported in November 2026 that Grand Theft
-  Auto VI threatened Hollywood blockbusters and gaming rivals with massive preorders, the title has
-  secured 12 nods on the 2027 BAFTA Game Awards longlist..."). Both pass the review gate.
+- Placement and guards after the first comparison: the catch-up sentence sits directly under the
+  lede, a draft is refused when either sentence shares 60% or more of its distinctive words with the
+  body, and interviews and single-person profiles get neither sentence (reported `sourceForm` plus
+  headline markers). 65 tests pass.
+- **Honest result: the feature does not earn its place yet, and it is not merged.** On the Variety
+  BAFTA/GTA 6 piece (an interview) the two sentences restated the body almost word for word. On the
+  one genuine development in the 2026-12-19 feeds, BBC's "Huge demand for Grand Theft Auto VI drives
+  up shop sales", the matcher declined to call it the same running story, so nothing was added at
+  all; with that thread forced by hand the model refused the source as ineligible four times.
+  Loosening the matcher brings back the restatement. A single source article rarely carries enough
+  about the earlier coverage to say what has changed in words the body has not already used.
+  PR #798 stays open and unmerged as a reference; the owner decides whether to drop it.
 
 ---
 

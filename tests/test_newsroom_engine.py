@@ -478,6 +478,43 @@ class ThreadBodyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no thread"):
             engine.validate_draft(d, {"title": "NASA research changes"}, "")
 
+    def test_the_catch_up_sentence_sits_under_the_lede(self):
+        article = engine.validate_draft(
+            self.draft(whatsNew="Since Nuvellum reported in November that the game would slip, "
+                                "Rockstar has named a date.",
+                       watchNext="It is not yet clear whether the launch will hold."),
+            gta_candidate(), "", ARCHIVE[:1])
+        blocks = article["body"].split("\n\n")
+        self.assertTrue(blocks[0].startswith("## Context"))
+        self.assertTrue(blocks[1].startswith("Since Nuvellum reported in November"))
+        self.assertTrue(article["body"].rstrip().endswith("whether the launch will hold."))
+
+    def test_a_catch_up_sentence_that_repeats_the_body_is_refused(self):
+        repeated = "The NASA published research findings based on observations and described the methods used in the study."
+        with self.assertRaisesRegex(ValueError, "restates"):
+            engine.validate_draft(self.draft(whatsNew="Since Nuvellum reported in November that " + repeated,
+                                             watchNext="It is unclear."),
+                                  gta_candidate(), "", ARCHIVE[:1])
+
+    def test_an_interview_gets_no_additions(self):
+        article = engine.validate_draft(
+            self.draft(whatsNew="Since Nuvellum reported in November that the game would slip, "
+                                "Rockstar has named a date.",
+                       watchNext="It is not yet clear whether the launch will hold.",
+                       sourceForm="interview"),
+            gta_candidate(), "", ARCHIVE[:1])
+        self.assertNotIn("Since Nuvellum reported", article["body"])
+        self.assertNotIn("whether the launch will hold", article["body"])
+
+    def test_an_interview_headline_also_suppresses_the_additions(self):
+        candidate = gta_candidate(title="Rockstar boss on why Grand Theft Auto VI slipped")
+        article = engine.validate_draft(
+            self.draft(whatsNew="Since Nuvellum reported in November that the game would slip, "
+                                "Rockstar has named a date.",
+                       watchNext="It is not yet clear whether the launch will hold."),
+            candidate, "", ARCHIVE[:1])
+        self.assertNotIn("whether the launch will hold", article["body"])
+
     def test_the_what_is_new_line_must_say_when_we_last_reported(self):
         with self.assertRaisesRegex(ValueError, "when Nuvellum last reported"):
             engine.validate_draft(self.draft(whatsNew="Since our last story, the game has slipped again.",

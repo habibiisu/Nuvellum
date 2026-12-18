@@ -145,6 +145,12 @@ THREAD_ARCHIVE_LIMIT = 5        # earlier stories handed to the writer
 THREAD_SHORTLIST_LIMIT = 8      # archive rows the matcher chooses from
 THREAD_MIN_SCORE = 4.0          # idf sum a row needs to reach the shortlist
 THREAD_MIN_TOKEN_IDF = 3.0      # ignore tokens spread across the whole archive
+# A catch-up sentence that only repeats the body adds words and no value.
+THREAD_RESTATEMENT = 0.6
+# A piece that is one person speaking has nothing to update; the additions are skipped.
+INTERVIEW_MARKERS = re.compile(
+    r"\b(interview|q&a|in conversation|talks? (?:to|about|us through)|speaks? to|"
+    r"on why|reflects? on|discusses|opens up|sits down|says why)\b", re.I)
 # Words that are never a subject on their own: they match hundreds of headlines.
 THREAD_STOPWORDS = frozenset("""the a an and or of to in on at by for with from as is are was were be
 been it its this that these those his her their our your my new old first second third last next top
@@ -674,7 +680,8 @@ def thread_instructions(thread):
             "not a summary of it. Neither sentence may repeat a fact already stated in bodyMarkdown. "
             "Keep bodyMarkdown at most 80 words shorter than you otherwise would, "
             "so the two additions do not make the story longer. Do not write either sentence inside "
-            "bodyMarkdown.\n")
+            "bodyMarkdown. Also return sourceForm: news, interview or profile. Use interview when the "
+            "source is a person being interviewed and profile when it is about one person.\n")
     return (
         "Nuvellum has no earlier story on this subject. Return whatsNew and watchNext as empty "
         "strings, and never refer to earlier Nuvellum coverage, to what has changed since a "
@@ -739,7 +746,7 @@ def thread_sentence(value, *, field, limit):
     return text
 
 
-def thread_body(body, whats_new, watch_next, thread):
+def thread_body(body, whats_new, watch_next, thread, *, form="news"):
     """Append what-is-new and what-to-watch, or omit both when there is no thread.
 
     A thread that was not found must not produce a line about earlier coverage, so the
@@ -748,6 +755,9 @@ def thread_body(body, whats_new, watch_next, thread):
     if not thread:
         if EARLIER_COVERAGE_CLAIM.search(body):
             raise ValueError("draft refers to earlier Nuvellum coverage but no thread was found")
+        return body
+    if form in ("interview", "profile", "commentary"):
+        # One person speaking, or one person's story: there is nothing to update.
         return body
     if EARLIER_COVERAGE_CLAIM.search(body):
         raise ValueError("the what-is-new line belongs in whatsNew, not in the body")
@@ -762,7 +772,44 @@ def thread_body(body, whats_new, watch_next, thread):
         raise ValueError(f"whatsNew does not say when Nuvellum last reported ({month})")
     if len(re.findall(r"[.!?](?:\s|$)", watch)) > 1:
         raise ValueError("whatToWatch must be a single sentence")
-    return body.rstrip() + "\n\n" + new + "\n\n" + watch
+    if restates(new, body):
+        raise ValueError("whatsNew restates the body")
+    if restates(watch, body):
+        raise ValueError("whatToWatch restates the body")
+    return catch_up_under_lede(body, new, watch)
+
+
+def distinctive_words(text):
+    return {word for word in re.findall(r"[a-z0-9]{4,}", str(text or "").lower())
+            if word not in THREAD_STOPWORDS}
+
+
+def restates(sentence, body):
+    """True when most of a sentence's distinctive words are already in the body."""
+    words_ = distinctive_words(sentence)
+    if not words_:
+        return False
+    return len(words_ & distinctive_words(body)) / len(words_) >= THREAD_RESTATEMENT
+
+
+def catch_up_under_lede(body, new, watch):
+    """The catch-up sentence sits under the lede; the watch sentence closes the story."""
+    blocks = body.split("\n\n")
+    lede = next((index for index, block in enumerate(blocks)
+                 if block.strip() and not block.lstrip().startswith("#")), -1)
+    blocks.insert(lede + 1 if lede >= 0 else 1, new)
+    return "\n\n".join(blocks).strip() + "\n\n" + watch
+
+
+def source_form(draft, candidate):
+    """news, interview or profile: an interview has nothing to update."""
+    form = str(draft.get("sourceForm") or "").lower()
+    if form in ("interview", "profile", "commentary"):
+        return form
+    for text in (draft.get("title"), draft.get("dek"), candidate.get("title")):
+        if INTERVIEW_MARKERS.search(str(text or "")):
+            return "interview"
+    return "news"
 
 
 def validate_draft(d, candidate, text, thread=()):
@@ -788,7 +835,7 @@ def validate_draft(d, candidate, text, thread=()):
         raise ValueError("human-led or invalid type")
     if d.get("section") not in SECTIONS:
         raise ValueError("invalid section")
-    body = thread_body(body, d.get("whatsNew"), d.get("watchNext"), thread)
+    body = thread_body(body, d.get("whatsNew"), d.get("watchNext"), thread, form=source_form(d, candidate))
     tags = d.get("tags")
     regions = d.get("regions")
     countries = d.get("countries")
