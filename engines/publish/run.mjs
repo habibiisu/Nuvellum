@@ -123,8 +123,8 @@ export function chooseScheduledCandidate(items = []) {
     const aq = a.hasQueued ? 1 : 0;
     const bq = b.hasQueued ? 1 : 0;
     if (aq !== bq) return bq - aq;
-    const at = Number(a.reachedMain || 0);
-    const bt = Number(b.reachedMain || 0);
+    const at = Number(a.publishedAt || 0);
+    const bt = Number(b.publishedAt || 0);
     if (at !== bt) return bt - at;
     return String(a.slug || '').localeCompare(String(b.slug || ''));
   });
