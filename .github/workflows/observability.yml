@@ -126,8 +126,10 @@ jobs:
             echo "Outside the Brief window ($(date -u +%H:%M) UTC); nothing to dispatch."
             exit 0
           fi
+          # A push run is always a dry run, so it can never send and must not block this.
           active=$(gh run list --repo "$REPO" --workflow brief-send.yml --limit 10 \
-            --json status --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length')
+            --json status,event \
+            --jq '[.[] | select((.status == "in_progress" or .status == "queued") and .event != "push")] | length')
           if [ "$active" -gt 0 ]; then
             echo "A Brief run is already in flight; the sender will report the day's state."
             exit 0

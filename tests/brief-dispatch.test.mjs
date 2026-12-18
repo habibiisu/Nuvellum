@@ -18,8 +18,10 @@ test('the dispatch waits for the delivery window and stops at the Cairo day boun
   assert.match(job, /-ge 2200/, 'nothing is dispatched after Cairo midnight, so an issue is never dated a day early');
 });
 
-test('a dispatch stands down while a Brief run is already in flight', () => {
+test('a dispatch stands down while a real Brief run is already in flight', () => {
   assert.match(job, /status == "in_progress" or \.status == "queued"/);
+  assert.match(job, /\.event != "push"/,
+    'a push run is always a dry run, so it can never send and must not block the dispatch');
 });
 
 test('the dispatch has its own kill switch and leaves the sender alone', () => {
