@@ -101,8 +101,11 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
  */
 export function cardSlugs({ requested = [], articles = [], haveCards = new Set(), now = Date.now(), hours = 48, max = 6 }) {
   const out = [];
-  const known = new Set(articles.map((a) => a.slug));
-  for (const s of requested) if (SLUG.test(s) && known.has(s) && !out.includes(s)) out.push(s);
+  // Only published stories can be rendered: the card engine refuses a draft ("not published") and a body
+  // shared between articles. A push that only touches drafts (frontmatter edits, byline fixes) must not
+  // request cards for them, or the render step dies before the sweep reaches the stories that do need cards.
+  const renderable = new Set(articles.filter((a) => a.data?.status === 'published').map((a) => a.slug));
+  for (const s of requested) if (SLUG.test(s) && renderable.has(s) && !out.includes(s)) out.push(s);
   const recent = articles
     .filter((a) => a.data?.status === 'published' && !haveCards.has(a.slug) && !out.includes(a.slug))
     .map((a) => ({ slug: a.slug, at: Date.parse(a.data.publishedAt || `${a.data.date}T12:00:00Z`) }))
