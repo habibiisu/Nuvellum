@@ -45,8 +45,11 @@ test('the gate dispatches card rendering after merging and waits (never fails) a
 test('cards: requested slugs first, then recent stories still missing cards, capped', () => {
   const art = (slug, hoursAgo, status = 'published') => ({ slug, data: { status, publishedAt: iso(hoursAgo) } });
   const articles = [art('old', 72), art('fresh', 1), art('carded', 2), art('draft', 1, 'draft'), art('mid', 10), art('asked', 100)];
-  const out = cardSlugs({ requested: ['asked', 'nope', 'BAD SLUG'], articles, haveCards: new Set(['carded']), now: NOW });
-  assert.deepEqual(out, ['asked', 'fresh', 'mid'], 'unknown/invalid requests dropped; drafts, old and carded stories skipped; newest first');
+  // 'draft' is requested here on purpose: a push that only edits drafts must not ask the renderer for their
+  // cards (loadStory refuses a draft, which failed the whole render step on 2026-12-18 20:34 and left a
+  // published story without cards).
+  const out = cardSlugs({ requested: ['asked', 'nope', 'BAD SLUG', 'draft'], articles, haveCards: new Set(['carded']), now: NOW });
+  assert.deepEqual(out, ['asked', 'fresh', 'mid'], 'unknown/invalid requests dropped; drafts (requested or swept), old and carded stories skipped; newest first');
   assert.equal(cardSlugs({ articles: Array.from({ length: 10 }, (_, i) => art(`s${i}`, i)), now: NOW, max: 4 }).length, 4);
   assert.deepEqual(cardSlugs({ articles: [art('carded', 1)], haveCards: new Set(['carded']), now: NOW }), [], 'nothing to do is a normal outcome');
 });
