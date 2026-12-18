@@ -4,6 +4,47 @@ Append new entries at the top. Record what changed, the commits, the tests with 
 
 ---
 
+## 2026-12-19: Thread-based drafting was built, tested, and dropped
+
+**What was tried.** Drafting each story from the thread rather than from one article: before
+drafting, look up the 3-5 most recent published stories about the same subject in the archive
+index the run already fetches, hand them to the writer, and require a catch-up sentence ("what has
+changed since our last story") and a watch sentence ("what is still unknown").
+
+**Where the work is.** Branch `newsroom/thread-context-20261219`, head commit `f05b544` (PR #798,
+closed unmerged). It is a complete implementation with 65 passing newsroom tests: archive lookup
+with no extra service or network call, a matcher that may only return row numbers so it cannot
+invent a thread, both additions refused when absent or malformed, the catch-up placed under the
+lede, a restatement guard, and interviews and single-person profiles skipped. Recoverable from the
+commit if the design changes.
+
+**Why it was dropped.** It does not earn its place, and the reason is structural, not a prompt
+tuning problem.
+
+- A single-source drafting step cannot produce an honest "what is new" line. The writer has one
+  article, so the only thing it can say about the gap since our last story is what the article
+  already says. On the Variety BAFTA/GTA 6 interview piece the two sentences restated the body
+  almost word for word, and the earlier sample's catch-up line repeated the lede's "12 nods".
+- The matcher correctly fails closed. On the one genuine development in the 2026-12-19 feeds,
+  BBC's "Huge demand for Grand Theft Auto VI drives up shop sales" against our 14 Nov "Grand Theft
+  Auto VI launch threatens Hollywood blockbusters and gaming rivals", it declined to call the two
+  the same running story, so nothing was added at all. Loosening it to accept that pair brings the
+  restatement back, because the restatement is what the single source supports.
+- Forcing the thread made it worse, not better: with the thread passed by hand the model refused
+  that source as ineligible four times running ("commentary or other ineligible source"), so the
+  thread block in the prompt can also push the writer toward skipping.
+
+**What would actually be needed.** A second source for the development (the feed item plus the
+earlier coverage read together), or a real editorial layer that decides what changed and why it
+matters, rather than a prompt asking the writer to infer it. Until then the newsroom should keep
+drafting from the single source.
+
+**Not attempted, owner's call.** A cheaper variant: have the verifier compare each draft against
+the earlier coverage and reject only on contradiction, with no catch-up line at all. That is a
+different feature and was explicitly left for the owner.
+
+---
+
 ## 2026-12-13: The gate and the newsroom are driven by dispatch, not by cron
 
 **Why.** GitHub's scheduler delivered 1 scheduled gate sweep and 1 scheduled newsroom run in
