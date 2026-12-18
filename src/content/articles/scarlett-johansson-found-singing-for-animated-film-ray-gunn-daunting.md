@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-18"
 publishedAt: "2026-12-18T19:34:16Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Scarlett Johansson", "Ray Gunn", "Netflix", "Brad Bird", "Animation"]
 regions: ["north-america"]
