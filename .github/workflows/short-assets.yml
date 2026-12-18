@@ -17,7 +17,10 @@ concurrency:
 
 jobs:
   render:
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: the label migrated to Ubuntu 26 on 2026-10-19 and Playwright
+    # 1.56.1 cannot install Chromium there ("Playwright does not support chromium on
+    # ubuntu26.04-x64"), which failed every render and, through the publisher, every post.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
