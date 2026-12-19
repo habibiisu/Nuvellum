@@ -1,0 +1,77 @@
+{
+  "slug": "tiktok-faces-record-2-2-billion-eu-fine-over-addictive-features",
+  "url": "https://www.nuvellum.news/article/tiktok-faces-record-2-2-billion-eu-fine-over-addictive-features",
+  "title": "TikTok faces record $2.2 billion EU fine over addictive features",
+  "risk": "sensitive",
+  "firstSeenAt": "2026-12-19T14:34:52.312Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T14:34:52.312Z",
+      "remoteId": "225",
+      "remoteUrl": "https://t.me/nuvellum/225",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-19T14:34:52.312Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T14:34:52.312Z",
+      "remoteId": "1277147205491143_122125879515497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125879515497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-19T14:34:52.312Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T14:34:52.312Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T14:34:52.312Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T14:34:52.312Z"
+    },
+    "threads": {
+      "containerId": "17960485749321818",
+      "containerCreatedAt": "2026-12-19T14:35:05.322Z",
+      "updatedAt": "2026-12-19T14:34:52.312Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T14:34:52.312Z",
+      "remoteId": "18123726989075169",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T14:34:52.312Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T14:34:52.312Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-19T14:34:52.312Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
