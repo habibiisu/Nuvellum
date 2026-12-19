@@ -1,0 +1,77 @@
+{
+  "slug": "marvel-outlines-upcoming-film-and-television-slate-stretching-through-2029",
+  "url": "https://www.nuvellum.news/article/marvel-outlines-upcoming-film-and-television-slate-stretching-through-2029",
+  "title": "Marvel outlines upcoming film and television slate stretching through 2029",
+  "risk": "low",
+  "firstSeenAt": "2026-12-19T02:17:50.195Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T02:17:50.195Z",
+      "remoteId": "220",
+      "remoteUrl": "https://t.me/nuvellum/220",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-19T02:17:50.195Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T02:17:50.195Z",
+      "remoteId": "1277147205491143_122125767237497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125767237497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-19T02:17:50.195Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T02:17:50.195Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T02:17:50.195Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T02:17:50.195Z"
+    },
+    "threads": {
+      "containerId": "17960410458321818",
+      "containerCreatedAt": "2026-12-19T02:18:06.020Z",
+      "updatedAt": "2026-12-19T02:17:50.195Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T02:17:50.195Z",
+      "remoteId": "18116486864232996",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T02:17:50.195Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T02:17:50.195Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-19T02:17:50.195Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
