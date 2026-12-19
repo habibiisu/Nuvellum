@@ -1,0 +1,74 @@
+{
+  "slug": "tesla-cybercab-crashes-in-texas-amid-robotaxi-expansion",
+  "url": "https://www.nuvellum.news/article/tesla-cybercab-crashes-in-texas-amid-robotaxi-expansion",
+  "title": "Tesla Cybercab crashes in Texas amid robotaxi expansion",
+  "risk": "sensitive",
+  "firstSeenAt": "2026-12-19T02:33:53.463Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T02:33:53.463Z",
+      "remoteId": "221",
+      "remoteUrl": "https://t.me/nuvellum/221",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-19T02:33:53.463Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T02:33:53.463Z",
+      "remoteId": "1277147205491143_122125778397497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125778397497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-19T02:33:53.463Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T02:33:53.463Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T02:33:53.463Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T02:33:53.463Z"
+    },
+    "threads": {
+      "containerId": "17960411979321818",
+      "containerCreatedAt": "2026-12-19T02:34:04.835Z",
+      "updatedAt": "2026-12-19T02:33:53.463Z",
+      "status": "failed",
+      "attempts": 1,
+      "error": "threads: HTTP 400 The requested resource does not exist",
+      "reason": "non-retryable API error"
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T02:33:53.463Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T02:33:53.463Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-19T02:33:53.463Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
