@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/willie-geist-bids-farewell-to-morning-joe-after-two-decades.jpg"
+imageAlt: "Mike Espy Weighs In On Mississippi Special Election Morning Joe MSNBC"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Mike Espy Weighs In On Mississippi Special Election Morning Joe MSNBC"
+imageCredit: "MSNBC"
+imageLicense: "CC BY 3.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Mike_Espy_Weighs_In_On_Mississippi_Special_Election_-_Morning_Joe_-_MSNBC.webm"
 ---
 
 ## A Two-Decade Run Ends
