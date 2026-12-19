@@ -1,7 +1,7 @@
 ---
 title: "Marvel outlines upcoming film and television slate stretching through 2029"
 dek: "Marvel Studios has detailed its release roadmap through 2029, featuring upcoming Avengers entries, a youth-oriented X-Men reboot, and new television series."
-section: "Gaming"
+section: "Film & TV"
 type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-19"
