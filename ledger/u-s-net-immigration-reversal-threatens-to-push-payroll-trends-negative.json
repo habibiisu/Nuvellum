@@ -1,0 +1,77 @@
+{
+  "slug": "u-s-net-immigration-reversal-threatens-to-push-payroll-trends-negative",
+  "url": "https://www.nuvellum.news/article/u-s-net-immigration-reversal-threatens-to-push-payroll-trends-negative",
+  "title": "U.S. net immigration reversal threatens to push payroll trends negative",
+  "risk": "sensitive",
+  "firstSeenAt": "2026-12-19T21:24:40.247Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T21:24:40.247Z",
+      "remoteId": "227",
+      "remoteUrl": "https://t.me/nuvellum/227",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-19T21:24:40.247Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T21:24:40.247Z",
+      "remoteId": "1277147205491143_122125935879497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125935879497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-19T21:24:40.247Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T21:24:40.247Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T21:24:40.247Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T21:24:40.247Z"
+    },
+    "threads": {
+      "containerId": "17960530971321818",
+      "containerCreatedAt": "2026-12-19T21:24:50.010Z",
+      "updatedAt": "2026-12-19T21:24:40.247Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T21:24:40.247Z",
+      "remoteId": "18086475341348469",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T21:24:40.247Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T21:24:40.247Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-19T21:24:40.247Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
