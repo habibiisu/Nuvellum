@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-19"
 publishedAt: "2026-12-19T18:10:04Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Newcastle United", "Brentford", "Premier League", "Matthias Jaissle", "Harvey Barnes"]
 regions: ["europe-central-asia"]
