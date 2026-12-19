@@ -1,0 +1,77 @@
+{
+  "slug": "tactical-contrast-enzo-fernandez-and-rayan-cherki-at-manchester-city",
+  "url": "https://www.nuvellum.news/article/tactical-contrast-enzo-fernandez-and-rayan-cherki-at-manchester-city",
+  "title": "Tactical contrast: Enzo Fernandez and Rayan Cherki at Manchester City",
+  "risk": "low",
+  "firstSeenAt": "2026-12-19T08:38:42.002Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T08:38:42.002Z",
+      "remoteId": "224",
+      "remoteUrl": "https://t.me/nuvellum/224",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-19T08:38:42.002Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T08:38:42.002Z",
+      "remoteId": "1277147205491143_122125822815497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125822815497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-19T08:38:42.002Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T08:38:42.002Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T08:38:42.002Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T08:38:42.002Z"
+    },
+    "threads": {
+      "containerId": "17960444436321818",
+      "containerCreatedAt": "2026-12-19T08:38:52.627Z",
+      "updatedAt": "2026-12-19T08:38:42.002Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T08:38:42.002Z",
+      "remoteId": "18113698616212456",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T08:38:42.002Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T08:38:42.002Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-19T08:38:42.002Z",
+    "variant": "analysis",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
