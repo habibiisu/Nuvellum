@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-19"
 publishedAt: "2026-12-19T23:58:16Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Phantom Blade Zero", "PlayStation 5", "S-Game", "gaming"]
 regions: []
