@@ -1,0 +1,74 @@
+{
+  "slug": "willie-geist-bids-farewell-to-morning-joe-after-two-decades",
+  "url": "https://www.nuvellum.news/article/willie-geist-bids-farewell-to-morning-joe-after-two-decades",
+  "title": "Willie Geist bids farewell to 'Morning Joe' after two decades",
+  "risk": "low",
+  "firstSeenAt": "2026-12-19T22:29:56.982Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T22:29:56.982Z",
+      "remoteId": "228",
+      "remoteUrl": "https://t.me/nuvellum/228",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-19T22:29:56.982Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T22:29:56.982Z",
+      "remoteId": "1277147205491143_122125943577497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125943577497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-19T22:29:56.982Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T22:29:56.982Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T22:29:56.982Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T22:29:56.982Z"
+    },
+    "threads": {
+      "containerId": "17960536101321818",
+      "containerCreatedAt": "2026-12-19T22:30:09.634Z",
+      "updatedAt": "2026-12-19T22:29:56.982Z",
+      "status": "failed",
+      "attempts": 1,
+      "error": "threads: HTTP 400 Fatal",
+      "reason": "non-retryable API error"
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T22:29:56.982Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T22:29:56.982Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-19T22:29:56.982Z",
+    "variant": "culture",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
