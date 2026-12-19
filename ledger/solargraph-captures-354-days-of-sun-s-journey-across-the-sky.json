@@ -1,0 +1,77 @@
+{
+  "slug": "solargraph-captures-354-days-of-sun-s-journey-across-the-sky",
+  "url": "https://www.nuvellum.news/article/solargraph-captures-354-days-of-sun-s-journey-across-the-sky",
+  "title": "Solargraph captures 354 days of sun's journey across the sky",
+  "risk": "low",
+  "firstSeenAt": "2026-12-19T08:01:07.639Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T08:01:07.639Z",
+      "remoteId": "222",
+      "remoteUrl": "https://t.me/nuvellum/222",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-19T08:01:07.639Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T08:01:07.639Z",
+      "remoteId": "1277147205491143_122125818639497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125818639497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-19T08:01:07.639Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T08:01:07.639Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T08:01:07.639Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T08:01:07.639Z"
+    },
+    "threads": {
+      "containerId": "17960440503321818",
+      "containerCreatedAt": "2026-12-19T08:01:19.955Z",
+      "updatedAt": "2026-12-19T08:01:07.639Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T08:01:07.639Z",
+      "remoteId": "17890883931504860",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T08:01:07.639Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T08:01:07.639Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-19T08:01:07.639Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
