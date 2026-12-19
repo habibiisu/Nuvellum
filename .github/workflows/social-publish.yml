@@ -149,3 +149,64 @@ jobs:
             git pull --rebase -q origin social-ledger || true
           done
           echo "::error::could not save the ledger"; exit 1
+
+  # The same dispatch as observability.yml, from a workflow that fires far more often than
+  # observability's six-hour schedule. GitHub delivers this repository's scheduled runs a
+  # handful of times a day whatever the cron says (measured 2026-12-19: observability's
+  # 06:23 fire landed at 05:24, before the Brief's window, so nothing was dispatched and
+  # the day's issue waited for the late cron). An extra hourly caller raises the number of
+  # chances of a landing inside the Brief's 06:17 UTC to Cairo-midnight window without
+  # moving the window or the delivery time.
+  #
+  # Both copies are the same job on purpose: tests/brief-dispatch.test.mjs fails if they
+  # drift. The sender is untouched and still sends at most one issue per Cairo date, so a
+  # dispatch after the day's issue has gone out returns "already-sent-today" and mails
+  # nobody. Stop both with the repository variable NUVELLUM_BRIEF_DISPATCH=off.
+
+  # GitHub's scheduler is best-effort and delivers this repository's scheduled runs hours
+  # late: measured on the Brief's own crons, 2026-12-17's three fires arrived at 12:57,
+  # 14:39 and 16:44 UTC instead of 06:17, 07:47 and 10:29, and on 2026-12-18 only one of
+  # the three arrived at all (12:38 UTC). A dispatch is a queued request with a run
+  # attached, not a hint, so this job hands the Brief to the sender as soon as
+  # observability runs inside the delivery window.
+  #
+  # The sender is untouched and still decides everything: the dispatched run mints the
+  # same GitHub OIDC token, /api/brief-send still verifies it, and it still sends at most
+  # one issue per Cairo date (sent key plus lock). A dispatch after the day's issue has
+  # gone out returns "already-sent-today" and mails nobody, which is exactly what the
+  # Brief's own extra crons already rely on.
+  #
+  # Stop it: set the repository variable NUVELLUM_BRIEF_DISPATCH to "off". The Brief's own
+  # crons are unaffected and keep sending as before.
+  brief-dispatch:
+    name: Dispatch the Brief
+    if: vars.NUVELLUM_BRIEF_DISPATCH != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Dispatch the Brief once its window is open
+        run: |
+          set -euo pipefail
+          # 06:17 UTC is the issue's own delivery time (08:17 in Cairo). The window closes
+          # at Cairo midnight, 22:00 UTC in winter, so a dispatched issue is always dated
+          # the current Cairo day and never starts the next day's issue early.
+          minutes=$(( 10#$(date -u +%H%M) ))
+          if [ "$minutes" -lt 617 ] || [ "$minutes" -ge 2200 ]; then
+            echo "Outside the Brief window ($(date -u +%H:%M) UTC); nothing to dispatch."
+            exit 0
+          fi
+          # A push run is always a dry run, so it can never send and must not block this.
+          active=$(gh run list --repo "$REPO" --workflow brief-send.yml --limit 10 \
+            --json status,event \
+            --jq '[.[] | select((.status == "in_progress" or .status == "queued") and .event != "push")] | length')
+          if [ "$active" -gt 0 ]; then
+            echo "A Brief run is already in flight; the sender will report the day's state."
+            exit 0
+          fi
+          gh workflow run brief-send.yml --repo "$REPO" --ref main -f send=true
+          echo "Dispatched Send Nuvellum Brief with send=true at $(date -u +%H:%M) UTC."
