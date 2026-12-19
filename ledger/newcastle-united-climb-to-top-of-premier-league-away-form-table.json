@@ -1,0 +1,77 @@
+{
+  "slug": "newcastle-united-climb-to-top-of-premier-league-away-form-table",
+  "url": "https://www.nuvellum.news/article/newcastle-united-climb-to-top-of-premier-league-away-form-table",
+  "title": "Newcastle United climb to top of Premier League away form table",
+  "risk": "low",
+  "firstSeenAt": "2026-12-19T18:46:56.942Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T18:46:56.942Z",
+      "remoteId": "226",
+      "remoteUrl": "https://t.me/nuvellum/226",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-19T18:46:56.942Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T18:46:56.942Z",
+      "remoteId": "1277147205491143_122125918323497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125918323497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-19T18:46:56.942Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T18:46:56.942Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T18:46:56.942Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T18:46:56.942Z"
+    },
+    "threads": {
+      "containerId": "17960515080321818",
+      "containerCreatedAt": "2026-12-19T18:47:08.323Z",
+      "updatedAt": "2026-12-19T18:46:56.942Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T18:46:56.942Z",
+      "remoteId": "18139558534806644",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T18:46:56.942Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T18:46:56.942Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-19T18:46:56.942Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
