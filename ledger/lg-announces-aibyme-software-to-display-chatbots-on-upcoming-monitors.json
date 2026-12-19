@@ -1,0 +1,74 @@
+{
+  "slug": "lg-announces-aibyme-software-to-display-chatbots-on-upcoming-monitors",
+  "url": "https://www.nuvellum.news/article/lg-announces-aibyme-software-to-display-chatbots-on-upcoming-monitors",
+  "title": "LG announces AIbyMe software to display chatbots on upcoming monitors",
+  "risk": "low",
+  "firstSeenAt": "2026-12-19T08:30:48.747Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T08:30:48.747Z",
+      "remoteId": "223",
+      "remoteUrl": "https://t.me/nuvellum/223",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-19T08:30:48.747Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-19T08:30:48.747Z",
+      "remoteId": "1277147205491143_122125821975497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125821975497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-19T08:30:48.747Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T08:30:48.747Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T08:30:48.747Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-19T08:30:48.747Z"
+    },
+    "threads": {
+      "containerId": "17960443803321818",
+      "containerCreatedAt": "2026-12-19T08:30:59.206Z",
+      "updatedAt": "2026-12-19T08:30:48.747Z",
+      "status": "failed",
+      "attempts": 1,
+      "error": "threads: HTTP 400 Fatal",
+      "reason": "non-retryable API error"
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T08:30:48.747Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-19T08:30:48.747Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-19T08:30:48.747Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
