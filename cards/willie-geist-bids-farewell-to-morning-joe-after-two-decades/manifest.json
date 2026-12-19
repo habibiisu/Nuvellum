@@ -1,0 +1,120 @@
+{
+  "version": 2,
+  "slug": "willie-geist-bids-farewell-to-morning-joe-after-two-decades",
+  "url": "https://nuvellum.vercel.app/article/willie-geist-bids-farewell-to-morning-joe-after-two-decades",
+  "title": "Willie Geist bids farewell to 'Morning Joe' after two decades",
+  "section": "Film & TV",
+  "variant": "culture",
+  "media": {
+    "mode": "photo",
+    "label": "FILE PHOTO",
+    "credit": "Photo: MSNBC / CC BY 3.0",
+    "usedBy": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  },
+  "quote": {
+    "skipped": "disabled"
+  },
+  "assets": [
+    {
+      "format": "square",
+      "width": 1080,
+      "height": 1080,
+      "variant": "culture",
+      "image": "photo",
+      "headline": {
+        "size": 60,
+        "lines": 2,
+        "layout": "normal",
+        "clipped": false
+      },
+      "imageHeight": 605,
+      "path": "engines/out/social-cards/willie-geist-bids-farewell-to-morning-joe-after-two-decades/square.svg",
+      "use": "feed (X, Facebook, LinkedIn, Threads, Telegram)",
+      "safeZone": {
+        "x": 72,
+        "y": 36,
+        "width": 936,
+        "height": 1008
+      }
+    },
+    {
+      "format": "landscape",
+      "width": 1200,
+      "height": 630,
+      "variant": "culture",
+      "image": "photo",
+      "headline": {
+        "size": 52,
+        "lines": 4,
+        "layout": "normal",
+        "clipped": false
+      },
+      "path": "engines/out/social-cards/willie-geist-bids-farewell-to-morning-joe-after-two-decades/landscape.svg",
+      "use": "link card / og:image, Telegram, X summary_large_image",
+      "safeZone": {
+        "x": 60,
+        "y": 30,
+        "width": 1080,
+        "height": 570
+      }
+    },
+    {
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "variant": "culture",
+      "image": "photo",
+      "dek": null,
+      "headline": {
+        "size": 70,
+        "lines": 3,
+        "layout": "normal",
+        "clipped": false
+      },
+      "imageHeight": 783,
+      "path": "engines/out/social-cards/willie-geist-bids-farewell-to-morning-joe-after-two-decades/portrait.svg",
+      "use": "Instagram / Facebook feed",
+      "safeZone": {
+        "x": 72,
+        "y": 36,
+        "width": 936,
+        "height": 1278
+      }
+    },
+    {
+      "format": "story",
+      "width": 1080,
+      "height": 1920,
+      "variant": "culture",
+      "image": "photo",
+      "dek": null,
+      "headline": {
+        "size": 86,
+        "lines": 3,
+        "layout": "normal",
+        "clipped": false
+      },
+      "imageHeight": 648,
+      "path": "engines/out/social-cards/willie-geist-bids-farewell-to-morning-joe-after-two-decades/story.svg",
+      "use": "Instagram/Facebook Story, Reel/Short cover, TikTok cover",
+      "safeZone": {
+        "x": 80,
+        "y": 250,
+        "width": 920,
+        "height": 1350
+      }
+    }
+  ],
+  "clipped": false,
+  "sourceMode": "photo",
+  "square": "engines/out/social-cards/willie-geist-bids-farewell-to-morning-joe-after-two-decades/square.svg",
+  "portrait": "engines/out/social-cards/willie-geist-bids-farewell-to-morning-joe-after-two-decades/portrait.svg",
+  "landscape": "engines/out/social-cards/willie-geist-bids-farewell-to-morning-joe-after-two-decades/landscape.svg",
+  "story": "engines/out/social-cards/willie-geist-bids-farewell-to-morning-joe-after-two-decades/story.svg",
+  "rasterNeededForLivePosting": true
+}
