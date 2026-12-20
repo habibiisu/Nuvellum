@@ -1,0 +1,77 @@
+{
+  "slug": "short-video-games-to-finish-in-a-single-evening",
+  "url": "https://www.nuvellum.news/article/short-video-games-to-finish-in-a-single-evening",
+  "title": "Short video games to finish in a single evening",
+  "risk": "low",
+  "firstSeenAt": "2026-12-20T22:55:56.678Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T22:55:56.678Z",
+      "remoteId": "238",
+      "remoteUrl": "https://t.me/nuvellum/238",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-20T22:55:56.678Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T22:55:56.678Z",
+      "remoteId": "1277147205491143_122126121741497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126121741497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-20T22:55:56.678Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T22:55:56.678Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T22:55:56.678Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T22:55:56.678Z"
+    },
+    "threads": {
+      "containerId": "17960671167321818",
+      "containerCreatedAt": "2026-12-20T22:56:08.223Z",
+      "updatedAt": "2026-12-20T22:55:56.678Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T22:55:56.678Z",
+      "remoteId": "17982095153931204",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T22:55:56.678Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T22:55:56.678Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-20T22:55:56.678Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
