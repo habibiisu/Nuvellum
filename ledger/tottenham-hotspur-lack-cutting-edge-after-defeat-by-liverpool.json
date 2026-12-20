@@ -1,0 +1,77 @@
+{
+  "slug": "tottenham-hotspur-lack-cutting-edge-after-defeat-by-liverpool",
+  "url": "https://www.nuvellum.news/article/tottenham-hotspur-lack-cutting-edge-after-defeat-by-liverpool",
+  "title": "Tottenham Hotspur lack cutting edge after defeat by Liverpool",
+  "risk": "low",
+  "firstSeenAt": "2026-12-20T01:23:22.852Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T01:23:22.852Z",
+      "remoteId": "230",
+      "remoteUrl": "https://t.me/nuvellum/230",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-20T01:23:22.852Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T01:23:22.852Z",
+      "remoteId": "1277147205491143_122125965609497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125965609497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-20T01:23:22.852Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T01:23:22.852Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T01:23:22.852Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T01:23:22.852Z"
+    },
+    "threads": {
+      "containerId": "17960555451321818",
+      "containerCreatedAt": "2026-12-20T01:23:33.258Z",
+      "updatedAt": "2026-12-20T01:23:22.852Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T01:23:22.852Z",
+      "remoteId": "17922581145520672",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T01:23:22.852Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T01:23:22.852Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-20T01:23:22.852Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
