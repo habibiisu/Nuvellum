@@ -1,0 +1,77 @@
+{
+  "slug": "caleb-hearon-calls-for-reduced-actor-salaries-to-better-support-film-crews",
+  "url": "https://www.nuvellum.news/article/caleb-hearon-calls-for-reduced-actor-salaries-to-better-support-film-crews",
+  "title": "Caleb Hearon calls for reduced actor salaries to better support film crews",
+  "risk": "low",
+  "firstSeenAt": "2026-12-20T05:43:09.773Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T05:43:09.773Z",
+      "remoteId": "232",
+      "remoteUrl": "https://t.me/nuvellum/232",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-20T05:43:09.773Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T05:43:09.773Z",
+      "remoteId": "1277147205491143_122125990449497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125990449497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-20T05:43:09.773Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T05:43:09.773Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T05:43:09.773Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T05:43:09.773Z"
+    },
+    "threads": {
+      "containerId": "17960581428321818",
+      "containerCreatedAt": "2026-12-20T05:43:21.266Z",
+      "updatedAt": "2026-12-20T05:43:09.773Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T05:43:09.773Z",
+      "remoteId": "18020311790756255",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T05:43:09.773Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T05:43:09.773Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-20T05:43:09.773Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
