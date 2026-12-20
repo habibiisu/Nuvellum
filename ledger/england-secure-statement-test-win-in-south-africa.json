@@ -1,0 +1,49 @@
+{
+  "slug": "england-secure-statement-test-win-in-south-africa",
+  "url": "https://www.nuvellum.news/article/england-secure-statement-test-win-in-south-africa",
+  "title": "England secure statement Test win in South Africa",
+  "risk": "low",
+  "firstSeenAt": "2026-12-20T15:45:34.082Z",
+  "platforms": {
+    "telegram": {
+      "status": "queued",
+      "reason": "waiting for the story to be live",
+      "updatedAt": "2026-12-20T15:45:34.082Z"
+    },
+    "facebook": {
+      "status": "queued",
+      "reason": "waiting for the story to be live",
+      "updatedAt": "2026-12-20T15:45:34.082Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T15:45:34.082Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T15:45:34.082Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T15:45:34.082Z"
+    },
+    "threads": {
+      "status": "queued",
+      "reason": "waiting for the story to be live",
+      "updatedAt": "2026-12-20T15:45:34.082Z"
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T15:45:34.082Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T15:45:34.082Z"
+    }
+  }
+}
