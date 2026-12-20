@@ -1,0 +1,77 @@
+{
+  "slug": "avengers-doomsday-ending-hints-at-dark-comic-book-futures-for-the-fantastic-four",
+  "url": "https://www.nuvellum.news/article/avengers-doomsday-ending-hints-at-dark-comic-book-futures-for-the-fantastic-four",
+  "title": "Avengers: Doomsday ending hints at dark comic book futures for the Fantastic Four",
+  "risk": "low",
+  "firstSeenAt": "2026-12-20T10:15:08.409Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T10:15:08.409Z",
+      "remoteId": "233",
+      "remoteUrl": "https://t.me/nuvellum/233",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-20T10:15:08.409Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T10:15:08.409Z",
+      "remoteId": "1277147205491143_122126019279497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126019279497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-20T10:15:08.409Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T10:15:08.409Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T10:15:08.409Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T10:15:08.409Z"
+    },
+    "threads": {
+      "containerId": "17960604063321818",
+      "containerCreatedAt": "2026-12-20T10:15:19.891Z",
+      "updatedAt": "2026-12-20T10:15:08.409Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T10:15:08.409Z",
+      "remoteId": "18105719915430340",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T10:15:08.409Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T10:15:08.409Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-20T10:15:08.409Z",
+    "variant": "analysis",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
