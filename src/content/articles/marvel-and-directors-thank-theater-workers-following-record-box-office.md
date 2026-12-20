@@ -1,7 +1,7 @@
 ---
 title: "Marvel and directors thank theater workers following record box office"
 dek: "Avengers: Doomsday achieved a record $365 million domestic opening and a $975 million global debut, prompting praise from studio leadership for cinema staff."
-section: "Film & TV"
+section: "Culture"
 type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-20"
