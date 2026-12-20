@@ -1,0 +1,79 @@
+{
+  "slug": "phantom-blade-zero-scheduled-for-physical-playstation-5-release-in-2027",
+  "url": "https://www.nuvellum.news/article/phantom-blade-zero-scheduled-for-physical-playstation-5-release-in-2027",
+  "title": "Phantom Blade Zero scheduled for physical PlayStation 5 release in 2027",
+  "risk": "low",
+  "firstSeenAt": "2026-12-20T04:08:54.182Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T04:08:54.182Z",
+      "remoteId": "231",
+      "remoteUrl": "https://t.me/nuvellum/231",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-20T04:08:54.182Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T04:08:54.182Z",
+      "remoteId": "1277147205491143_122125979619497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122125979619497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-20T04:08:54.182Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T04:08:54.182Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T04:08:54.182Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T04:08:54.182Z"
+    },
+    "threads": {
+      "containerId": "17960572566321818",
+      "containerCreatedAt": "2026-12-20T04:09:04.662Z",
+      "updatedAt": "2026-12-20T04:08:54.182Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T04:08:54.182Z",
+      "remoteId": "18175130206504078",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T04:08:54.182Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T04:08:54.182Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-20T04:08:54.182Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
