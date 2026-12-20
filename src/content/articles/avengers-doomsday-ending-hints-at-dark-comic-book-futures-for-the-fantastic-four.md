@@ -1,7 +1,7 @@
 ---
 title: "Avengers: Doomsday ending hints at dark comic book futures for the Fantastic Four"
 dek: "Recent plot details from Avengers: Doomsday reveal how the Fantastic Four may serve Doctor Doom in the upcoming Marvel Cinematic Universe crossover."
-section: "Gaming"
+section: "Culture"
 type: "Analysis"
 author: "Nuvellum Global Desk"
 date: "2026-12-20"
