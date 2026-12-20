@@ -1,0 +1,77 @@
+{
+  "slug": "doki-doki-literature-club-joins-xbox-game-pass-lineup",
+  "url": "https://www.nuvellum.news/article/doki-doki-literature-club-joins-xbox-game-pass-lineup",
+  "title": "Doki Doki Literature Club joins Xbox Game Pass lineup",
+  "risk": "low",
+  "firstSeenAt": "2026-12-20T19:39:49.032Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T19:39:49.032Z",
+      "remoteId": "237",
+      "remoteUrl": "https://t.me/nuvellum/237",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-20T19:39:49.032Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T19:39:49.032Z",
+      "remoteId": "1277147205491143_122126101179497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126101179497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-20T19:39:49.032Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T19:39:49.032Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T19:39:49.032Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T19:39:49.032Z"
+    },
+    "threads": {
+      "containerId": "17960656830321818",
+      "containerCreatedAt": "2026-12-20T19:40:00.782Z",
+      "updatedAt": "2026-12-20T19:39:49.032Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T19:39:49.032Z",
+      "remoteId": "18121250213035377",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T19:39:49.032Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T19:39:49.032Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-20T19:39:49.032Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
