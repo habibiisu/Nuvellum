@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-20"
 publishedAt: "2026-12-20T15:42:17Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Control Resonant", "Remedy Entertainment", "gaming", "character development"]
 regions: ["north-america", "europe-central-asia"]
