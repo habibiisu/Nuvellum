@@ -1,0 +1,77 @@
+{
+  "slug": "control-resonant-creators-and-cast-discuss-character-interpretations",
+  "url": "https://www.nuvellum.news/article/control-resonant-creators-and-cast-discuss-character-interpretations",
+  "title": "Control Resonant creators and cast discuss character interpretations",
+  "risk": "low",
+  "firstSeenAt": "2026-12-20T18:46:42.890Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T18:46:42.890Z",
+      "remoteId": "236",
+      "remoteUrl": "https://t.me/nuvellum/236",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-20T18:46:42.890Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T18:46:42.890Z",
+      "remoteId": "1277147205491143_122126094861497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126094861497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-20T18:46:42.890Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T18:46:42.890Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T18:46:42.890Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T18:46:42.890Z"
+    },
+    "threads": {
+      "containerId": "17960653902321818",
+      "containerCreatedAt": "2026-12-20T18:47:00.577Z",
+      "updatedAt": "2026-12-20T18:46:42.890Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T18:46:42.890Z",
+      "remoteId": "18109303313021841",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T18:46:42.890Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T18:46:42.890Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-20T18:46:42.890Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
