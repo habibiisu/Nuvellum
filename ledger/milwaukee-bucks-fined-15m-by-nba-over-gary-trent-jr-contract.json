@@ -1,0 +1,76 @@
+{
+  "slug": "milwaukee-bucks-fined-15m-by-nba-over-gary-trent-jr-contract",
+  "url": "https://www.nuvellum.news/article/milwaukee-bucks-fined-15m-by-nba-over-gary-trent-jr-contract",
+  "title": "Milwaukee Bucks fined $15m by NBA over Gary Trent Jr contract",
+  "risk": "low",
+  "firstSeenAt": "2026-12-20T13:43:33.122Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T13:43:33.122Z",
+      "remoteId": "234",
+      "remoteUrl": "https://t.me/nuvellum/234",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-20T13:43:33.122Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-20T13:43:33.122Z",
+      "remoteId": "1277147205491143_122126048805497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126048805497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-20T13:43:33.122Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T13:43:33.122Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T13:43:33.122Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-20T13:43:33.122Z"
+    },
+    "threads": {
+      "containerId": "17960624172321818",
+      "containerCreatedAt": "2026-12-20T13:43:45.053Z",
+      "updatedAt": "2026-12-20T13:43:33.122Z",
+      "status": "failed",
+      "attempts": 1,
+      "error": "threads: HTTP 400 The requested resource does not exist",
+      "reason": "non-retryable API error"
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T13:43:33.122Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-20T13:43:33.122Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-20T13:43:33.122Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
