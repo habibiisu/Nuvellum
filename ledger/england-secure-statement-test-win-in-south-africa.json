@@ -6,14 +6,24 @@
   "firstSeenAt": "2026-12-20T15:45:34.082Z",
   "platforms": {
     "telegram": {
-      "status": "queued",
-      "reason": "waiting for the story to be live",
-      "updatedAt": "2026-12-20T15:45:34.082Z"
+      "status": "sent",
+      "reason": null,
+      "updatedAt": "2026-12-20T16:49:27.905Z",
+      "attempts": 1,
+      "sentAt": "2026-12-20T16:49:27.905Z",
+      "remoteId": "235",
+      "remoteUrl": "https://t.me/nuvellum/235",
+      "kind": "card"
     },
     "facebook": {
-      "status": "queued",
-      "reason": "waiting for the story to be live",
-      "updatedAt": "2026-12-20T15:45:34.082Z"
+      "status": "sent",
+      "reason": null,
+      "updatedAt": "2026-12-20T16:49:27.905Z",
+      "attempts": 1,
+      "sentAt": "2026-12-20T16:49:27.905Z",
+      "remoteId": "1277147205491143_122126074887497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126074887497904",
+      "kind": "link"
     },
     "linkedin": {
       "status": "skipped",
@@ -31,9 +41,16 @@
       "updatedAt": "2026-12-20T15:45:34.082Z"
     },
     "threads": {
-      "status": "queued",
-      "reason": "waiting for the story to be live",
-      "updatedAt": "2026-12-20T15:45:34.082Z"
+      "status": "sent",
+      "reason": null,
+      "updatedAt": "2026-12-20T16:49:27.905Z",
+      "containerId": "17960644434321818",
+      "containerCreatedAt": "2026-12-20T16:49:39.798Z",
+      "attempts": 1,
+      "sentAt": "2026-12-20T16:49:27.905Z",
+      "remoteId": "18098942327495258",
+      "remoteUrl": null,
+      "kind": "link"
     },
     "youtube": {
       "status": "skipped",
@@ -45,5 +62,16 @@
       "reason": "video platform: Shorts are distributed by the Shorts autopilot",
       "updatedAt": "2026-12-20T15:45:34.082Z"
     }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-20T16:49:27.905Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
   }
 }
