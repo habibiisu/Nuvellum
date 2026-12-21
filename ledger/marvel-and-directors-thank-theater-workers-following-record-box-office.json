@@ -1,0 +1,79 @@
+{
+  "slug": "marvel-and-directors-thank-theater-workers-following-record-box-office",
+  "url": "https://www.nuvellum.news/article/marvel-and-directors-thank-theater-workers-following-record-box-office",
+  "title": "Marvel and directors thank theater workers following record box office",
+  "risk": "low",
+  "firstSeenAt": "2026-12-21T02:34:52.938Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T02:34:52.938Z",
+      "remoteId": "240",
+      "remoteUrl": "https://t.me/nuvellum/240",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-21T02:34:52.938Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T02:34:52.938Z",
+      "remoteId": "1277147205491143_122126141541497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126141541497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-21T02:34:52.938Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T02:34:52.938Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T02:34:52.938Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T02:34:52.938Z"
+    },
+    "threads": {
+      "containerId": "17960686464321818",
+      "containerCreatedAt": "2026-12-21T02:35:04.979Z",
+      "updatedAt": "2026-12-21T02:34:52.938Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T02:34:52.938Z",
+      "remoteId": "18420321448093288",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-21T02:34:52.938Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-21T02:34:52.938Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-21T02:34:52.938Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
