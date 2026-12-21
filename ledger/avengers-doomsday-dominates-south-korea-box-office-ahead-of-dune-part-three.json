@@ -1,0 +1,79 @@
+{
+  "slug": "avengers-doomsday-dominates-south-korea-box-office-ahead-of-dune-part-three",
+  "url": "https://www.nuvellum.news/article/avengers-doomsday-dominates-south-korea-box-office-ahead-of-dune-part-three",
+  "title": "Avengers: Doomsday dominates South Korea box office ahead of Dune: Part Three",
+  "risk": "low",
+  "firstSeenAt": "2026-12-21T09:37:11.283Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T09:37:11.283Z",
+      "remoteId": "242",
+      "remoteUrl": "https://t.me/nuvellum/242",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-21T09:37:11.283Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T09:37:11.283Z",
+      "remoteId": "1277147205491143_122126182911497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126182911497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-21T09:37:11.283Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T09:37:11.283Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T09:37:11.283Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T09:37:11.283Z"
+    },
+    "threads": {
+      "containerId": "17960716539321818",
+      "containerCreatedAt": "2026-12-21T09:37:22.554Z",
+      "updatedAt": "2026-12-21T09:37:11.283Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T09:37:11.283Z",
+      "remoteId": "18086834552352454",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-21T09:37:11.283Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-21T09:37:11.283Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-21T09:37:11.283Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
