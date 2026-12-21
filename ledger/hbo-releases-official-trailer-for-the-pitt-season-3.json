@@ -1,0 +1,77 @@
+{
+  "slug": "hbo-releases-official-trailer-for-the-pitt-season-3",
+  "url": "https://www.nuvellum.news/article/hbo-releases-official-trailer-for-the-pitt-season-3",
+  "title": "HBO releases official trailer for 'The Pitt' season 3",
+  "risk": "low",
+  "firstSeenAt": "2026-12-21T19:30:42.736Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T19:30:42.736Z",
+      "remoteId": "243",
+      "remoteUrl": "https://t.me/nuvellum/243",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-21T19:30:42.736Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T19:30:42.736Z",
+      "remoteId": "1277147205491143_122126267385497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126267385497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-21T19:30:42.736Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T19:30:42.736Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T19:30:42.736Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T19:30:42.736Z"
+    },
+    "threads": {
+      "containerId": "17960770731321818",
+      "containerCreatedAt": "2026-12-21T19:31:00.643Z",
+      "updatedAt": "2026-12-21T19:30:42.736Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T19:30:42.736Z",
+      "remoteId": "18126808583063281",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-21T19:30:42.736Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-21T19:30:42.736Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-21T19:30:42.736Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
