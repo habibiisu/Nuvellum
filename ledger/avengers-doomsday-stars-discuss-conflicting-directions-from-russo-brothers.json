@@ -1,0 +1,76 @@
+{
+  "slug": "avengers-doomsday-stars-discuss-conflicting-directions-from-russo-brothers",
+  "url": "https://www.nuvellum.news/article/avengers-doomsday-stars-discuss-conflicting-directions-from-russo-brothers",
+  "title": "Avengers: Doomsday stars discuss conflicting directions from Russo brothers",
+  "risk": "low",
+  "firstSeenAt": "2026-12-21T01:56:58.350Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T01:56:58.350Z",
+      "remoteId": "239",
+      "remoteUrl": "https://t.me/nuvellum/239",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-21T01:56:58.350Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T01:56:58.350Z",
+      "remoteId": "1277147205491143_122126138469497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126138469497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-21T01:56:58.350Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T01:56:58.350Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T01:56:58.350Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T01:56:58.350Z"
+    },
+    "threads": {
+      "containerId": "17960683887321818",
+      "containerCreatedAt": "2026-12-21T01:57:10.649Z",
+      "updatedAt": "2026-12-21T01:56:58.350Z",
+      "status": "failed",
+      "attempts": 1,
+      "error": "threads: HTTP 400 The requested resource does not exist",
+      "reason": "non-retryable API error"
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-21T01:56:58.350Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-21T01:56:58.350Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-21T01:56:58.350Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
