@@ -1,0 +1,77 @@
+{
+  "slug": "google-deepmind-safety-researcher-resigns-over-rapid-ai-pacing",
+  "url": "https://www.nuvellum.news/article/google-deepmind-safety-researcher-resigns-over-rapid-ai-pacing",
+  "title": "Google DeepMind safety researcher resigns over rapid AI pacing",
+  "risk": "sensitive",
+  "firstSeenAt": "2026-12-21T19:55:44.871Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T19:55:44.871Z",
+      "remoteId": "244",
+      "remoteUrl": "https://t.me/nuvellum/244",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-21T19:55:44.871Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T19:55:44.871Z",
+      "remoteId": "1277147205491143_122126269377497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126269377497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-21T19:55:44.871Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T19:55:44.871Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T19:55:44.871Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-21T19:55:44.871Z"
+    },
+    "threads": {
+      "containerId": "17960772762321818",
+      "containerCreatedAt": "2026-12-21T19:55:55.882Z",
+      "updatedAt": "2026-12-21T19:55:44.871Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-21T19:55:44.871Z",
+      "remoteId": "17918995815475795",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-21T19:55:44.871Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-21T19:55:44.871Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-21T19:55:44.871Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
