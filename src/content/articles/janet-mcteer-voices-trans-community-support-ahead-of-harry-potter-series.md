@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-21"
 publishedAt: "2026-12-21T01:53:42Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Janet McTeer", "Harry Potter", "HBO", "transgender community", "J.K. Rowling"]
 regions: ["europe-central-asia", "north-america"]
