@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-22"
 publishedAt: "2026-12-22T15:01:07Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Bridey Drake", "ARC Collective", "YouTube", "talent management"]
 regions: ["north-america", "southeast-asia-oceania"]
