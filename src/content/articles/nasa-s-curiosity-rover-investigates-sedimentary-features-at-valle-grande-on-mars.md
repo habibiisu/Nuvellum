@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-22"
 publishedAt: "2026-12-22T00:43:40Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Mars", "Curiosity rover", "NASA", "space exploration"]
 regions: []
