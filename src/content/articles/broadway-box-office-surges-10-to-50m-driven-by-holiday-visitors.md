@@ -1,7 +1,7 @@
 ---
 title: "Broadway box office surges 10% to $50M driven by holiday visitors"
 dek: "Thirty-eight Broadway productions brought in over $50 million for the week ending December 20, fueled by an influx of holiday tourists."
-section: "Film & TV"
+section: "Culture"
 type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-22"
