@@ -1,0 +1,77 @@
+{
+  "slug": "australian-youtube-creator-bridey-drake-signs-with-arc-collective",
+  "url": "https://www.nuvellum.news/article/australian-youtube-creator-bridey-drake-signs-with-arc-collective",
+  "title": "Australian youtube creator bridey drake signs with arc collective",
+  "risk": "low",
+  "firstSeenAt": "2026-12-22T17:09:35.147Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-22T17:09:35.147Z",
+      "remoteId": "247",
+      "remoteUrl": "https://t.me/nuvellum/247",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-22T17:09:35.147Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-22T17:09:35.147Z",
+      "remoteId": "1277147205491143_122126414937497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126414937497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-22T17:09:35.147Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-22T17:09:35.147Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-22T17:09:35.147Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-22T17:09:35.147Z"
+    },
+    "threads": {
+      "containerId": "17960889306321818",
+      "containerCreatedAt": "2026-12-22T17:09:48.511Z",
+      "updatedAt": "2026-12-22T17:09:35.147Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-22T17:09:35.147Z",
+      "remoteId": "18139082566707017",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-22T17:09:35.147Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-22T17:09:35.147Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-22T17:09:35.147Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
