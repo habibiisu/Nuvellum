@@ -1,0 +1,77 @@
+{
+  "slug": "nasa-s-curiosity-rover-investigates-sedimentary-features-at-valle-grande-on-mars",
+  "url": "https://www.nuvellum.news/article/nasa-s-curiosity-rover-investigates-sedimentary-features-at-valle-grande-on-mars",
+  "title": "NASA's Curiosity rover investigates sedimentary features at 'Valle Grande' on Mars",
+  "risk": "low",
+  "firstSeenAt": "2026-12-22T02:06:05.458Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-22T02:06:05.458Z",
+      "remoteId": "246",
+      "remoteUrl": "https://t.me/nuvellum/246",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-22T02:06:05.458Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-22T02:06:05.458Z",
+      "remoteId": "1277147205491143_122126309055497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126309055497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-22T02:06:05.458Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-22T02:06:05.458Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-22T02:06:05.458Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-22T02:06:05.458Z"
+    },
+    "threads": {
+      "containerId": "17960805345321818",
+      "containerCreatedAt": "2026-12-22T02:06:18.320Z",
+      "updatedAt": "2026-12-22T02:06:05.458Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-22T02:06:05.458Z",
+      "remoteId": "18117646103619292",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-22T02:06:05.458Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-22T02:06:05.458Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-22T02:06:05.458Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
