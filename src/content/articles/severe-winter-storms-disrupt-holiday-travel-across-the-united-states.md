@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-22"
 publishedAt: "2026-12-22T20:46:55Z"
-readingTime: "3 min"
+readingTime: "2 min"
 status: "published"
 tags: ["severe weather", "winter storms", "travel disruptions", "power outages", "snow"]
 regions: ["north-america"]
