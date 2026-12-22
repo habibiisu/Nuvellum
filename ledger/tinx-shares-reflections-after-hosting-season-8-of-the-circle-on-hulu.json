@@ -1,0 +1,79 @@
+{
+  "slug": "tinx-shares-reflections-after-hosting-season-8-of-the-circle-on-hulu",
+  "url": "https://www.nuvellum.news/article/tinx-shares-reflections-after-hosting-season-8-of-the-circle-on-hulu",
+  "title": "Tinx shares reflections after hosting season 8 of 'The circle' on hulu",
+  "risk": "low",
+  "firstSeenAt": "2026-12-22T00:45:56.452Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-22T00:45:56.452Z",
+      "remoteId": "245",
+      "remoteUrl": "https://t.me/nuvellum/245",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-22T00:45:56.452Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-22T00:45:56.452Z",
+      "remoteId": "1277147205491143_122126300373497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126300373497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-22T00:45:56.452Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-22T00:45:56.452Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-22T00:45:56.452Z"
+    },
+    "instagram": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-22T00:45:56.452Z"
+    },
+    "threads": {
+      "containerId": "17960798193321818",
+      "containerCreatedAt": "2026-12-22T00:46:07.032Z",
+      "updatedAt": "2026-12-22T00:45:56.452Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-22T00:45:56.452Z",
+      "remoteId": "18114657287246703",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-22T00:45:56.452Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-22T00:45:56.452Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-22T00:45:56.452Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
