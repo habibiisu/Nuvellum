@@ -21,6 +21,8 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
       FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
       LINKEDIN_ORG_URN: ${{ secrets.LINKEDIN_ORG_URN }}
       LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
       X_API_KEY: ${{ secrets.X_API_KEY }}
@@ -39,6 +41,8 @@ jobs:
           flag "Telegram chat/channel id" "$TELEGRAM_CHAT_ID"
           flag "Facebook Page id" "$FACEBOOK_PAGE_ID"
           flag "Facebook Page token" "$FACEBOOK_PAGE_TOKEN"
+          flag "Instagram user id" "$INSTAGRAM_USER_ID"
+          flag "Instagram token" "$INSTAGRAM_TOKEN"
           flag "LinkedIn organisation URN" "$LINKEDIN_ORG_URN"
           flag "LinkedIn access token" "$LINKEDIN_TOKEN"
           flag "X API key" "$X_API_KEY"
@@ -51,6 +55,6 @@ jobs:
           [ -n "$FACEBOOK_PAGE_ID" ] && [ -n "$FACEBOOK_PAGE_TOKEN" ] && echo "Facebook adapter               READY" || echo "Facebook adapter               BLOCKED"
           [ -n "$LINKEDIN_ORG_URN" ] && [ -n "$LINKEDIN_TOKEN" ] && echo "LinkedIn adapter               READY" || echo "LinkedIn adapter               BLOCKED"
           [ -n "$X_API_KEY" ] && [ -n "$X_API_SECRET" ] && [ -n "$X_ACCESS_TOKEN" ] && [ -n "$X_ACCESS_SECRET" ] && [ "$NUVELLUM_X_BUDGET_APPROVED" = "yes" ] && echo "X adapter                      READY" || echo "X adapter                      BLOCKED"
-          echo "Instagram adapter              NOT IMPLEMENTED"
+          [ -n "$INSTAGRAM_USER_ID" ] && [ -n "$INSTAGRAM_TOKEN" ] && echo "Instagram adapter              READY" || echo "Instagram adapter              BLOCKED"
           echo "TikTok direct-post adapter     NOT IMPLEMENTED / PLATFORM AUDIT REQUIRED"
           echo "YouTube upload adapter         NOT IMPLEMENTED / OAUTH + API AUDIT REQUIRED"
