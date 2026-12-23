@@ -67,13 +67,13 @@ jobs:
           echo
           echo "--- 2. instagram_business_account with subfields (the classic Page-to-Instagram link)"
           get "${PAGE_ID}" "fields=instagram_business_account%7Bid,username%7D"
-          ig=$(jq -r '.instagram_business_account.id // empty' /tmp/body.json 2>/dev/null)
+          ig=$(jq -r '.instagram_business_account.id // empty' /tmp/body.json 2>/dev/null || true)
 
           echo
           echo "--- 3. connected_instagram_account (the other field name Meta uses for the same link)"
           get "${PAGE_ID}" "fields=connected_instagram_account%7Bid,username%7D"
           if [ -z "$ig" ]; then
-            ig=$(jq -r '.connected_instagram_account.id // empty' /tmp/body.json 2>/dev/null)
+            ig=$(jq -r '.connected_instagram_account.id // empty' /tmp/body.json 2>/dev/null || true)
           fi
 
           echo
@@ -81,7 +81,9 @@ jobs:
           echo "       edge at all, which points at the Instagram product missing from the app."
           get "${PAGE_ID}/instagram_accounts" "fields=id,username"
           if [ -z "$ig" ]; then
-            ig=$(jq -r '.[0].id // empty' /tmp/body.json 2>/dev/null)
+            # This edge answers with {"data":[]} rather than a bare array, and GitHub runs bash with errexit,
+            # so a jq failure here would fail the job. The || true is load-bearing, not defensive noise.
+            ig=$(jq -r '.data[0].id // empty' /tmp/body.json 2>/dev/null || true)
           fi
 
           echo
@@ -103,3 +105,4 @@ jobs:
           get "${ig}/content_publishing_limit" "fields=quota_usage,config"
           echo
           echo "Probe finished."
+          exit 0
