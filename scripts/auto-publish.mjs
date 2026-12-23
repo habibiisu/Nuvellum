@@ -153,6 +153,20 @@ for (const [i, pr] of candidates.entries()) {
   }
   const result = await evaluate(pr);
   const label = `PR #${pr.number} ${pr.head.ref} @ ${pr.head.sha.slice(0, 7)}`;
+  // A required check that has not finished yet is not a reason to involve a person. The gate used to
+  // evaluate a candidate as soon as its first check completed, which reported "required check ... has not
+  // run" for the rest, matched the human-review list below, and labelled the PR needs-human at birth. That
+  // label is a permanent hold, so from 22 Dec 2026 nothing published. Wait for the checks instead: the
+  // workflow_run that fires when the last one finishes, or the next 20-minute sweep, sees them green.
+  // Gated on !dryRun because only a real run can label: a dry run keeps reporting the pending check as a
+  // hold, which is what a diagnostic should show.
+  const onlyChecksPending = result.reasons.length > 0
+    && result.reasons.every(reason => /^required check "[^"]+" (?:has not run|is (?:queued|in_progress|waiting|pending|requested))$/.test(reason));
+  if (!result.publish && !dryRun && onlyChecksPending) {
+    console.log(`WAIT  ${label}\n      - ${result.reasons.join('\n      - ')}`);
+    summary.push(`| #${pr.number} | waiting on checks | ${result.reasons.join('<br>')} |`);
+    continue;
+  }
   if (!result.publish) {
     // Explicit editorial/safety blocks need a person, not repeated automatic
     // retries. Mark them so observability excludes them from the stuck queue.
