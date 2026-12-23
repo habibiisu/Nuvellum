@@ -1,12 +1,15 @@
 name: Instagram probe
 
-# Throwaway, read-only diagnostic. It answers three questions about the existing Facebook Page token,
-# using only GET requests:
+# Throwaway, read-only diagnostic. It answers, in one run:
 #   1. is an Instagram professional account linked to the Page?
-#   2. does the token already carry instagram_basic (it can read the account)?
-#   3. does the token already carry instagram_content_publish (it can read the publishing limit)?
-# The token goes in the Authorization header, never in a URL or the log, and no secret value is printed.
-# Delete this workflow once the answers are recorded.
+#   2. does the existing Page token already carry instagram_basic (it can read the account)?
+#   3. does it already carry instagram_content_publish (it can read the publishing limit)?
+#   4. if nothing is linked, is that because there is no link, or because the app never had the
+#      Instagram product added? An unknown field makes the Graph API answer with an explicit error, so a
+#      deliberate typo field calibrates the difference between "the API errored" and "the field came back
+#      empty", which is the difference between a dashboard job and a phone job.
+# Every request is a GET, the token travels in the Authorization header so it never reaches a URL or the
+# log, and no secret value is printed. Delete this workflow once Instagram is actually posting.
 on:
   workflow_dispatch:
 
@@ -36,31 +39,67 @@ jobs:
             echo "BLOCKED: FACEBOOK_PAGE_ID or FACEBOOK_PAGE_TOKEN is not set, so there is nothing to probe."
             exit 0
           fi
-          call() {
-            curl -sS -o /tmp/body.json -w '%{http_code}' \
+
+          # get <path> <query>  -> prints HTTP status and the body, never the token.
+          get() {
+            local path="$1" query="$2"
+            local code
+            code=$(curl -sS -o /tmp/body.json -w '%{http_code}' \
               -H "Authorization: Bearer ${PAGE_TOKEN}" \
-              "https://graph.facebook.com/${GRAPH}/$1?$2"
+              "https://graph.facebook.com/${GRAPH}/${path}?${query}")
+            echo "HTTP ${code}"
+            if jq -e '.error' /tmp/body.json >/dev/null 2>&1; then
+              jq -c '{error: {code: .error.code, subcode: .error.error_subcode, message: .error.message}}' /tmp/body.json
+            else
+              cat /tmp/body.json; echo
+            fi
           }
+
           echo
-          echo "--- 1. Page -> instagram_business_account"
-          code=$(call "${PAGE_ID}" "fields=name,instagram_business_account")
-          echo "HTTP ${code}"
-          cat /tmp/body.json; echo
+          echo "--- 0. control: the token works at all"
+          get "${PAGE_ID}" "fields=name,id"
+
+          echo
+          echo "--- 1. calibration: a deliberately misspelled field. An explicit error here proves the API"
+          echo "       reports unknown fields rather than silently dropping them."
+          get "${PAGE_ID}" "fields=instagram_business_account_typo_probe"
+
+          echo
+          echo "--- 2. instagram_business_account with subfields (the classic Page-to-Instagram link)"
+          get "${PAGE_ID}" "fields=instagram_business_account%7Bid,username%7D"
           ig=$(jq -r '.instagram_business_account.id // empty' /tmp/body.json 2>/dev/null)
+
+          echo
+          echo "--- 3. connected_instagram_account (the other field name Meta uses for the same link)"
+          get "${PAGE_ID}" "fields=connected_instagram_account%7Bid,username%7D"
           if [ -z "$ig" ]; then
-            echo "RESULT: no linked Instagram account id came back. Either the account is not linked to the Page, or the token cannot read it."
+            ig=$(jq -r '.connected_instagram_account.id // empty' /tmp/body.json 2>/dev/null)
+          fi
+
+          echo
+          echo "--- 4. the Page's instagram_accounts edge. An explicit error means the app does not know this"
+          echo "       edge at all, which points at the Instagram product missing from the app."
+          get "${PAGE_ID}/instagram_accounts" "fields=id,username"
+          if [ -z "$ig" ]; then
+            ig=$(jq -r '.[0].id // empty' /tmp/body.json 2>/dev/null)
+          fi
+
+          echo
+          if [ -z "$ig" ]; then
+            echo "SUMMARY: no linked Instagram account id came back from any of the three fields."
+            echo "Read the errors above: if steps 2 to 4 all returned explicit Graph errors, the app is missing"
+            echo "the Instagram product and that is dashboard work. If they returned empty data with no error,"
+            echo "the app is fine and the Page simply has no Instagram account attached, which is a link in the"
+            echo "Instagram app."
             exit 0
           fi
-          echo "RESULT: linked Instagram account id ${ig}"
+
+          echo "SUMMARY: linked Instagram account id ${ig}"
           echo
-          echo "--- 2. read the account (tests instagram_basic)"
-          code=$(call "${ig}" "fields=username,followers_count,media_count")
-          echo "HTTP ${code}"
-          cat /tmp/body.json; echo
+          echo "--- 5. read the account (tests instagram_basic)"
+          get "${ig}" "fields=username,followers_count,media_count"
           echo
-          echo "--- 3. publishing limit (tests instagram_content_publish)"
-          code=$(call "${ig}/content_publishing_limit" "fields=quota_usage,config")
-          echo "HTTP ${code}"
-          cat /tmp/body.json; echo
+          echo "--- 6. publishing limit (tests instagram_content_publish)"
+          get "${ig}/content_publishing_limit" "fields=quota_usage,config"
           echo
           echo "Probe finished."
