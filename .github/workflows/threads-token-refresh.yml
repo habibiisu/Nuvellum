@@ -1,0 +1,32 @@
+name: Refresh Threads token
+
+# Threads long-lived tokens expire after 60 days and the poster reads THREADS_TOKEN, so without this
+# every story silently loses its Threads post about two months after the last manual refresh (the
+# token that died on 7 Dec 2026 was the second time).
+#
+# A workflow cannot write a secret with GITHUB_TOKEN, so this needs THREADS_REFRESH_PAT: a fine-grained
+# personal access token with "Secrets: write" on this repository. While that secret does not exist the
+# job stays dormant and exits 0 rather than failing.
+on:
+  schedule:
+    # Twice a month, mid-month and start of month, well clear of the top-of-hour newsroom runs.
+    - cron: "17 4 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Refresh the long-lived Threads token
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_REFRESH_PAT: ${{ secrets.THREADS_REFRESH_PAT }}
+        run: node scripts/refresh-threads-token.mjs
