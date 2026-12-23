@@ -1,15 +1,12 @@
 name: Instagram probe
 
-# Throwaway, read-only diagnostic. It answers, in one run:
-#   1. is an Instagram professional account linked to the Page?
-#   2. does the existing Page token already carry instagram_basic (it can read the account)?
-#   3. does it already carry instagram_content_publish (it can read the publishing limit)?
-#   4. if nothing is linked, is that because there is no link, or because the app never had the
-#      Instagram product added? An unknown field makes the Graph API answer with an explicit error, so a
-#      deliberate typo field calibrates the difference between "the API errored" and "the field came back
-#      empty", which is the difference between a dashboard job and a phone job.
-# Every request is a GET, the token travels in the Authorization header so it never reaches a URL or the
-# log, and no secret value is printed. Delete this workflow once Instagram is actually posting.
+# Throwaway, read-only diagnostic. Answers, in one run:
+#   1. which Page is this token for? (fingerprint, so a second Page with the same name cannot confuse us)
+#   2. is an Instagram professional account linked to that Page?
+#   3. which permissions does the token actually carry? debug_token if the app credentials exist,
+#      /me/permissions if Page tokens answer it, and reads that fail loudly when instagram_basic is absent.
+# Every request is a GET. The token and any app credentials travel in headers or form fields, never in a
+# printed URL, and no secret value is printed. Delete this workflow once Instagram is posting.
 on:
   workflow_dispatch:
 
@@ -26,6 +23,8 @@ jobs:
         env:
           PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          APP_ID: ${{ secrets.FACEBOOK_APP_ID }}
+          APP_SECRET: ${{ secrets.FACEBOOK_APP_SECRET }}
           IG_ID_SECRET: ${{ secrets.INSTAGRAM_USER_ID }}
           IG_TOKEN_SECRET: ${{ secrets.INSTAGRAM_TOKEN }}
           GRAPH_VERSION: ${{ vars.FACEBOOK_GRAPH_VERSION }}
@@ -33,76 +32,98 @@ jobs:
           set -uo pipefail
           GRAPH="${GRAPH_VERSION:-v23.0}"
           echo "graph version: $GRAPH"
-          if [ -n "${IG_ID_SECRET:-}" ]; then echo "secret INSTAGRAM_USER_ID: set"; else echo "secret INSTAGRAM_USER_ID: not set"; fi
-          if [ -n "${IG_TOKEN_SECRET:-}" ]; then echo "secret INSTAGRAM_TOKEN: set"; else echo "secret INSTAGRAM_TOKEN: not set"; fi
+          echo "secret INSTAGRAM_USER_ID: $([ -n "${IG_ID_SECRET:-}" ] && echo set || echo 'not set')"
+          echo "secret INSTAGRAM_TOKEN: $([ -n "${IG_TOKEN_SECRET:-}" ] && echo set || echo 'not set')"
+          echo "secret FACEBOOK_APP_ID: $([ -n "${APP_ID:-}" ] && echo set || echo 'not set')"
+          echo "secret FACEBOOK_APP_SECRET: $([ -n "${APP_SECRET:-}" ] && echo set || echo 'not set')"
           if [ -z "${PAGE_ID:-}" ] || [ -z "${PAGE_TOKEN:-}" ]; then
             echo "BLOCKED: FACEBOOK_PAGE_ID or FACEBOOK_PAGE_TOKEN is not set, so there is nothing to probe."
             exit 0
           fi
 
-          # get <path> <query>  -> prints HTTP status and the body, never the token.
+          # get <path> <query> -> HTTP status, then either the error (code, subcode, message) or the body.
+          # Never fails the job: GitHub runs bash with errexit, so every step ends with `|| true`.
           get() {
-            local path="$1" query="$2"
-            local code
+            local path="$1" query="$2" code
             code=$(curl -sS -o /tmp/body.json -w '%{http_code}' \
               -H "Authorization: Bearer ${PAGE_TOKEN}" \
-              "https://graph.facebook.com/${GRAPH}/${path}?${query}")
+              "https://graph.facebook.com/${GRAPH}/${path}?${query}" || echo "curl-failed")
             echo "HTTP ${code}"
             if jq -e '.error' /tmp/body.json >/dev/null 2>&1; then
-              jq -c '{error: {code: .error.code, subcode: .error.error_subcode, message: .error.message}}' /tmp/body.json
+              jq -c '{error: {code: .error.code, subcode: .error.error_subcode, message: .error.message}}' /tmp/body.json 2>/dev/null || cat /tmp/body.json
             else
-              cat /tmp/body.json; echo
+              cat /tmp/body.json 2>/dev/null || true
+              echo
             fi
+            return 0
           }
 
           echo
-          echo "--- 0. control: the token works at all"
-          get "${PAGE_ID}" "fields=name,id"
+          echo "--- 1. which Page is this token for? (no secret is printed: the id appears only as a hash)"
+          echo "page id sha256, first 12 characters: $(printf '%s' "${PAGE_ID}" | sha256sum | cut -c1-12)"
+          get "${PAGE_ID}" "fields=name,fan_count,followers_count,link,created_time"
+          echo "Expected if this is the Page in Meta Business Suite: followers_count 7, name Nuvellum."
 
           echo
-          echo "--- 1. calibration: a deliberately misspelled field. An explicit error here proves the API"
-          echo "       reports unknown fields rather than silently dropping them."
+          echo "--- 2. calibration: a deliberately misspelled field must error, or silence means nothing"
           get "${PAGE_ID}" "fields=instagram_business_account_typo_probe"
 
           echo
-          echo "--- 2. instagram_business_account with subfields (the classic Page-to-Instagram link)"
-          get "${PAGE_ID}" "fields=instagram_business_account%7Bid,username%7D"
+          echo "--- 3. the Page's Instagram fields, with subfields that need instagram_basic"
+          get "${PAGE_ID}" "fields=instagram_business_account%7Bid,username,followers_count%7D"
           ig=$(jq -r '.instagram_business_account.id // empty' /tmp/body.json 2>/dev/null || true)
-
-          echo
-          echo "--- 3. connected_instagram_account (the other field name Meta uses for the same link)"
           get "${PAGE_ID}" "fields=connected_instagram_account%7Bid,username%7D"
           if [ -z "$ig" ]; then
             ig=$(jq -r '.connected_instagram_account.id // empty' /tmp/body.json 2>/dev/null || true)
           fi
-
-          echo
-          echo "--- 4. the Page's instagram_accounts edge. An explicit error means the app does not know this"
-          echo "       edge at all, which points at the Instagram product missing from the app."
-          get "${PAGE_ID}/instagram_accounts" "fields=id,username"
+          get "${PAGE_ID}/instagram_accounts" "fields=id,username,followers_count"
           if [ -z "$ig" ]; then
-            # This edge answers with {"data":[]} rather than a bare array, and GitHub runs bash with errexit,
-            # so a jq failure here would fail the job. The || true is load-bearing, not defensive noise.
             ig=$(jq -r '.data[0].id // empty' /tmp/body.json 2>/dev/null || true)
           fi
 
+          # The account we test directly: the secret if it exists, otherwise the id read off Meta Business Suite.
+          # That id is an identifier, not a credential, so it is safe in the file.
+          IG_PROBE="${IG_ID_SECRET:-17841419961921654}"
+          if [ -n "$IG_PROBE" ]; then
+            echo
+            echo "--- 3b. direct read of Instagram account ${IG_PROBE} (tests instagram_basic)"
+            get "${IG_PROBE}" "fields=username,followers_count,media_count"
+            echo
+            echo "--- 3c. publishing limit on that account (tests instagram_content_publish)"
+            get "${IG_PROBE}/content_publishing_limit" "fields=quota_usage,config"
+          fi
+
+          echo
+          echo "--- 4. granted permissions, route A: debug_token (needs the app id and secret)"
+          if [ -n "${APP_ID:-}" ] && [ -n "${APP_SECRET:-}" ]; then
+            code=$(curl -sS -o /tmp/dbg.json -w '%{http_code}' -G \
+              --data-urlencode "input_token=${PAGE_TOKEN}" \
+              --data-urlencode "access_token=${APP_ID}|${APP_SECRET}" \
+              "https://graph.facebook.com/${GRAPH}/debug_token" || echo "curl-failed")
+            echo "HTTP ${code}"
+            jq -c '{type: .data.type, app_id: .data.app_id, is_valid: .data.is_valid, expires_at: .data.expires_at, scopes: .data.scopes, granular_scopes: .data.granular_scopes, error: .error.message}' /tmp/dbg.json 2>/dev/null || cat /tmp/dbg.json
+          else
+            echo "skipped: FACEBOOK_APP_ID and FACEBOOK_APP_SECRET are not both set, so there is no app access token to ask with."
+          fi
+
+          echo
+          echo "--- 5. granted permissions, route B: /me/permissions with the Page token"
+          code=$(curl -sS -o /tmp/perm.json -w '%{http_code}' \
+            -H "Authorization: Bearer ${PAGE_TOKEN}" \
+            "https://graph.facebook.com/${GRAPH}/me/permissions" || echo "curl-failed")
+          echo "HTTP ${code}"
+          jq -c '{granted: [.data[]? | select(.status=="granted") | .permission], declined: [.data[]? | select(.status!="granted") | .permission], error: .error.message}' /tmp/perm.json 2>/dev/null || cat /tmp/perm.json
+
           echo
           if [ -z "$ig" ]; then
-            echo "SUMMARY: no linked Instagram account id came back from any of the three fields."
-            echo "Read the errors above: if steps 2 to 4 all returned explicit Graph errors, the app is missing"
-            echo "the Instagram product and that is dashboard work. If they returned empty data with no error,"
-            echo "the app is fine and the Page simply has no Instagram account attached, which is a link in the"
-            echo "Instagram app."
+            echo "SUMMARY: no Instagram account id came back from any of the three reads."
+            echo "Compare the fingerprint above with the Page in Business Suite. If the follower count matches, it is"
+            echo "the same Page, and the empty Instagram reads are then either a missing link or a missing permission;"
+            echo "routes 4 and 5 say which, and an explicit error in section 3 points at the permission."
             exit 0
           fi
 
-          echo "SUMMARY: linked Instagram account id ${ig}"
-          echo
-          echo "--- 5. read the account (tests instagram_basic)"
-          get "${ig}" "fields=username,followers_count,media_count"
-          echo
-          echo "--- 6. publishing limit (tests instagram_content_publish)"
-          get "${ig}/content_publishing_limit" "fields=quota_usage,config"
+          echo "SUMMARY: linked Instagram account id ${ig} (the direct reads in 3b and 3c already cover it)"
           echo
           echo "Probe finished."
           exit 0
