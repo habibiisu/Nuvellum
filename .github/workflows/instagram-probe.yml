@@ -84,13 +84,31 @@ jobs:
           # The account we test directly: the secret if it exists, otherwise the id read off Meta Business Suite.
           # That id is an identifier, not a credential, so it is safe in the file.
           IG_PROBE="${IG_ID_SECRET:-17841419961921654}"
+          # The Instagram reads use the Instagram token when it exists, and fall back to the Page token.
+          # That is how a candidate INSTAGRAM_TOKEN gets tested before anything depends on it.
+          IG_TOKEN_USE="${IG_TOKEN_SECRET:-$PAGE_TOKEN}"
+          ig_get() {
+            local path="$1" query="$2" code
+            code=$(curl -sS -o /tmp/ig.json -w '%{http_code}' \
+              -H "Authorization: Bearer ${IG_TOKEN_USE}" \
+              "https://graph.facebook.com/${GRAPH}/${path}?${query}" || echo "curl-failed")
+            echo "HTTP ${code}"
+            if jq -e '.error' /tmp/ig.json >/dev/null 2>&1; then
+              jq -c '{error: {code: .error.code, subcode: .error.error_subcode, message: .error.message}}' /tmp/ig.json 2>/dev/null || cat /tmp/ig.json
+            else
+              cat /tmp/ig.json 2>/dev/null || true
+              echo
+            fi
+            return 0
+          }
           if [ -n "$IG_PROBE" ]; then
             echo
             echo "--- 3b. direct read of Instagram account ${IG_PROBE} (tests instagram_basic)"
-            get "${IG_PROBE}" "fields=username,followers_count,media_count"
+            echo "using: $([ -n "${IG_TOKEN_SECRET:-}" ] && echo 'the INSTAGRAM_TOKEN secret' || echo 'the Page token')"
+            ig_get "${IG_PROBE}" "fields=username,followers_count,media_count"
             echo
             echo "--- 3c. publishing limit on that account (tests instagram_content_publish)"
-            get "${IG_PROBE}/content_publishing_limit" "fields=quota_usage,config"
+            ig_get "${IG_PROBE}/content_publishing_limit" "fields=quota_usage,config"
           fi
 
           echo
