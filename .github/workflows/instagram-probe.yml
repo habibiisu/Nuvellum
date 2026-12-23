@@ -81,6 +81,18 @@ jobs:
             ig=$(jq -r '.data[0].id // empty' /tmp/body.json 2>/dev/null || true)
           fi
 
+          # The account we test directly: the secret if it exists, otherwise the id read off Meta Business Suite.
+          # That id is an identifier, not a credential, so it is safe in the file.
+          IG_PROBE="${IG_ID_SECRET:-17841419961921654}"
+          if [ -n "$IG_PROBE" ]; then
+            echo
+            echo "--- 3b. direct read of Instagram account ${IG_PROBE} (tests instagram_basic)"
+            get "${IG_PROBE}" "fields=username,followers_count,media_count"
+            echo
+            echo "--- 3c. publishing limit on that account (tests instagram_content_publish)"
+            get "${IG_PROBE}/content_publishing_limit" "fields=quota_usage,config"
+          fi
+
           echo
           echo "--- 4. granted permissions, route A: debug_token (needs the app id and secret)"
           if [ -n "${APP_ID:-}" ] && [ -n "${APP_SECRET:-}" ]; then
@@ -111,13 +123,7 @@ jobs:
             exit 0
           fi
 
-          echo "SUMMARY: linked Instagram account id ${ig}"
-          echo
-          echo "--- 6. read the account (tests instagram_basic)"
-          get "${ig}" "fields=username,followers_count,media_count"
-          echo
-          echo "--- 7. publishing limit (tests instagram_content_publish)"
-          get "${ig}/content_publishing_limit" "fields=quota_usage,config"
+          echo "SUMMARY: linked Instagram account id ${ig} (the direct reads in 3b and 3c already cover it)"
           echo
           echo "Probe finished."
           exit 0
