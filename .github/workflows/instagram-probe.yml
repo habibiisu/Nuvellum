@@ -1,0 +1,66 @@
+name: Instagram probe
+
+# Throwaway, read-only diagnostic. It answers three questions about the existing Facebook Page token,
+# using only GET requests:
+#   1. is an Instagram professional account linked to the Page?
+#   2. does the token already carry instagram_basic (it can read the account)?
+#   3. does the token already carry instagram_content_publish (it can read the publishing limit)?
+# The token goes in the Authorization header, never in a URL or the log, and no secret value is printed.
+# Delete this workflow once the answers are recorded.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe the Page and its Instagram account
+        shell: bash
+        env:
+          PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          IG_ID_SECRET: ${{ secrets.INSTAGRAM_USER_ID }}
+          IG_TOKEN_SECRET: ${{ secrets.INSTAGRAM_TOKEN }}
+          GRAPH_VERSION: ${{ vars.FACEBOOK_GRAPH_VERSION }}
+        run: |
+          set -uo pipefail
+          GRAPH="${GRAPH_VERSION:-v23.0}"
+          echo "graph version: $GRAPH"
+          if [ -n "${IG_ID_SECRET:-}" ]; then echo "secret INSTAGRAM_USER_ID: set"; else echo "secret INSTAGRAM_USER_ID: not set"; fi
+          if [ -n "${IG_TOKEN_SECRET:-}" ]; then echo "secret INSTAGRAM_TOKEN: set"; else echo "secret INSTAGRAM_TOKEN: not set"; fi
+          if [ -z "${PAGE_ID:-}" ] || [ -z "${PAGE_TOKEN:-}" ]; then
+            echo "BLOCKED: FACEBOOK_PAGE_ID or FACEBOOK_PAGE_TOKEN is not set, so there is nothing to probe."
+            exit 0
+          fi
+          call() {
+            curl -sS -o /tmp/body.json -w '%{http_code}' \
+              -H "Authorization: Bearer ${PAGE_TOKEN}" \
+              "https://graph.facebook.com/${GRAPH}/$1?$2"
+          }
+          echo
+          echo "--- 1. Page -> instagram_business_account"
+          code=$(call "${PAGE_ID}" "fields=name,instagram_business_account")
+          echo "HTTP ${code}"
+          cat /tmp/body.json; echo
+          ig=$(jq -r '.instagram_business_account.id // empty' /tmp/body.json 2>/dev/null)
+          if [ -z "$ig" ]; then
+            echo "RESULT: no linked Instagram account id came back. Either the account is not linked to the Page, or the token cannot read it."
+            exit 0
+          fi
+          echo "RESULT: linked Instagram account id ${ig}"
+          echo
+          echo "--- 2. read the account (tests instagram_basic)"
+          code=$(call "${ig}" "fields=username,followers_count,media_count")
+          echo "HTTP ${code}"
+          cat /tmp/body.json; echo
+          echo
+          echo "--- 3. publishing limit (tests instagram_content_publish)"
+          code=$(call "${ig}/content_publishing_limit" "fields=quota_usage,config")
+          echo "HTTP ${code}"
+          cat /tmp/body.json; echo
+          echo
+          echo "Probe finished."
