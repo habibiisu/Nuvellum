@@ -1,0 +1,84 @@
+{
+  "slug": "ashley-park-hints-at-potential-future-for-emily-in-paris-beyond-season-6",
+  "url": "https://www.nuvellum.news/article/ashley-park-hints-at-potential-future-for-emily-in-paris-beyond-season-6",
+  "title": "Ashley Park hints at potential future for 'Emily in Paris' beyond season 6",
+  "risk": "low",
+  "firstSeenAt": "2026-12-24T06:38:54.941Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T06:38:54.941Z",
+      "remoteId": "250",
+      "remoteUrl": "https://t.me/nuvellum/250",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-24T06:38:54.941Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T06:38:54.941Z",
+      "remoteId": "1277147205491143_122126695845497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126695845497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-24T06:38:54.941Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-24T06:38:54.941Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-24T06:38:54.941Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T06:38:54.941Z",
+      "remoteId": "17959744227319164",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-24T06:38:54.941Z"
+    },
+    "threads": {
+      "containerId": "17961093615321818",
+      "containerCreatedAt": "2026-12-24T06:39:14.848Z",
+      "updatedAt": "2026-12-24T06:38:54.941Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T06:38:54.941Z",
+      "remoteId": "18112233233320567",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-24T06:38:54.941Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-24T06:38:54.941Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-24T06:38:54.941Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
