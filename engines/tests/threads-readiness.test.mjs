@@ -8,6 +8,7 @@ const response=(data,status=200)=>new Response(JSON.stringify(data),{status,head
 test('Threads waits for FINISHED and checkpoints the container before a single publish',async()=>{
  const seen=[],saved=[];let polls=0;
  const result=await threads.post(story,{env,copy,wait:async()=>{},checkpoint:p=>saved.push(p),fetchImpl:async(url,init)=>{
+  if(String(url).includes('/cards/'))return response({},404); // no card on the assets branch in this case
   seen.push(url);
   if(url.endsWith('/threads'))return response({id:'container'});
   if(url.includes('?fields='))return response({status:++polls===1?'IN_PROGRESS':'FINISHED'});
@@ -16,7 +17,7 @@ test('Threads waits for FINISHED and checkpoints the container before a single p
  assert.equal(result.remoteId,'post');assert.equal(polls,2);assert.equal(seen.filter(x=>x.endsWith('/threads_publish')).length,1);
 });
 test('Threads retry reuses a checkpoint and never republishes a PUBLISHED container',async()=>{
- const calls=[];const result=await threads.post(story,{env,copy,previous:{containerId:'same',containerCreatedAt:new Date().toISOString()},fetchImpl:async url=>{calls.push(url);return response({status:'PUBLISHED'});}});
+ const calls=[];const result=await threads.post(story,{env,copy,previous:{containerId:'same',containerCreatedAt:new Date().toISOString()},fetchImpl:async url=>{if(String(url).includes('/cards/'))return response({},404);calls.push(url);return response({status:'PUBLISHED'});}});
  assert.equal(result.kind,'link');assert.equal(calls.length,1);assert.match(calls[0],/\/same\?/);
 });
 test('processing timeout is retryable, while an invalid status fails closed without publishing',async()=>{

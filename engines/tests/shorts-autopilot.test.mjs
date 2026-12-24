@@ -165,13 +165,24 @@ test('Instagram feed: posts the public portrait card; waits (retryable) until so
   assert.match(seen[0], /social-assets\/cards\/a-story\/portrait\.jpg$/, 'Instagram takes JPEG only');
 });
 
-test('Threads: a text post with the tracked story link', async () => {
-  const r = await threads.post(story(), { env: { THREADS_USER_ID: '3', THREADS_TOKEN: 'th-token-value' }, copy: { threads: { text: 'Agency awards contract' } }, fetchImpl: async (url, init) => {
+test('Threads: posts the story card with the caption, and falls back to the tracked link when the card is missing', async () => {
+  const env = { THREADS_USER_ID: '3', THREADS_TOKEN: 'th-token-value' };
+  const copy = { threads: { text: 'Agency awards contract' } };
+  const withCard = await threads.post(story(), { env, copy, fetchImpl: async (url, init) => {
+    if (init.method === 'HEAD') return res(200, null);
     if (url.includes('?fields=id,status,error_message')) return res(200, { id:'c', status:'FINISHED' });
-    if (url.endsWith('/threads')) { assert.match(init.body, /media_type=TEXT/); assert.match(decodeURIComponent(init.body), /utm_source=threads/); return res(200, { id: 'c' }); }
+    if (url.endsWith('/threads')) { assert.match(init.body, /media_type=IMAGE/); assert.match(decodeURIComponent(init.body), /cards\/a-story\/square\.png/); return res(200, { id: 'c' }); }
     return res(200, { id: 't1' });
   } });
-  assert.equal(r.remoteId, 't1');
+  assert.equal(withCard.remoteId, 't1');
+  assert.equal(withCard.kind, 'card');
+  const fallback = await threads.post(story(), { env, copy, fetchImpl: async (url, init) => {
+    if (init.method === 'HEAD') return res(404, null);
+    if (url.includes('?fields=id,status,error_message')) return res(200, { id:'c', status:'FINISHED' });
+    if (url.endsWith('/threads')) { assert.match(init.body, /media_type=TEXT/); assert.match(decodeURIComponent(init.body), /utm_source=threads/); return res(200, { id: 'c' }); }
+    return res(200, { id: 't2' });
+  } });
+  assert.equal(fallback.kind, 'link');
 });
 
 test('public media for Meta comes from a CDN that sends real image/video content types, never raw GitHub', async () => {
