@@ -98,14 +98,92 @@ export const telegram = {
 
 export const facebook = {
   id: 'facebook',
-  configured: (env) => !!(env.FACEBOOK_PAGE_ID && env.FACEBOOK_PAGE_TOKEN),
-  async post(story, { env, fetchImpl = fetch, copy }) {
+  // Configured directly through Graph, or through Buffer, which carries this channel while the Meta app
+  // cannot publish publicly. See the Buffer section below.
+  configured: (env) => !!(env.FACEBOOK_PAGE_ID && env.FACEBOOK_PAGE_TOKEN) || bufferConfigured(env),
+  async post(story, opts) {
+    // While the Meta app is in Development mode its Graph posts reach only app-role users, so the public
+    // route for this channel is Buffer. The Graph path below stays intact for the day the app goes Live.
+    if (bufferConfigured(opts.env)) return buffer.post(story, opts);
+    const { env, fetchImpl = fetch, copy } = opts;
     const version = env.FACEBOOK_GRAPH_VERSION || 'v23.0';
     const form = new URLSearchParams({ message: copy.facebook.text, link: trackedUrl(story, 'facebook'), access_token: env.FACEBOOK_PAGE_TOKEN });
     const res = await fetchImpl(`https://graph.facebook.com/${version}/${encodeURIComponent(env.FACEBOOK_PAGE_ID)}/feed`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: form.toString() });
     if (!res.ok) throw await readError('facebook', res, env);
     const j = await res.json();
     return { remoteId: String(j.id || ''), remoteUrl: j.id ? `https://www.facebook.com/${j.id}` : null, kind: 'link' };
+  }
+};
+
+// ---------- Buffer (the Facebook route while the Meta app cannot publish publicly) ----------
+// The Meta app sits in Development mode and its Business portfolio is unverified, so everything the Graph API
+// publishes to the Page is visible only to users with a role on the app. Buffer publishes through its own
+// approved app to the same Page, which puts the audience back. Buffer's API is GraphQL, and media has to be
+// uploaded to Buffer first and attached to the post by asset id; it will not fetch our card by URL.
+
+const BUFFER_API = 'https://api.buffer.com';
+const BUFFER_UPLOADS = 'https://uploads.buffer.com/uploads';
+
+export const bufferConfigured = (env) => !!(env.BUFFER_API_KEY && env.BUFFER_FB_CHANNEL_ID);
+
+async function bufferQuery(query, { env, fetchImpl = fetch }) {
+  const res = await fetchImpl(BUFFER_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.BUFFER_API_KEY}` },
+    body: JSON.stringify({ query })
+  });
+  if (!res.ok) throw await readError('buffer', res, env);
+  const body = await res.json().catch(() => null);
+  const message = body?.errors?.[0]?.message;
+  if (message) throw new PostError('buffer', redact(message, env), { retryable: false });
+  return body?.data || {};
+}
+
+/** Upload one rendered card to Buffer in a single tus request (our cards are about 150KB). */
+export async function bufferUploadAsset(file, { env, fetchImpl = fetch, orgId }) {
+  const bytes = readFileSync(file);
+  const meta = (v) => Buffer.from(String(v)).toString('base64');
+  const res = await fetchImpl(BUFFER_UPLOADS, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.BUFFER_API_KEY}`,
+      'Tus-Resumable': '1.0.0',
+      'Content-Type': 'application/offset+octet-stream',
+      'Upload-Length': String(bytes.length),
+      'Upload-Metadata': `filename ${meta(String(file).split('/').pop())},organizationId ${meta(orgId)}`
+    },
+    body: bytes
+  });
+  if (!res.ok) throw await readError('buffer', res, env);
+  const asset = await res.json().catch(() => null);
+  if (!asset?.id) throw new PostError('buffer', 'upload returned no asset id', { retryable: true });
+  return asset.id;
+}
+
+export const buffer = {
+  id: 'buffer',
+  configured: bufferConfigured,
+  async post(story, { env, fetchImpl = fetch, copy, assets = {} }) {
+    const orgId = env.BUFFER_ORG_ID || (await bufferQuery('query { account { organizations { id } } }', { env, fetchImpl }))?.account?.organizations?.[0]?.id;
+    if (!orgId) throw new PostError('buffer', 'no Buffer organization id', { retryable: false });
+    const card = assets.facebook || null;
+    if (!card) throw new PostError('buffer', 'no rendered card for facebook', { retryable: true });
+    const assetId = await bufferUploadAsset(card, { env, fetchImpl, orgId });
+    const text = JSON.stringify(copy.facebook.text);
+    const channel = JSON.stringify(env.BUFFER_FB_CHANNEL_ID);
+    const data = await bufferQuery(
+      `mutation CreatePost { createPost(input: { text: ${text}, channelId: ${channel}, schedulingType: automatic, mode: addToQueue, assets: [{ image: { id: ${JSON.stringify(assetId)} } }] }) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }`,
+      { env, fetchImpl }
+    );
+    const failure = data?.createPost?.message;
+    if (failure) {
+      // A full queue (ten scheduled posts per channel on the free plan) clears itself; anything else will not.
+      const capacity = /limit|capacity|scheduled posts|queue/i.test(failure);
+      throw new PostError('buffer', redact(failure, env), { retryable: capacity });
+    }
+    const id = data?.createPost?.post?.id;
+    if (!id) throw new PostError('buffer', 'createPost returned no post id', { retryable: true });
+    return { remoteId: String(id), remoteUrl: null, kind: 'buffer-link' };
   }
 };
 
@@ -235,4 +313,4 @@ export const threads = {
 };
 
 
-export const ADAPTERS = { telegram, facebook, linkedin, x, instagram, threads };
+export const ADAPTERS = { telegram, facebook, linkedin, x, instagram, threads, buffer };
