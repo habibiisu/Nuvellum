@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { telegram, facebook, linkedin, x, telegramMessage, oauth1Header, PostError } from '../publish/adapters.mjs';
+import { telegram, facebook, linkedin, x, threads, telegramMessage, oauth1Header, PostError } from '../publish/adapters.mjs';
 import { planStory, outcome, record, MAX_ATTEMPTS, publicationTime } from '../publish/plan.mjs';
 import { chooseScheduledCandidate } from '../publish/run.mjs';
 
@@ -153,7 +153,7 @@ test('Facebook goes through Buffer when the Buffer channel exists, and stays on 
   const calls = [];
   const fetchImpl = async (url, init = {}) => {
     calls.push({ url, init });
-    if (String(url).includes('uploads.buffer.com')) return new Response(JSON.stringify({ id: 'asset-9', status: 'ready' }), { status: 201 });
+    if (new URL(String(url)).hostname === 'uploads.buffer.com') return new Response(JSON.stringify({ id: 'asset-9', status: 'ready' }), { status: 201 });
     return new Response(JSON.stringify({ data: { createPost: { post: { id: 'buf-post-1', dueAt: '2026-12-24T20:00:00Z' } } } }), { status: 200 });
   };
   const out = await facebook.post(story(), { env, copy, fetchImpl, assets: { facebook: card } });
@@ -180,10 +180,39 @@ test('Buffer treats a full queue as retryable and a policy refusal as final', as
   const card = join(mkdtempSync(join(tmpdir(), 'card-')), 'landscape.png');
   writeFileSync(card, Buffer.from('89504e470d0a1a0a', 'hex'));
   const env = { BUFFER_API_KEY: 'k', BUFFER_FB_CHANNEL_ID: 'chan-fb', BUFFER_ORG_ID: 'org-1' };
-  const reply = (message) => async (url) => (String(url).includes('uploads.buffer.com')
+  const reply = (message) => async (url) => (new URL(String(url)).hostname === 'uploads.buffer.com'
     ? new Response(JSON.stringify({ id: 'a1' }), { status: 201 })
     : new Response(JSON.stringify({ data: { createPost: { message } } }), { status: 200 }));
   const copy = { facebook: { text: 'x' } };
   await assert.rejects(facebook.post(story(), { env, copy, fetchImpl: reply('You have reached the limit of 10 scheduled posts'), assets: { facebook: card } }), (e) => e instanceof PostError && e.retryable === true);
   await assert.rejects(facebook.post(story(), { env, copy, fetchImpl: reply('Channel not found'), assets: { facebook: card } }), (e) => e instanceof PostError && e.retryable === false);
+});
+
+test('Threads publishes the card when it is on the assets branch, and falls back to text with the link', async () => {
+  const env = { THREADS_USER_ID: 'u1', THREADS_TOKEN: 'th-token-value' };
+  const copy = { threads: { text: 'Caption carrying the link' } };
+  const run = async (headStatus) => {
+    const calls = [];
+    const fetchImpl = async (url, init = {}) => {
+      calls.push({ url: String(url), init });
+      const u = String(url);
+      if (init.method === 'HEAD') return new Response('', { status: headStatus });
+      if (u.endsWith('/threads')) return new Response(JSON.stringify({ id: 'c1' }), { status: 200 });
+      if (u.includes('fields=id,status')) return new Response(JSON.stringify({ status: 'FINISHED' }), { status: 200 });
+      if (u.endsWith('/threads_publish')) return new Response(JSON.stringify({ id: 'p1' }), { status: 200 });
+      return new Response('{}', { status: 200 });
+    };
+    const out = await threads.post(story(), { env, copy, fetchImpl, wait: async () => {} });
+    const create = calls.find((c) => c.url.endsWith('/threads'));
+    return { out, body: new URLSearchParams(create.init.body), calls };
+  };
+  const withCard = await run(200);
+  assert.equal(withCard.body.get('media_type'), 'IMAGE', 'Threads should publish the card, not a bare link post');
+  assert.match(withCard.body.get('image_url'), /\/cards\/a-story\/square\.png$/);
+  assert.equal(withCard.body.get('link_attachment'), null, 'the link rides in the caption once there is an image');
+  assert.equal(withCard.out.kind, 'card');
+  const withoutCard = await run(404);
+  assert.equal(withoutCard.body.get('media_type'), 'TEXT', 'no card on the assets branch: still post, as text');
+  assert.match(withoutCard.body.get('link_attachment'), /utm_source=threads/);
+  assert.equal(withoutCard.out.kind, 'link');
 });
