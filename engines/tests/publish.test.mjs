@@ -165,6 +165,8 @@ test('Facebook goes through Buffer when the Buffer channel exists, and stays on 
   assert.equal(calls[1].url, 'https://api.buffer.com');
   const query = JSON.parse(calls[1].init.body).query;
   assert.match(query, /createPost/); assert.match(query, /"chan-fb"/); assert.match(query, /"asset-9"/);
+  assert.match(query, /metadata: \{ facebook: \{ type: post \} \}/, 'Buffer rejects a Facebook post with no type');
+  assert.match(query, /mode: shareNow/, 'a news story posts now, not at the next queue slot');
   assert.equal(out.remoteId, 'buf-post-1');
   assert.equal(out.kind, 'buffer-link', 'the ledger must show this post went via Buffer, not straight to Facebook');
   // With no Buffer credentials the Graph path is still the one used.
