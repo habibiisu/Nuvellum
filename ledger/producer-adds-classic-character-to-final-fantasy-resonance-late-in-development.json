@@ -1,0 +1,79 @@
+{
+  "slug": "producer-adds-classic-character-to-final-fantasy-resonance-late-in-development",
+  "url": "https://www.nuvellum.news/article/producer-adds-classic-character-to-final-fantasy-resonance-late-in-development",
+  "title": "Producer adds classic character to Final Fantasy Resonance late in development",
+  "risk": "low",
+  "firstSeenAt": "2026-12-24T20:14:51.216Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T20:14:51.216Z",
+      "remoteId": "251",
+      "remoteUrl": "https://t.me/nuvellum/251",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-24T20:14:51.216Z"
+    },
+    "facebook": {
+      "status": "failed",
+      "attempts": 1,
+      "error": "buffer: Invalid post: Facebook posts require a type (post, story, or reel).",
+      "reason": "non-retryable API error",
+      "updatedAt": "2026-12-24T20:14:51.216Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-24T20:14:51.216Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-24T20:14:51.216Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T20:14:51.216Z",
+      "remoteId": "18157802338556176",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-24T20:14:51.216Z"
+    },
+    "threads": {
+      "containerId": "17961181710321818",
+      "containerCreatedAt": "2026-12-24T20:15:10.407Z",
+      "kind": "card",
+      "updatedAt": "2026-12-24T20:14:51.216Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T20:14:51.216Z",
+      "remoteId": "18040592102685866",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-24T20:14:51.216Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-24T20:14:51.216Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-24T20:14:51.216Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
