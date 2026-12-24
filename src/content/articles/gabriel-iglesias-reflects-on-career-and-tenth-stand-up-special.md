@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-24"
 publishedAt: "2026-12-24T20:10:44Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Gabriel Iglesias", "comedy", "Netflix", "stand-up"]
 regions: ["north-america"]
