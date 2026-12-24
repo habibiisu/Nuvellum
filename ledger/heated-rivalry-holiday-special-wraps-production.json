@@ -1,0 +1,82 @@
+{
+  "slug": "heated-rivalry-holiday-special-wraps-production",
+  "url": "https://www.nuvellum.news/article/heated-rivalry-holiday-special-wraps-production",
+  "title": "‘Heated Rivalry’ holiday special wraps production",
+  "risk": "low",
+  "firstSeenAt": "2026-12-24T01:21:49.605Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T01:21:49.605Z",
+      "remoteId": "249",
+      "remoteUrl": "https://t.me/nuvellum/249",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-24T01:21:49.605Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T01:21:49.605Z",
+      "remoteId": "1277147205491143_122126668803497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126668803497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-24T01:21:49.605Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-24T01:21:49.605Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-24T01:21:49.605Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T01:21:49.605Z",
+      "remoteId": "18140349883764822",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-24T01:21:49.605Z"
+    },
+    "threads": {
+      "containerId": "17961064722321818",
+      "containerCreatedAt": "2026-12-24T01:22:08.464Z",
+      "updatedAt": "2026-12-24T01:21:49.605Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T01:21:49.605Z",
+      "remoteId": "17898075633686516",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-24T01:21:49.605Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-24T01:21:49.605Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-24T01:21:49.605Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
