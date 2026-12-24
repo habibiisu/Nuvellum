@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-24"
 publishedAt: "2026-12-24T20:10:23Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Final Fantasy Resonance", "Square Enix", "Gaming", "Releases"]
 regions: []
