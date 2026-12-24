@@ -271,7 +271,7 @@ export const instagram = {
   }
 };
 
-// ---------- Threads (text post with the story link) ----------
+// ---------- Threads (the story's card, with the caption that carries the link) ----------
 
 export const threads = {
   id: 'threads',
@@ -280,15 +280,28 @@ export const threads = {
     wait = ms => new Promise(resolve => setTimeout(resolve, ms)), now = Date.now }) {
     const base = `https://graph.threads.net/v1.0/${encodeURIComponent(env.THREADS_USER_ID)}`;
     const form = (o) => ({ method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ ...o, access_token: env.THREADS_TOKEN }).toString() });
+    // The card the other channels use, published to the public assets branch. Threads accepts JPEG or PNG by
+    // public URL, so the square card goes up the same way Telegram's does. If it is not there yet the post
+    // still goes out as text with the link rather than not going out at all.
+    const card = `${ASSET_BASE(env)}/cards/${story.slug}/square.png`;
+    let imageUrl = null;
+    try {
+      const head = await fetchImpl(card, { method: 'HEAD' });
+      if (head.ok) imageUrl = card;
+    } catch { /* fall back to the text post below */ }
+    const kind = imageUrl ? 'card' : 'link';
     let id = previous.containerId;
     if (!id || now() - Date.parse(previous.containerCreatedAt || '') >= 23 * 3600e3) {
-      const created = await fetchImpl(`${base}/threads`, form({ media_type: 'TEXT', text: copy.threads.text, link_attachment: trackedUrl(story, 'threads') }));
+      const fields = imageUrl
+        ? { media_type: 'IMAGE', image_url: imageUrl, text: copy.threads.text }
+        : { media_type: 'TEXT', text: copy.threads.text, link_attachment: trackedUrl(story, 'threads') };
+      const created = await fetchImpl(`${base}/threads`, form(fields));
       if (!created.ok) throw await readError('threads', created, env);
       id = (await created.json()).id;
       if (!id) throw new PostError('threads', 'container response is missing its ID', { retryable: false });
       // Persist before publication: a crash or temporary error must reuse the
       // same container instead of creating a second public post.
-      checkpoint({ containerId: String(id), containerCreatedAt: new Date(now()).toISOString() });
+      checkpoint({ containerId: String(id), containerCreatedAt: new Date(now()).toISOString(), kind });
     }
     let ready = false;
     for (let attempt = 0; attempt < 8; attempt++) {
@@ -297,7 +310,7 @@ export const threads = {
       });
       if (!status.ok) throw await readError('threads', status, env);
       const state = await status.json();
-      if (state.status === 'PUBLISHED') return { remoteId: '', remoteUrl: null, kind: 'link' };
+      if (state.status === 'PUBLISHED') return { remoteId: '', remoteUrl: null, kind: previous.kind || kind };
       if (state.status === 'FINISHED') { ready = true; break; }
       if (state.status === 'ERROR' || state.status === 'EXPIRED') throw new PostError('threads', redact(state.error_message || state.status, env), { retryable: false });
       if (state.status !== 'IN_PROGRESS') throw new PostError('threads', 'unrecognized container status', { retryable: false });
@@ -308,7 +321,7 @@ export const threads = {
     if (!pub.ok) throw await readError('threads', pub, env);
     const post = (await pub.json()).id;
     if (!post) throw new PostError('threads', 'publish response is missing its ID; check the same container on retry');
-    return { remoteId: String(post || ''), remoteUrl: null, kind: 'link' };
+    return { remoteId: String(post || ''), remoteUrl: null, kind: previous.kind || kind };
   }
 };
 
