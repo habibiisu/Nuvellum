@@ -1,0 +1,79 @@
+{
+  "slug": "gabriel-iglesias-reflects-on-career-and-tenth-stand-up-special",
+  "url": "https://www.nuvellum.news/article/gabriel-iglesias-reflects-on-career-and-tenth-stand-up-special",
+  "title": "Gabriel Iglesias reflects on career and tenth stand-up special",
+  "risk": "low",
+  "firstSeenAt": "2026-12-24T20:45:24.466Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T20:45:24.466Z",
+      "remoteId": "252",
+      "remoteUrl": "https://t.me/nuvellum/252",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-24T20:45:24.466Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T20:45:24.466Z",
+      "remoteId": "6b2d8467780f48bf2a8303c9",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-24T20:45:24.466Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-24T20:45:24.466Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-24T20:45:24.466Z"
+    },
+    "instagram": {
+      "status": "failed",
+      "attempts": 1,
+      "error": "instagram: HTTP 400 Media ID is not available",
+      "reason": "non-retryable API error",
+      "updatedAt": "2026-12-24T20:45:24.466Z"
+    },
+    "threads": {
+      "containerId": "17961184047321818",
+      "containerCreatedAt": "2026-12-24T20:45:44.870Z",
+      "kind": "card",
+      "updatedAt": "2026-12-24T20:45:24.466Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T20:45:24.466Z",
+      "remoteId": "18082779986759421",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-24T20:45:24.466Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-24T20:45:24.466Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-24T20:45:24.466Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
