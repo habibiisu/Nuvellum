@@ -172,7 +172,7 @@ export const buffer = {
     const text = JSON.stringify(copy.facebook.text);
     const channel = JSON.stringify(env.BUFFER_FB_CHANNEL_ID);
     const data = await bufferQuery(
-      `mutation CreatePost { createPost(input: { text: ${text}, channelId: ${channel}, schedulingType: automatic, mode: addToQueue, assets: [{ image: { id: ${JSON.stringify(assetId)} } }] }) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }`,
+      `mutation CreatePost { createPost(input: { text: ${text}, channelId: ${channel}, schedulingType: automatic, mode: shareNow, metadata: { facebook: { type: post } }, assets: [{ image: { id: ${JSON.stringify(assetId)} } }] }) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }`,
       { env, fetchImpl }
     );
     const failure = data?.createPost?.message;
