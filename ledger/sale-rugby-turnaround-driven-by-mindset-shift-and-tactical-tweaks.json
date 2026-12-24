@@ -1,0 +1,82 @@
+{
+  "slug": "sale-rugby-turnaround-driven-by-mindset-shift-and-tactical-tweaks",
+  "url": "https://www.nuvellum.news/article/sale-rugby-turnaround-driven-by-mindset-shift-and-tactical-tweaks",
+  "title": "Sale rugby turnaround driven by mindset shift and tactical tweaks",
+  "risk": "low",
+  "firstSeenAt": "2026-12-24T00:30:10.476Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T00:30:10.476Z",
+      "remoteId": "248",
+      "remoteUrl": "https://t.me/nuvellum/248",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-24T00:30:10.476Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T00:30:10.476Z",
+      "remoteId": "1277147205491143_122126663337497904",
+      "remoteUrl": "https://www.facebook.com/1277147205491143_122126663337497904",
+      "kind": "link",
+      "reason": null,
+      "updatedAt": "2026-12-24T00:30:10.476Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-24T00:30:10.476Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-24T00:30:10.476Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T00:30:10.476Z",
+      "remoteId": "17973433935208836",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-24T00:30:10.476Z"
+    },
+    "threads": {
+      "containerId": "17961061683321818",
+      "containerCreatedAt": "2026-12-24T00:30:30.113Z",
+      "updatedAt": "2026-12-24T00:30:10.476Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-24T00:30:10.476Z",
+      "remoteId": "18061097591803855",
+      "remoteUrl": null,
+      "kind": "link",
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-24T00:30:10.476Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-24T00:30:10.476Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-24T00:30:10.476Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
