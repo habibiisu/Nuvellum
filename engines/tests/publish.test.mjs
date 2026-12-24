@@ -141,3 +141,49 @@ test('scheduled social cadence selects at most one actionable story and prefers 
     { slug: 'b', actionable: false, publishedAt: 200 }
   ]), null);
 });
+
+test('Facebook goes through Buffer when the Buffer channel exists, and stays on Graph when it does not', async () => {
+  const { writeFileSync, mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const card = join(mkdtempSync(join(tmpdir(), 'card-')), 'landscape.png');
+  writeFileSync(card, Buffer.from('89504e470d0a1a0a', 'hex'));
+  const copy = { facebook: { text: 'FB text with a "quote"' } };
+  const env = { BUFFER_API_KEY: 'buf_key_123', BUFFER_FB_CHANNEL_ID: 'chan-fb', BUFFER_ORG_ID: 'org-1' };
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    calls.push({ url, init });
+    if (String(url).includes('uploads.buffer.com')) return new Response(JSON.stringify({ id: 'asset-9', status: 'ready' }), { status: 201 });
+    return new Response(JSON.stringify({ data: { createPost: { post: { id: 'buf-post-1', dueAt: '2026-12-24T20:00:00Z' } } } }), { status: 200 });
+  };
+  const out = await facebook.post(story(), { env, copy, fetchImpl, assets: { facebook: card } });
+  assert.equal(calls[0].url, 'https://uploads.buffer.com/uploads');
+  assert.equal(calls[0].init.headers['Tus-Resumable'], '1.0.0');
+  assert.equal(calls[0].init.headers['Upload-Length'], '8');
+  const meta = calls[0].init.headers['Upload-Metadata'];
+  assert.match(meta, /filename /); assert.match(meta, new RegExp('organizationId ' + Buffer.from('org-1').toString('base64')));
+  assert.equal(calls[1].url, 'https://api.buffer.com');
+  const query = JSON.parse(calls[1].init.body).query;
+  assert.match(query, /createPost/); assert.match(query, /"chan-fb"/); assert.match(query, /"asset-9"/);
+  assert.equal(out.remoteId, 'buf-post-1');
+  assert.equal(out.kind, 'buffer-link', 'the ledger must show this post went via Buffer, not straight to Facebook');
+  // With no Buffer credentials the Graph path is still the one used.
+  const graphCalls = [];
+  await facebook.post(story(), { env: { FACEBOOK_PAGE_ID: '1001', FACEBOOK_PAGE_TOKEN: 't' }, copy, fetchImpl: fakeFetch({ body: { id: '1001_77' } }, graphCalls) });
+  assert.equal(graphCalls[0].url, 'https://graph.facebook.com/v23.0/1001/feed');
+});
+
+test('Buffer treats a full queue as retryable and a policy refusal as final', async () => {
+  const { writeFileSync, mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const card = join(mkdtempSync(join(tmpdir(), 'card-')), 'landscape.png');
+  writeFileSync(card, Buffer.from('89504e470d0a1a0a', 'hex'));
+  const env = { BUFFER_API_KEY: 'k', BUFFER_FB_CHANNEL_ID: 'chan-fb', BUFFER_ORG_ID: 'org-1' };
+  const reply = (message) => async (url) => (String(url).includes('uploads.buffer.com')
+    ? new Response(JSON.stringify({ id: 'a1' }), { status: 201 })
+    : new Response(JSON.stringify({ data: { createPost: { message } } }), { status: 200 }));
+  const copy = { facebook: { text: 'x' } };
+  await assert.rejects(facebook.post(story(), { env, copy, fetchImpl: reply('You have reached the limit of 10 scheduled posts'), assets: { facebook: card } }), (e) => e instanceof PostError && e.retryable === true);
+  await assert.rejects(facebook.post(story(), { env, copy, fetchImpl: reply('Channel not found'), assets: { facebook: card } }), (e) => e instanceof PostError && e.retryable === false);
+});
