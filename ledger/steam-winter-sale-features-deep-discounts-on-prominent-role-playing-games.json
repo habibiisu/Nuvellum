@@ -1,0 +1,77 @@
+{
+  "slug": "steam-winter-sale-features-deep-discounts-on-prominent-role-playing-games",
+  "url": "https://www.nuvellum.news/article/steam-winter-sale-features-deep-discounts-on-prominent-role-playing-games",
+  "title": "Steam Winter Sale features deep discounts on prominent role-playing games",
+  "risk": "low",
+  "firstSeenAt": "2026-12-25T14:15:45.172Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T14:15:45.172Z",
+      "remoteId": "254",
+      "remoteUrl": "https://t.me/nuvellum/254",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-25T14:15:45.172Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T14:15:45.172Z",
+      "remoteId": "6b2e7a942b0a871074d6be9f",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-25T14:15:45.172Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-25T14:15:45.172Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-25T14:15:45.172Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T14:15:45.172Z",
+      "remoteId": "18101548646127240",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-25T14:15:45.172Z"
+    },
+    "threads": {
+      "status": "failed",
+      "attempts": 1,
+      "error": "threads: HTTP 400 An unknown error occurred",
+      "reason": "non-retryable API error",
+      "updatedAt": "2026-12-25T14:15:45.172Z"
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-25T14:15:45.172Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-25T14:15:45.172Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-25T14:15:45.172Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
