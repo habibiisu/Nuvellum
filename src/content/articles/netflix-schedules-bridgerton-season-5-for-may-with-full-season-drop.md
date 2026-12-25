@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-25"
 publishedAt: "2026-12-25T14:12:40Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Bridgerton", "Netflix", "Television", "Streaming"]
 regions: ["north-america", "europe-central-asia"]
