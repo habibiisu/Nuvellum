@@ -1,7 +1,7 @@
 ---
 title: "Classic gangster film Scarface scheduled to leave Netflix"
 dek: "Brian De Palma's 1983 crime epic starring Al Pacino is set to depart the streaming platform by the end of December."
-section: "Gaming"
+section: "Film & TV"
 type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-25"
