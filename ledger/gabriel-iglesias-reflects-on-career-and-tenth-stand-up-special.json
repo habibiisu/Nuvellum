@@ -56,11 +56,21 @@
       "status": "skipped",
       "reason": "video platform: Shorts are distributed by the Shorts autopilot",
       "updatedAt": "2026-12-24T20:45:24.466Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T00:52:46.628Z",
+      "remoteId": "18120592721041322",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-25T00:52:46.628Z"
     }
   },
   "cards": {
     "status": "rendered",
-    "at": "2026-12-24T20:45:24.466Z",
+    "at": "2026-12-25T00:52:46.628Z",
     "variant": "standard",
     "formats": [
       "square",
