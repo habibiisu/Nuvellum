@@ -1,0 +1,82 @@
+{
+  "slug": "king-charles-and-pope-leo-issue-christmas-warnings-over-rapid-artificial-intelligence-grow",
+  "url": "https://www.nuvellum.news/article/king-charles-and-pope-leo-issue-christmas-warnings-over-rapid-artificial-intelligence-grow",
+  "title": "King Charles and Pope Leo issue Christmas warnings over rapid artificial intelligence growth",
+  "risk": "low",
+  "firstSeenAt": "2026-12-25T20:43:26.912Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T20:43:26.912Z",
+      "remoteId": "256",
+      "remoteUrl": "https://t.me/nuvellum/256",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-25T20:43:26.912Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T20:43:26.912Z",
+      "remoteId": "6b2ed5723b7750b7eab3003f",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-25T20:43:26.912Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-25T20:43:26.912Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-25T20:43:26.912Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T20:43:26.912Z",
+      "remoteId": "17891110677504010",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-25T20:43:26.912Z"
+    },
+    "threads": {
+      "containerId": "17961330309321818",
+      "containerCreatedAt": "2026-12-25T20:43:54.059Z",
+      "kind": "card",
+      "updatedAt": "2026-12-25T20:43:26.912Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T20:43:26.912Z",
+      "remoteId": "18114055754358494",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-25T20:43:26.912Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-25T20:43:26.912Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-25T20:43:26.912Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
