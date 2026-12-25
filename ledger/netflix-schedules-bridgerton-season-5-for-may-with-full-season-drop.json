@@ -1,0 +1,82 @@
+{
+  "slug": "netflix-schedules-bridgerton-season-5-for-may-with-full-season-drop",
+  "url": "https://www.nuvellum.news/article/netflix-schedules-bridgerton-season-5-for-may-with-full-season-drop",
+  "title": "Netflix schedules Bridgerton season 5 for May with full-season drop",
+  "risk": "low",
+  "firstSeenAt": "2026-12-25T20:49:34.051Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T20:49:34.051Z",
+      "remoteId": "257",
+      "remoteUrl": "https://t.me/nuvellum/257",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-25T20:49:34.051Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T20:49:34.051Z",
+      "remoteId": "6b2ed6e23b7750b7eab36f46",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-25T20:49:34.051Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-25T20:49:34.051Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-25T20:49:34.051Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T20:49:34.051Z",
+      "remoteId": "18083666360430677",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-25T20:49:34.051Z"
+    },
+    "threads": {
+      "containerId": "17961330582321818",
+      "containerCreatedAt": "2026-12-25T20:49:58.867Z",
+      "kind": "card",
+      "updatedAt": "2026-12-25T20:49:34.051Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T20:49:34.051Z",
+      "remoteId": "18125385445954925",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-25T20:49:34.051Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-25T20:49:34.051Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-25T20:49:34.051Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
