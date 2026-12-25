@@ -1,12 +1,12 @@
 ---
 title: "Keanu Reeves officially returning for John Wick animated prequel movie"
 dek: "Actor Keanu Reeves is officially set to reprise his role in an upcoming animated prequel exploring John Wick's legendary Impossible Task."
-section: "Gaming"
+section: "Film & TV"
 type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-25"
 publishedAt: "2026-12-25T23:45:46Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["John Wick", "Keanu Reeves", "Lionsgate", "movies", "animation"]
 regions: ["north-america"]
