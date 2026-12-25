@@ -1,0 +1,82 @@
+{
+  "slug": "amazon-autos-expands-vehicle-marketplace-without-owning-inventory",
+  "url": "https://www.nuvellum.news/article/amazon-autos-expands-vehicle-marketplace-without-owning-inventory",
+  "title": "Amazon autos expands vehicle marketplace without owning inventory",
+  "risk": "low",
+  "firstSeenAt": "2026-12-25T15:14:21.506Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T15:14:21.506Z",
+      "remoteId": "255",
+      "remoteUrl": "https://t.me/nuvellum/255",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-25T15:14:21.506Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T15:14:21.506Z",
+      "remoteId": "6b2e88501190b2fe84a1ac84",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-25T15:14:21.506Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-25T15:14:21.506Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-25T15:14:21.506Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T15:14:21.506Z",
+      "remoteId": "18122585704812896",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-25T15:14:21.506Z"
+    },
+    "threads": {
+      "containerId": "17961294501321818",
+      "containerCreatedAt": "2026-12-25T15:14:47.896Z",
+      "kind": "card",
+      "updatedAt": "2026-12-25T15:14:21.506Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T15:14:21.506Z",
+      "remoteId": "18005318367042439",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-25T15:14:21.506Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-25T15:14:21.506Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-25T15:14:21.506Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
