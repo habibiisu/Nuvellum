@@ -255,7 +255,7 @@ const ASSET_BASE = (env) => (env.NUVELLUM_ASSET_BASE || 'https://cdn.jsdelivr.ne
 export const instagram = {
   id: 'instagram',
   configured: (env) => !!(env.INSTAGRAM_USER_ID && env.INSTAGRAM_TOKEN),
-  async post(story, { env, fetchImpl = fetch, copy }) {
+  async post(story, { env, fetchImpl = fetch, copy, wait = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
     const image = `${ASSET_BASE(env)}/cards/${story.slug}/portrait.jpg`;
     const head = await fetchImpl(image, { method: 'HEAD' });
     if (!head.ok) throw new PostError('instagram', `public card not on social-assets yet (HTTP ${head.status})`, { status: head.status, retryable: true });
@@ -264,8 +264,25 @@ export const instagram = {
     const created = await fetchImpl(`${graph}/media`, form({ image_url: image, caption: copy.instagram.text }));
     if (!created.ok) throw await readError('instagram', created, env);
     const { id } = await created.json();
-    const pub = await fetchImpl(`${graph}/media_publish`, form({ creation_id: id }));
-    if (!pub.ok) throw await readError('instagram', pub, env);
+    if (!id) throw new PostError('instagram', 'container response is missing its ID', { retryable: true });
+    // Instagram processes the container asynchronously. Publishing before it is FINISHED comes back as
+    // "Media ID is not available", which cost us a story on 24 Dec, so wait for the container to be ready.
+    for (let i = 0; i < 10; i += 1) {
+      const res = await fetchImpl(`${graph}/${encodeURIComponent(id)}?fields=status_code&access_token=${encodeURIComponent(env.INSTAGRAM_TOKEN)}`);
+      const code = res.ok ? (await res.json().catch(() => ({}))).status_code : undefined;
+      if (code === 'FINISHED' || code === undefined) break;
+      if (code === 'ERROR' || code === 'EXPIRED') throw new PostError('instagram', `container ${code}`, { retryable: false });
+      await wait(2000);
+    }
+    let pub = await fetchImpl(`${graph}/media_publish`, form({ creation_id: id }));
+    if (!pub.ok) {
+      const first = await readError('instagram', pub, env);
+      // The container can still be settling; one short retry, then give up rather than post twice.
+      if (!/media id is not available/i.test(first.message)) throw first;
+      await wait(3000);
+      pub = await fetchImpl(`${graph}/media_publish`, form({ creation_id: id }));
+      if (!pub.ok) throw await readError('instagram', pub, env);
+    }
     const media = (await pub.json()).id;
     return { remoteId: String(media || ''), remoteUrl: null, kind: 'card' };
   }
