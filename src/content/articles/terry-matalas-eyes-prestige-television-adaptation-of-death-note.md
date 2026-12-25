@@ -1,12 +1,12 @@
 ---
 title: "Terry Matalas eyes prestige television adaptation of Death Note"
 dek: "The writer and director wants to develop a new live-action television version of the popular manga and anime series."
-section: "Gaming"
+section: "Film & TV"
 type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-25"
 publishedAt: "2026-12-25T00:16:52Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "review"
 tags: ["Death Note", "Terry Matalas", "anime", "manga", "television"]
 regions: ["north-america"]
