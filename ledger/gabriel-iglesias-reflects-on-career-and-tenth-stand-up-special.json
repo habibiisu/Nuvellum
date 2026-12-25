@@ -35,13 +35,6 @@
       "reason": "not configured",
       "updatedAt": "2026-12-24T20:45:24.466Z"
     },
-    "instagram": {
-      "status": "failed",
-      "attempts": 1,
-      "error": "instagram: HTTP 400 Media ID is not available",
-      "reason": "non-retryable API error",
-      "updatedAt": "2026-12-24T20:45:24.466Z"
-    },
     "threads": {
       "containerId": "17961184047321818",
       "containerCreatedAt": "2026-12-24T20:45:44.870Z",
