@@ -1,0 +1,82 @@
+{
+  "slug": "classic-gangster-film-scarface-scheduled-to-leave-netflix",
+  "url": "https://www.nuvellum.news/article/classic-gangster-film-scarface-scheduled-to-leave-netflix",
+  "title": "Classic gangster film Scarface scheduled to leave Netflix",
+  "risk": "low",
+  "firstSeenAt": "2026-12-25T06:29:25.265Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T06:29:25.265Z",
+      "remoteId": "253",
+      "remoteUrl": "https://t.me/nuvellum/253",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-25T06:29:25.265Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T06:29:25.265Z",
+      "remoteId": "6b2e0d4b20526577bb3a6d5e",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-25T06:29:25.265Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-25T06:29:25.265Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-25T06:29:25.265Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T06:29:25.265Z",
+      "remoteId": "17921662989479297",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-25T06:29:25.265Z"
+    },
+    "threads": {
+      "containerId": "17961241125321818",
+      "containerCreatedAt": "2026-12-25T06:29:50.341Z",
+      "kind": "card",
+      "updatedAt": "2026-12-25T06:29:25.265Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-25T06:29:25.265Z",
+      "remoteId": "18103830473395898",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-25T06:29:25.265Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-25T06:29:25.265Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-25T06:29:25.265Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
