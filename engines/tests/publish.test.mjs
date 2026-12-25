@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { telegram, facebook, linkedin, x, threads, telegramMessage, oauth1Header, PostError } from '../publish/adapters.mjs';
+import { telegram, facebook, linkedin, x, threads, instagram, telegramMessage, oauth1Header, PostError } from '../publish/adapters.mjs';
 import { planStory, outcome, record, MAX_ATTEMPTS, publicationTime } from '../publish/plan.mjs';
 import { chooseScheduledCandidate } from '../publish/run.mjs';
 
@@ -217,4 +217,31 @@ test('Threads publishes the card when it is on the assets branch, and falls back
   assert.equal(withoutCard.body.get('media_type'), 'TEXT', 'no card on the assets branch: still post, as text');
   assert.match(withoutCard.body.get('link_attachment'), /utm_source=threads/);
   assert.equal(withoutCard.out.kind, 'link');
+});
+
+test('Instagram waits for the container and retries a publish that came too early', async () => {
+  const env = { INSTAGRAM_USER_ID: '1784', INSTAGRAM_TOKEN: 'ig-token-value' };
+  const copy = { instagram: { text: 'caption' } };
+  let polls = 0;
+  let publishes = 0;
+  const fetchImpl = async (url, init = {}) => {
+    const u = String(url);
+    if (init.method === 'HEAD') return new Response('', { status: 200 });
+    if (u.endsWith('/media')) return new Response(JSON.stringify({ id: 'c9' }), { status: 200 });
+    if (u.includes('fields=status_code')) {
+      polls += 1;
+      return new Response(JSON.stringify({ status_code: polls === 1 ? 'IN_PROGRESS' : 'FINISHED' }), { status: 200 });
+    }
+    if (u.endsWith('/media_publish')) {
+      publishes += 1;
+      return publishes === 1
+        ? new Response(JSON.stringify({ error: { message: 'Media ID is not available' } }), { status: 400 })
+        : new Response(JSON.stringify({ id: 'm9' }), { status: 200 });
+    }
+    return new Response('{}', { status: 200 });
+  };
+  const out = await instagram.post(story(), { env, copy, fetchImpl, wait: async () => {} });
+  assert.equal(out.remoteId, 'm9');
+  assert.equal(polls, 2, 'poll the container until it is FINISHED');
+  assert.equal(publishes, 2, 'one retry when the publish came too early');
 });
