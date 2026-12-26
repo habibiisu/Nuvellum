@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/readers-rank-top-rated-books-by-fantasy-author-brandon-sanderson.png"
+imageAlt: "Brandon Sanderson at CONduit 17 in Salt Lake City, Utah"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Brandon Sanderson at CONduit 17 in Salt Lake City, Utah. Image of Brandon Sanderson, not of the events reported."
+imageCredit: "Nihonjoe"
+imageLicense: "CC BY 3.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Brandon_Sanderson_at_CONduit_2007.png"
 ---
 
 Author Brandon Sanderson has built a substantial readership through intricate series like *Mistborn* and *The Stormlight Archive*. Known for detailed plots that feature dramatic twists, Sanderson often combines multiple character perspectives with themes of sacrifice, duty, and redemption.
