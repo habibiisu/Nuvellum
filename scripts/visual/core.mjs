@@ -138,7 +138,9 @@ export function editorialVisualScore(candidate, brief = {}) {
 /** Crop focus for the layout: a portrait keeps its subject's head in frame, a landscape crops from the centre. */
 export function focusFor(candidate) {
   const width = Number(candidate?.width || 0), height = Number(candidate?.height || 0);
-  if (width && height && height > width * 1.1) return '50% 18%';
+  // A 2:1 lead crop of a portrait can only hold about 40% of the picture's height. Aim at the face, not the
+  // top of the head: a crop that keeps the forehead and cuts the chin reads as a mistake.
+  if (width && height && height > width * 1.1) return '50% 40%';
   return '';
 }
 export function rankVisualCandidates(candidates, brief) {
