@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-26"
 publishedAt: "2026-12-26T23:56:33Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Yellowjackets", "Aisha Tyler", "Paramount+", "television"]
 regions: ["north-america"]
@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/aisha-tyler-unpacks-the-1808-wilderness-origin-flashback-in-yellowjackets-season-4.jpg"
+imageAlt: "Aisha Tyler speaking at the 2025 San Diego Comic-Con International in San Diego, California"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Aisha Tyler speaking at the 2025 San Diego Comic-Con International in San Diego, California. Image of Aisha Tyler, not of the events reported."
+imageCredit: "Gage Skidmore"
+imageLicense: "CC BY-SA 3.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Aisha_Tyler_by_Gage_Skidmore.jpg"
+imageFocus: "50% 40%"
 ---
 
 As *Yellowjackets* nears the end of its run on Paramount+, a recent episode directed by Aisha Tyler offered viewers a historical look at the wilderness before the stranded soccer team's arrival. The fourth-season episode, titled "Other Ty," utilized bookend flashbacks to the year 1808 to delve deeper into the program's mythology.
