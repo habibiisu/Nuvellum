@@ -19,6 +19,15 @@ editorialReview: "passed"
 reviewedBy: ""
 verification: "uncertain"
 humanReview: "The story reports on court/police proceedings (arrests and police clashes) and alleges wrongdoing by named public figures/individuals, which triggers the strict legal risk threshold."
+image: "/uploads/articles/israeli-police-injured-in-tel-aviv-clashes-during-anti-government-protests.jpg"
+imageAlt: "A show of Spanish dance and a concert performed during the young artists week at the Tel Aviv Museum"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: A show of Spanish dance and a concert performed during the young artists week at the Tel Aviv Museum. Image of Tel Aviv, not of the events reported."
+imageCredit: "Yoni Salinger"
+imageLicense: "CC BY 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:A_show_of_Spanish_dance_and_a_concert_performed_during_the_young_artists_week_at_the_Tel_Aviv_Museum_(FL45844437).jpg"
 ---
 
 ## Protests breach security perimeters
