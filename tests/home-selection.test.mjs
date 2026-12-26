@@ -181,6 +181,12 @@ test('images: manual stories show only their own image; text-led ones produce no
   assert.equal(storyImage({ origin: 'manual' }), '', 'no image recorded -> text-led, no generated art');
   assert.equal(storyImage({ origin: 'manual', image: '   ' }), '');
   assert.equal(storyImage({ origin: 'manual', image: '/generated/some-slug.svg' }), '', 'procedural art never stands in for a manual story');
+  // A licensed photograph of the subject, captioned as such, is shown; an unlabelled archive photo is not.
+  const labelled = { origin: 'automation', image: '/uploads/articles/x.jpg', imageProvider: 'wikimedia', imageKind: 'photo',
+    imageCaption: 'File photo: Amazon campus in Hyderabad. Image of Amazon, not of the events reported.' };
+  assert.equal(storyImage(labelled), '/uploads/articles/x.jpg');
+  assert.equal(storyImage({ ...labelled, imageCaption: 'File photo: some other event, not of the events reported' }), '', 'unlabelled archive photo stays text-led');
+  assert.equal(storyImage({ ...labelled, risk: 'sensitive' }), '/uploads/articles/x.jpg', 'the label carries the disclosure');
   assert.equal(storyImage({ origin: 'automation', image: '/generated/ai/x.svg' }), '/generated/ai/x.svg', 'approved AI illustration still shows for automated stories');
 });
 
