@@ -20,7 +20,7 @@ const KIND = {
   person: ['Q5'],
   institution: ['Q3918', 'Q902104', 'Q875538', 'Q15936437', 'Q23002054', 'Q38723', 'Q615150', 'Q62078547', 'Q3354859', 'Q1371037', 'Q33506', 'Q3152824'],
   organisation: ['Q43009164', 'Q1334294', 'Q81989119', 'Q43229', 'Q4830453', 'Q783794', 'Q891723', 'Q6881511', 'Q327333', 'Q2659904', 'Q17505024', 'Q1752939', 'Q2178147', 'Q163740', 'Q48204', 'Q15911314', 'Q1664720', 'Q7210356', 'Q210167', 'Q1762059', 'Q1331793', 'Q18388277', 'Q1058914', 'Q15265344', 'Q5621421', 'Q167037', 'Q2085381', 'Q7278', 'Q476028', 'Q847017', 'Q12973014', 'Q1320047'],
-  event: ['Q57305', 'Q11483816', 'Q1656682', 'Q2761147', 'Q464980', 'Q1569406', 'Q15275719', 'Q625994', 'Q132241', 'Q18608583', 'Q27020041'],
+  event: ['Q57305', 'Q11483816', 'Q1656682', 'Q2761147', 'Q464980', 'Q1569406', 'Q15275719', 'Q625994', 'Q132241', 'Q18608583', 'Q27020041', 'Q15900647'],
   place: ['Q515', 'Q1549591', 'Q486972', 'Q41176', 'Q811979', 'Q2221906', 'Q1370598', 'Q12280', 'Q483110', 'Q24354', 'Q1007870', 'Q16970', 'Q44539', 'Q1248784'],
   // Creative works count only when the item names someone from the story (the right "Icebreaker").
   work: ['Q7725634', 'Q8261', 'Q47461344', 'Q11424', 'Q5398426', 'Q7889', 'Q571', 'Q1004', 'Q21191270', 'Q24856']
@@ -151,13 +151,29 @@ const search = (gsrsearch, fetchImpl, limit = 40) => commonsFiles({ generator: '
 /** Candidate images of the entity: canonical image, files depicting it, its category, and (events) files naming it. */
 export async function entityImages(entity, { fetchImpl = fetch } = {}) {
   const out = new Map();
-  const add = (list, via) => { for (const c of list) if (!out.has(c.sourcePage)) out.set(c.sourcePage, { ...c, via }); };
-  if (entity.images.length) add(await commonsFiles({ titles: entity.images.slice(0, 3).map((f) => `File:${f}`).join('|') }, fetchImpl), 'canonical');
-  add(await search(`haswbstatement:P180=${entity.id} filetype:bitmap`, fetchImpl, 50), 'depicts');
+  const errors = [];
+  let succeeded = false;
+  const collect = async (via, get) => {
+    try {
+      for (const c of await get()) {
+        const previous = out.get(c.sourcePage);
+        if (!previous || (previous.via === 'category' && via === 'depicts')) out.set(c.sourcePage, { ...c, via });
+      }
+      succeeded = true;
+    } catch (error) {
+      // A busy search index should not discard a canonical portrait or a result from another query.
+      errors.push(`${via}: ${error.message}`);
+    }
+  };
+  if (entity.images.length) await collect('canonical', () => commonsFiles({ titles: entity.images.slice(0, 3).map((f) => `File:${f}`).join('|') }, fetchImpl));
+  // An exact category can be read without relying on the Commons full-text search index.
+  if (entity.category) await collect('category', () => commonsFiles({ generator: 'categorymembers', gcmtitle: `Category:${entity.category}`, gcmtype: 'file', gcmnamespace: '6', gcmlimit: '40' }, fetchImpl));
+  await collect('depicts', () => search(`haswbstatement:P180=${entity.id} filetype:bitmap`, fetchImpl, 50));
   // People: official and portrait photographs first; they rarely rank in the first page of "depicts" results.
-  if (entity.kind === 'person') add(await search(`haswbstatement:P180=${entity.id} (portrait OR official) filetype:bitmap`, fetchImpl, 30), 'depicts');
-  if (entity.category) add(await search(`incategory:"${entity.category}" filetype:bitmap`, fetchImpl), 'category');
-  if (entity.kind === 'event') add(await search(`intitle:"${entity.label}" filetype:bitmap`, fetchImpl), 'named');
+  if (entity.kind === 'person') await collect('depicts', () => search(`haswbstatement:P180=${entity.id} (portrait OR official) filetype:bitmap`, fetchImpl, 30));
+  if (entity.kind === 'event') await collect('named', () => search(`intitle:"${entity.label}" filetype:bitmap`, fetchImpl));
+  if (!succeeded) throw new Error(errors.join('; '));
+  if (errors.length) console.warn(`Commons lookup partially failed for ${entity.id}: ${errors.join('; ')}`);
   return [...out.values()];
 }
 
