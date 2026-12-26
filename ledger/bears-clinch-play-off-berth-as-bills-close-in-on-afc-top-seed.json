@@ -1,0 +1,80 @@
+{
+  "slug": "bears-clinch-play-off-berth-as-bills-close-in-on-afc-top-seed",
+  "url": "https://www.nuvellum.news/article/bears-clinch-play-off-berth-as-bills-close-in-on-afc-top-seed",
+  "title": "Bears clinch play-off berth as Bills close in on AFC top seed",
+  "risk": "low",
+  "firstSeenAt": "2026-12-26T15:51:43.161Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T15:51:43.161Z",
+      "remoteId": "261",
+      "remoteUrl": "https://t.me/nuvellum/261",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T15:51:43.161Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T15:51:43.161Z",
+      "remoteId": "6b2fe29498f14f8a3ed19115",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-26T15:51:43.161Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T15:51:43.161Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T15:51:43.161Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T15:51:43.161Z",
+      "remoteId": "18118827935140063",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T15:51:43.161Z"
+    },
+    "threads": {
+      "containerId": "17961440748321818",
+      "containerCreatedAt": "2026-12-26T15:52:05.071Z",
+      "kind": "card",
+      "updatedAt": "2026-12-26T15:51:43.161Z",
+      "status": "failed",
+      "attempts": 1,
+      "error": "threads: HTTP 400 The requested resource does not exist",
+      "reason": "non-retryable API error"
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T15:51:43.161Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T15:51:43.161Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-26T15:51:43.161Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
