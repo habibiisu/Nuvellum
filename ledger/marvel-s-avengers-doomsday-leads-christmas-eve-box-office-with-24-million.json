@@ -1,0 +1,84 @@
+{
+  "slug": "marvel-s-avengers-doomsday-leads-christmas-eve-box-office-with-24-million",
+  "url": "https://www.nuvellum.news/article/marvel-s-avengers-doomsday-leads-christmas-eve-box-office-with-24-million",
+  "title": "Marvel's 'Avengers: Doomsday' leads Christmas Eve box office with $24 million",
+  "risk": "low",
+  "firstSeenAt": "2026-12-26T01:39:16.230Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T01:39:16.230Z",
+      "remoteId": "259",
+      "remoteUrl": "https://t.me/nuvellum/259",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T01:39:16.230Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T01:39:16.230Z",
+      "remoteId": "6b2f1ac8b240e18b87be600b",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-26T01:39:16.230Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T01:39:16.230Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T01:39:16.230Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T01:39:16.230Z",
+      "remoteId": "17962119162288950",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T01:39:16.230Z"
+    },
+    "threads": {
+      "containerId": "17961351960321818",
+      "containerCreatedAt": "2026-12-26T01:39:39.373Z",
+      "kind": "card",
+      "updatedAt": "2026-12-26T01:39:16.230Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T01:39:16.230Z",
+      "remoteId": "17923953129538311",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T01:39:16.230Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T01:39:16.230Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-26T01:39:16.230Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
