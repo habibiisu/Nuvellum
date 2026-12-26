@@ -17,15 +17,6 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
-image: "/uploads/articles/six-newly-announced-indie-games-highlighted-from-the-triple-i-initiative-showcase.jpg"
-imageAlt: "Why Valve Made The Steam Deck (The real Switch Pro )"
-imageProvider: "wikimedia"
-imageKind: "photo"
-imageCaption: "File photo: Why Valve Made The Steam Deck (The real Switch Pro )"
-imageCredit: "Video Game Story Time"
-imageLicense: "CC BY 3.0"
-imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0"
-imageSourcePage: "https://commons.wikimedia.org/wiki/File:Why_Valve_Made_The_Steam_Deck_(The_real_Switch_Pro-).webm"
 ---
 The Triple-i Initiative showcase recently featured 40 independent games during a 45-minute stream. Alongside updates for previously anticipated titles such as *The Talos Principle 3* and *Pony Island 2: Panda Circus*, the event highlighted an array of newly announced indie projects planned for Steam.
 

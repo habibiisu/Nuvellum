@@ -17,15 +17,6 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
-image: "/uploads/articles/resident-evil-2-port-arrives-on-switch-2.jpg"
-imageAlt: "Resident Evil Road to Requiem"
-imageProvider: "wikimedia"
-imageKind: "photo"
-imageCaption: "File photo: Resident Evil Road to Requiem"
-imageCredit: "Capcom France"
-imageLicense: "CC BY 3.0"
-imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0"
-imageSourcePage: "https://commons.wikimedia.org/wiki/File:Resident_Evil_-_Road_to_Requiem.webm"
 ---
 ## Port details and performance
 

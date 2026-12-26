@@ -18,14 +18,14 @@ risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
 image: "/uploads/articles/boos-and-mounting-pressure-for-manchester-united-after-tottenham-draw.jpg"
-imageAlt: "Azerbaijan Premier League match between Sabail and Sabah at the ASCO Arena on 6th November 2022"
+imageAlt: "The East Stand at Old Trafford, Manchester United’s home stadium"
+imageCaption: "File photo: The East Stand at Old Trafford, Manchester United’s home stadium. Image of Old Trafford, not of the events reported."
 imageProvider: "wikimedia"
 imageKind: "photo"
-imageCaption: "File photo: Azerbaijan Premier League match between Sabail and Sabah at the ASCO Arena on 6th November 2022. Image of Azerbaijan Premier League, not of the events reported."
-imageCredit: "Ureinwohner"
+imageCredit: "WDM10"
 imageLicense: "CC BY-SA 4.0"
 imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
-imageSourcePage: "https://commons.wikimedia.org/wiki/File:Azerbaijan_Premier_League_match_Sabail-Sabah_(2022-11-06).jpeg"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:The_East_Stand_%E2%80%93_Old_Trafford.jpg"
 ---
 ## A familiar late collapse at Old Trafford
 

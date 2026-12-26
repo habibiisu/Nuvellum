@@ -17,15 +17,6 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
-image: "/uploads/articles/7-years-later-apples-gaming-push-has-proven-surprisingly-resilient.jpg"
-imageAlt: "SpongeBob SquarePants The Cosmic Shake Mobile Release Trailer"
-imageProvider: "wikimedia"
-imageKind: "photo"
-imageCaption: "File photo: SpongeBob SquarePants The Cosmic Shake Mobile Release Trailer"
-imageCredit: "HandyGames"
-imageLicense: "CC BY 3.0"
-imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0"
-imageSourcePage: "https://commons.wikimedia.org/wiki/File:SpongeBob_SquarePants-_The_Cosmic_Shake_--_Mobile_Release_Trailer.webm"
 ---
 ## Seven years of Apple gaming
 
