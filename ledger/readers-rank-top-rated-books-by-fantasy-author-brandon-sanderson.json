@@ -1,0 +1,82 @@
+{
+  "slug": "readers-rank-top-rated-books-by-fantasy-author-brandon-sanderson",
+  "url": "https://www.nuvellum.news/article/readers-rank-top-rated-books-by-fantasy-author-brandon-sanderson",
+  "title": "Readers rank top-rated books by fantasy author Brandon Sanderson",
+  "risk": "low",
+  "firstSeenAt": "2026-12-26T13:46:19.627Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T13:46:19.627Z",
+      "remoteId": "260",
+      "remoteUrl": "https://t.me/nuvellum/260",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T13:46:19.627Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T13:46:19.627Z",
+      "remoteId": "6b2fc52f73b72b98a422366c",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-26T13:46:19.627Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T13:46:19.627Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T13:46:19.627Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T13:46:19.627Z",
+      "remoteId": "18023953118987134",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T13:46:19.627Z"
+    },
+    "threads": {
+      "containerId": "17961427863321818",
+      "containerCreatedAt": "2026-12-26T13:46:47.447Z",
+      "kind": "card",
+      "updatedAt": "2026-12-26T13:46:19.627Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T13:46:19.627Z",
+      "remoteId": "18112040597205659",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T13:46:19.627Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T13:46:19.627Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-26T13:46:19.627Z",
+    "variant": "culture",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
