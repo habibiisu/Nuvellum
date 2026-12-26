@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-26"
 publishedAt: "2026-12-26T20:30:11Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Marvel Comics", "Hulk", "comic books", "Bruce Banner"]
 regions: ["north-america"]
