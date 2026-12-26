@@ -1,0 +1,82 @@
+{
+  "slug": "keanu-reeves-officially-returning-for-john-wick-animated-prequel-movie",
+  "url": "https://www.nuvellum.news/article/keanu-reeves-officially-returning-for-john-wick-animated-prequel-movie",
+  "title": "Keanu Reeves officially returning for John Wick animated prequel movie",
+  "risk": "low",
+  "firstSeenAt": "2026-12-26T00:36:47.087Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T00:36:47.087Z",
+      "remoteId": "258",
+      "remoteUrl": "https://t.me/nuvellum/258",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T00:36:47.087Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T00:36:47.087Z",
+      "remoteId": "6b2f0c221190b2fe84cf40a1",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-26T00:36:47.087Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T00:36:47.087Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T00:36:47.087Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T00:36:47.087Z",
+      "remoteId": "18023252057745229",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T00:36:47.087Z"
+    },
+    "threads": {
+      "containerId": "17961346515321818",
+      "containerCreatedAt": "2026-12-26T00:37:08.068Z",
+      "kind": "card",
+      "updatedAt": "2026-12-26T00:36:47.087Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T00:36:47.087Z",
+      "remoteId": "18097263413228782",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T00:36:47.087Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T00:36:47.087Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-26T00:36:47.087Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
