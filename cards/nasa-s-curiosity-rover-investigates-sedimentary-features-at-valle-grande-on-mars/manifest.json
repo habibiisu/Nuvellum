@@ -6,7 +6,15 @@
   "section": "Science",
   "variant": "standard",
   "media": {
-    "mode": "text-led"
+    "mode": "photo",
+    "label": "FILE PHOTO",
+    "credit": "Photo: NASA/JPL-Caltech / Public domain",
+    "usedBy": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
   },
   "quote": {
     "skipped": "disabled"
@@ -17,20 +25,14 @@
       "width": 1080,
       "height": 1080,
       "variant": "standard",
-      "image": null,
+      "image": "photo",
       "headline": {
-        "size": 80,
-        "lines": 4,
+        "size": 56,
+        "lines": 3,
         "layout": "normal",
         "clipped": false
       },
-      "dek": {
-        "size": 30,
-        "lines": 2,
-        "layout": "normal",
-        "clipped": false
-      },
-      "byline": null,
+      "imageHeight": 497,
       "path": "engines/out/social-cards/nasa-s-curiosity-rover-investigates-sedimentary-features-at-valle-grande-on-mars/square.svg",
       "use": "feed (X, Facebook, LinkedIn, Threads, Telegram)",
       "safeZone": {
@@ -45,15 +47,13 @@
       "width": 1200,
       "height": 630,
       "variant": "standard",
-      "image": null,
+      "image": "photo",
       "headline": {
-        "size": 60,
-        "lines": 3,
+        "size": 46,
+        "lines": 4,
         "layout": "normal",
         "clipped": false
       },
-      "dek": null,
-      "byline": null,
       "path": "engines/out/social-cards/nasa-s-curiosity-rover-investigates-sedimentary-features-at-valle-grande-on-mars/landscape.svg",
       "use": "link card / og:image, Telegram, X summary_large_image",
       "safeZone": {
@@ -68,20 +68,15 @@
       "width": 1080,
       "height": 1350,
       "variant": "standard",
-      "image": null,
+      "image": "photo",
+      "dek": null,
       "headline": {
-        "size": 106,
-        "lines": 5,
+        "size": 70,
+        "lines": 4,
         "layout": "normal",
         "clipped": false
       },
-      "dek": {
-        "size": 34,
-        "lines": 2,
-        "layout": "normal",
-        "clipped": false
-      },
-      "byline": null,
+      "imageHeight": 648,
       "path": "engines/out/social-cards/nasa-s-curiosity-rover-investigates-sedimentary-features-at-valle-grande-on-mars/portrait.svg",
       "use": "Instagram / Facebook feed",
       "safeZone": {
@@ -96,20 +91,20 @@
       "width": 1080,
       "height": 1920,
       "variant": "standard",
-      "image": null,
-      "headline": {
-        "size": 104,
-        "lines": 5,
-        "layout": "normal",
-        "clipped": false
-      },
+      "image": "photo",
       "dek": {
-        "size": 42,
-        "lines": 3,
+        "size": 38,
+        "lines": 1,
+        "layout": "normal",
+        "clipped": true
+      },
+      "headline": {
+        "size": 78,
+        "lines": 4,
         "layout": "normal",
         "clipped": false
       },
-      "byline": null,
+      "imageHeight": 567,
       "path": "engines/out/social-cards/nasa-s-curiosity-rover-investigates-sedimentary-features-at-valle-grande-on-mars/story.svg",
       "use": "Instagram/Facebook Story, Reel/Short cover, TikTok cover",
       "safeZone": {
@@ -121,7 +116,7 @@
     }
   ],
   "clipped": false,
-  "sourceMode": "text-led",
+  "sourceMode": "photo",
   "square": "engines/out/social-cards/nasa-s-curiosity-rover-investigates-sedimentary-features-at-valle-grande-on-mars/square.svg",
   "portrait": "engines/out/social-cards/nasa-s-curiosity-rover-investigates-sedimentary-features-at-valle-grande-on-mars/portrait.svg",
   "landscape": "engines/out/social-cards/nasa-s-curiosity-rover-investigates-sedimentary-features-at-valle-grande-on-mars/landscape.svg",
