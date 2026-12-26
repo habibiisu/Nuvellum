@@ -17,7 +17,7 @@ const href = route(a);
 const kicker = a.type && a.type !== 'News' ? `${a.section} · ${a.type}` : a.section;
 const style = d ? `--d:${d}ms` : undefined;
 const loading = eager ? 'eager' : 'lazy';
-const focus = imageFocus(a.slug, a.image);
+const focus = imageFocus(a.slug, a.image, a.imageFocus);
 const pic = Boolean(a.image);
 ---
 {variant === 'lead' && (

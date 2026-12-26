@@ -10,10 +10,14 @@ export function imageCredit(slug, image) {
   return c && image && c.path === image ? c : null;
 }
 
-/** CSS object-position for the image's focal point, when one was recorded. */
-export function imageFocus(slug, image) {
+/**
+ * CSS object-position for the image's focal point: the backfill record first, then the story's own
+ * imageFocus frontmatter (acquisition writes it for a portrait, so the crop keeps the subject's head).
+ */
+export function imageFocus(slug, image, frontmatterFocus) {
   const c = imageCredit(slug, image);
-  return c?.focus ? `object-position:${c.focus}` : undefined;
+  const focus = c?.focus || String(frontmatterFocus || '').trim();
+  return focus ? `object-position:${focus}` : undefined;
 }
 
 /** Nuvellum's own editorial illustrations live under public/generated/ai. */

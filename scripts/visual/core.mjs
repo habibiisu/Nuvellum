@@ -81,15 +81,23 @@ export function visualCandidateProblems(candidate) {
   if (!String(candidate.credit || '').trim()) p.push('credit is missing');
   if (!String(candidate.title || '').trim()) p.push('file title is missing');
   const width = Number(candidate.width || 0), height = Number(candidate.height || 0);
-  if (width < 1200) p.push(`image width ${width || 'missing'} is below 1200px`);
-  if (height < 600) p.push(`image height ${height || 'missing'} is below 600px`);
+  // Judged on the edges, not on "width first": a portrait can carry the lead picture, because the layout crops
+  // it to 16:9 from a focus point near the top. Requiring a landscape file threw away most photographs of
+  // people (every Al Pacino file on Commons is taller than it is wide), which is why so many stories ran text-led.
+  const longEdge = Math.max(width, height), shortEdge = Math.min(width, height);
+  if (longEdge < 1200) p.push(`image long edge ${longEdge || 'missing'} is below 1200px`);
+  if (shortEdge < 700) p.push(`image short edge ${shortEdge || 'missing'} is below 700px`);
   if (width && height) {
     const ratio = width / height;
-    if (ratio < 1.1 || ratio > 2.6) p.push(`aspect ratio ${ratio.toFixed(2)} is unsuitable`);
+    if (ratio < 0.6 || ratio > 2.6) p.push(`aspect ratio ${ratio.toFixed(2)} is unsuitable`);
   }
   // Wikimedia serves originals from upload.wikimedia.org and scaled thumbnails from thumb.wikimedia.org.
   if (candidate.provider === 'wikimedia' && !['upload.wikimedia.org', 'thumb.wikimedia.org'].includes(hostname(candidate.url))) p.push('Wikimedia image must use upload.wikimedia.org or thumb.wikimedia.org');
   if (candidate.provider === 'wikimedia' && hostname(candidate.sourcePage) !== 'commons.wikimedia.org') p.push('Wikimedia source must be commons.wikimedia.org');
+  // Only a picture can be a picture: Commons search happily returns PDF page renders and TIFFs, which the browser
+  // and the card renderer cannot show as photographs.
+  const mime = String(candidate.mime || '').toLowerCase();
+  if (mime && !['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(mime)) p.push(`file type ${mime} is not a displayable photograph`);
   if (/\.svg(?:\?|$)/i.test(String(candidate.url || ''))) p.push('remote SVG is not accepted as documentary imagery');
   return p;
 }
@@ -126,6 +134,12 @@ export function editorialVisualScore(candidate, brief = {}) {
   score += semanticVisualScore(candidate, brief);
   if (brief?.mode === 'photo' && /^image\/(jpeg|jpg|png|webp)$/.test(String(candidate?.mime||'').toLowerCase())) score += 8;
   return Math.max(0, Math.min(100, Math.round(score)));
+}
+/** Crop focus for the layout: a portrait keeps its subject's head in frame, a landscape crops from the centre. */
+export function focusFor(candidate) {
+  const width = Number(candidate?.width || 0), height = Number(candidate?.height || 0);
+  if (width && height && height > width * 1.1) return '50% 18%';
+  return '';
 }
 export function rankVisualCandidates(candidates, brief) {
   return [...(candidates||[])].map(candidate => {

@@ -245,9 +245,9 @@ test('quality: a film item misfiled as Gaming or Technology is held', () => {
   no(input({ fields: { title: 'Director discusses a new film adaptation', section: 'Gaming' } }), /implausible section/);
   no(input({ fields: { title: 'Actor discusses new film', section: 'Technology' } }), /implausible section/);
 });
-test('quality: unsupported favourite overclaim and unrelated photo are held', () => {
-  no(input({ fields: { title: 'The director\'s favorite film is released today' } }), /favourite/);
-  no(input({ files: [
+// A licensed picture of the story's subject, captioned so it cannot be read as the scene reported.
+function representativePhoto(fields = {}) {
+  return input({ files: [
     { filename: `src/content/articles/${SLUG}.md`, status: 'added' },
     { filename: `public/uploads/articles/${SLUG}.jpg`, status: 'added' }
   ], fields: {
@@ -256,6 +256,15 @@ test('quality: unsupported favourite overclaim and unrelated photo are held', ()
     imageCaption: 'File photo: a building. Image of a building, not of the events reported.',
     imageCredit: 'Example', imageLicense: 'CC BY 4.0',
     imageLicenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    imageSourcePage: 'https://commons.wikimedia.org/wiki/File:Example.jpg'
-  } }), /unrelated representative photograph/);
+    imageSourcePage: 'https://commons.wikimedia.org/wiki/File:Example.jpg',
+    ...fields
+  } });
+}
+
+test('quality: unsupported favourite overclaim is held; a captioned representative photo publishes', () => {
+  no(input({ fields: { title: 'The director\'s favorite film is released today' } }), /favourite/);
+  // Automated reporting may carry a licensed photograph of the subject when the caption says whose image it is
+  // and that it is not of the events reported. Sensitive stories keep the old rule.
+  ok(representativePhoto());
+  no(representativePhoto({ risk: 'sensitive', verification: 'cleared', reviewedBy: VERIFICATION_REVIEWER }), /unrelated representative photograph/);
 });

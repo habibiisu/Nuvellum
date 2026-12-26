@@ -242,8 +242,12 @@ export function evaluatePublication({ pr, repo, files, article, runs }) {
     if (/\bfavou?rite\b/i.test(title) && !/\bfavou?rite\b/i.test(body)) {
       fail('quality: headline claims a favourite without evidence in the article');
     }
+    // A representative photograph is a licensed picture of the story's subject, captioned so it cannot be read
+    // as the scene reported ("Image of X, not of the events reported"). It is allowed in automated reporting;
+    // a sensitive story keeps the old rule and runs text-led instead.
     if (data.imageProvider === 'wikimedia' && /not of the events? reported/i.test(String(data.imageCaption || ''))) {
-      fail('quality: unrelated representative photograph is not allowed in automated reporting; use text-led');
+      if (String(data.risk || '') === 'sensitive') fail('quality: unrelated representative photograph is not allowed on a sensitive story; use text-led');
+      if (!/^File photo: /i.test(String(data.imageCaption || ''))) fail('quality: representative photograph must be captioned "File photo: …"');
     }
   }
 

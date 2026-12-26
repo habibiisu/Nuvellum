@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/steam-winter-sale-features-deep-discounts-on-prominent-role-playing-games.jpg"
+imageAlt: "Steam China Release Event (featuring Wallpaper Engine)"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Steam China Release Event (featuring Wallpaper Engine). Image of Steam, not of the events reported."
+imageCredit: "Tim Eulitz"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Steam_China_Release_Event.jpg"
 ---
 
 ## Holiday discounts arrive on digital storefronts

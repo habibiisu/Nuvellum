@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/keanu-reeves-officially-returning-for-john-wick-animated-prequel-movie.jpg"
+imageAlt: "At the premiere of 'The Private Lives of Pippa Lee', directed by Rebecca Miller, during the Toronto International Film Festival, 2009"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: At the premiere of 'The Private Lives of Pippa Lee', directed by Rebecca Miller, during the Toronto International Film Festival, 2009. Image of Keanu Reeves, not of the events reported."
+imageCredit: "Josh Jensen from Toronto, Ontario, Canada"
+imageLicense: "CC BY-SA 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Flickr_-_Josh_Jensen_-_Keanu_Reeves.jpg"
 ---
 
 Actor Keanu Reeves will return to the John Wick franchise to voice his character in an upcoming animated prequel film. Although the fourth mainline installment seemingly concluded the protagonist's story, the actor has finalized his agreement to participate in the expanding cinematic universe.

@@ -73,7 +73,12 @@ test('entities: exact names of real subjects only, disambiguated by the story', 
 test('licence, size and host checks are unchanged and now judged on the ORIGINAL file', () => {
   const small = normalizeCommonsPage(file('Small.jpg', { width: 1000, height: 744 }));
   assert.equal(small.width, 1000, 'not the 1600px Commons reports for an unscaled thumbnail');
-  assert.match(visualCandidateProblems(small).join(' '), /width 1000 is below 1200px/);
+  assert.match(visualCandidateProblems(small).join(' '), /long edge 1000 is below 1200px/);
+  // A portrait carries the lead picture now: the layout crops it to 16:9 from a focus point near the top.
+  const portrait = normalizeCommonsPage(file('Portrait.jpg', { width: 1400, height: 2000 }));
+  assert.deepEqual(visualCandidateProblems(portrait), [], 'a tall portrait is accepted');
+  const narrow = normalizeCommonsPage(file('Narrow.jpg', { width: 650, height: 1000 }));
+  assert.match(visualCandidateProblems(narrow).join(' '), /short edge 650/);
   const big = normalizeCommonsPage(file('Big.jpg'));
   assert.deepEqual(visualCandidateProblems(big), [], 'thumbnails on thumb.wikimedia.org are accepted');
   assert.match(visualCandidateProblems({ ...big, url: 'https://example.com/x.jpg' }).join(' '), /upload\.wikimedia\.org or thumb\.wikimedia\.org/);

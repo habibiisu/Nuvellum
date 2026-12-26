@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/amazon-autos-expands-vehicle-marketplace-without-owning-inventory.jpg"
+imageAlt: "Amazon campus in Financial district, Hyderabad"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Amazon campus in Financial district, Hyderabad. Image of Amazon, not of the events reported."
+imageCredit: "iMahesh"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Amazon_campus_in_Financial_district.jpg"
 ---
 
 Amazon has significantly expanded its automotive platform since launching in December 2024. Initially offering only a single brand across 48 cities in the United States, the service now features vehicles from 35 brands across more than 150 cities.

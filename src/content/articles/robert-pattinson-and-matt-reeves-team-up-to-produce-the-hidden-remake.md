@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/robert-pattinson-and-matt-reeves-team-up-to-produce-the-hidden-remake.jpg"
+imageAlt: "Robert Pattinson at Cannes Film Festival 2025 for Die My love"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Robert Pattinson at Cannes Film Festival 2025 for Die My love. Image of Robert Pattinson, not of the events reported."
+imageCredit: "Filmbysib"
+imageLicense: "CC BY 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Robert_Pattinson_at_Cannes_Film_Festival_2025.jpg"
 ---
 
 ## A New Collaboration at New Line

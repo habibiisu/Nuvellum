@@ -8,7 +8,7 @@
 // credit, Commons source page, size, landscape ratio, no remote SVG) and then the editorial rules below.
 // The caption says whose image it is and that it is not of the events reported.
 import { visualCandidateProblems, editorialVisualScore } from './core.mjs';
-import { normalizeCommonsPage } from './wikimedia.mjs';
+import { normalizeCommonsPage, requestData } from './wikimedia.mjs';
 
 const UA = 'NuvellumVisualEngine/1.0 (https://www.nuvellum.news; representative open-licence image discovery)';
 const WD = 'https://www.wikidata.org/w/api.php';
@@ -19,7 +19,7 @@ const COMMONS = 'https://commons.wikimedia.org/w/api.php';
 const KIND = {
   person: ['Q5'],
   institution: ['Q3918', 'Q902104', 'Q875538', 'Q15936437', 'Q23002054', 'Q38723', 'Q615150', 'Q62078547', 'Q3354859', 'Q1371037', 'Q33506', 'Q3152824'],
-  organisation: ['Q43229', 'Q4830453', 'Q783794', 'Q891723', 'Q6881511', 'Q327333', 'Q2659904', 'Q17505024', 'Q1752939', 'Q2178147', 'Q163740', 'Q48204', 'Q15911314', 'Q1664720', 'Q7210356', 'Q210167', 'Q1762059', 'Q1331793', 'Q18388277', 'Q1058914', 'Q15265344', 'Q5621421', 'Q167037', 'Q2085381', 'Q7278', 'Q476028', 'Q847017', 'Q12973014', 'Q1320047'],
+  organisation: ['Q43009164', 'Q1334294', 'Q81989119', 'Q43229', 'Q4830453', 'Q783794', 'Q891723', 'Q6881511', 'Q327333', 'Q2659904', 'Q17505024', 'Q1752939', 'Q2178147', 'Q163740', 'Q48204', 'Q15911314', 'Q1664720', 'Q7210356', 'Q210167', 'Q1762059', 'Q1331793', 'Q18388277', 'Q1058914', 'Q15265344', 'Q5621421', 'Q167037', 'Q2085381', 'Q7278', 'Q476028', 'Q847017', 'Q12973014', 'Q1320047'],
   event: ['Q57305', 'Q11483816', 'Q1656682', 'Q2761147', 'Q464980', 'Q1569406', 'Q15275719', 'Q625994', 'Q132241', 'Q18608583', 'Q27020041'],
   place: ['Q515', 'Q1549591', 'Q486972', 'Q41176', 'Q811979', 'Q2221906', 'Q1370598', 'Q12280', 'Q483110', 'Q24354', 'Q1007870', 'Q16970', 'Q44539', 'Q1248784'],
   // Creative works count only when the item names someone from the story (the right "Icebreaker").
@@ -49,7 +49,8 @@ const terms = (s) => new Set(String(s || '').toLowerCase().replace(/[^a-z0-9\s-]
 
 /** Subject names to try, most central first: tags named in the headline (a surname counts), then the rest. */
 export function subjectCandidates(article) {
-  const title = String(article?.title || '').toLowerCase();
+  const rawTitle = String(article?.title || '');
+  const title = rawTitle.toLowerCase();
   const tags = (Array.isArray(article?.tags) ? article.tags : []).map((t) => String(t).trim()).filter((t) => t && /^[A-Z0-9]/.test(t) && t.length >= 3 && !/^(USA|UK|US|EU|Tech|AI)$/.test(t));
   const pos = (t) => {
     const full = title.indexOf(t.toLowerCase());
@@ -58,13 +59,24 @@ export function subjectCandidates(article) {
     return t.includes(' ') && last.length >= 4 ? title.search(new RegExp(`\\b${last.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`)) : -1;
   };
   const inTitle = tags.filter((t) => pos(t) >= 0).sort((a, b) => pos(a) - pos(b));
-  return [...new Set([...inTitle, ...tags])].slice(0, 5);
+  // Names written in the headline itself ("…Scarface scheduled to leave Netflix"), for stories whose tags are
+  // lowercase or generic. Resolution still requires a real subject item, so a sentence-initial "Classic" costs
+  // one lookup and is dropped.
+  const proper = [];
+  for (const m of rawTitle.matchAll(/\b[A-Z][\w'’:-]{2,}(?:\s+[A-Z][\w'’:-]{2,})*/g)) {
+    const word = m[0].trim();
+    // A sentence-initial capital is not a name: "Sale rugby turnaround…" is not about the town of Sale.
+    if (m.index === 0 && !word.includes(' ')) continue;
+    if (/^(The|A|An|Classic|New|Why|How|What|Who|When|Where|Inside|First|Last|After|Before|Amid|With|From|This|That)$/.test(word)) continue;
+    proper.push(word);
+  }
+  return [...new Set([...inTitle, ...proper, ...tags])].slice(0, 6);
 }
 
+// Wikidata and Commons answer a busy search with an error body; requestData retries it instead of letting the
+// representative pass collapse into "no image".
 async function getJson(url, fetchImpl) {
-  const res = await fetchImpl(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) });
-  if (!res.ok) throw new Error(`${new URL(url).hostname} returned ${res.status}`);
-  return res.json();
+  return requestData(url, fetchImpl);
 }
 const claimIds = (e, p) => (e?.claims?.[p] || []).map((c) => c?.mainsnak?.datavalue?.value).map((v) => (v && typeof v === 'object' ? v.id : v)).filter(Boolean);
 const kindOf = (e) => claimIds(e, 'P31').map((c) => kindOfClass.get(c)).find(Boolean) || null;
@@ -90,13 +102,38 @@ export async function resolveEntity(name, storyText, { fetchImpl = fetch } = {})
     for (const t of terms(desc)) if (story.has(t)) overlap++;
     return { e, rank, label, desc, kind: kindOf(e), exactCase: label === name || aliases.includes(name), overlap };
   }).filter((x) => x && x.kind);
+  // A work (a series, film, album, game) is the story's subject when the label names it exactly and the medium in
+  // its description is the one the story is about. Requiring "by <author>" alone rejected every television series
+  // and film, which is most of the entertainment desk.
+  const MEDIUM = [
+    [/\b(television series|tv series|streaming series|miniseries|web series|television|tv)\b/, 'tv'],
+    [/\b(film|feature film|movie|documentary|cinema)\b/, 'film'],
+    [/\b(video game|game)\b/, 'game'],
+    [/\b(album|soundtrack)\b/, 'album'],
+    [/\b(novel|novels|book|books)\b/, 'book'],
+    [/\b(song|single)\b/, 'song']
+  ];
+  const media = (t) => {
+    const text = String(t).toLowerCase();
+    const out = new Set();
+    for (const [re, kind] of MEDIUM) if (re.test(text)) out.add(kind);
+    return out;
+  };
+  const storyMedia = media(storyText);
+  const mediumMatches = (x) => [...media(x.desc)].filter((m) => storyMedia.has(m)).length;
   const eligible = items.filter((x) => {
-    if (x.kind === 'work') return /\bby ([A-Z][\w'’.-]+(?: [A-Z][\w'’.-]+)*)/.test(x.desc) && storyLower.includes(/\bby ([A-Z][\w'’.-]+(?: [A-Z][\w'’.-]+)*)/.exec(x.desc)[1].toLowerCase());
+    if (x.kind === 'work') {
+      // A title that names its author ("Icebreaker by Viktor Suvorov") is only the subject when the story names
+      // that author too; the medium rule is for works described by what they are (a 2026 film, a TV series).
+      const by = /\bby ([A-Z][\w'’.-]+(?: [A-Z][\w'’.-]+)*)/.exec(x.desc);
+      if (by) return storyLower.includes(by[1].toLowerCase());
+      return x.exactCase && mediumMatches(x) > 0;
+    }
     if (x.overlap > 0) return true;
     if (x.kind === 'person') return items.filter((y) => y.kind === 'person').length === 1;
     return x.exactCase && items.filter((y) => y.kind !== 'work').length === 1;
   });
-  eligible.sort((a, b) => (b.overlap - a.overlap) || (b.exactCase - a.exactCase) || (a.rank - b.rank));
+  eligible.sort((a, b) => (b.overlap - a.overlap) || (mediumMatches(b) - mediumMatches(a)) || (b.exactCase - a.exactCase) || (a.rank - b.rank));
   const best = eligible[0];
   if (!best) return null;
   const e = best.e;
@@ -125,19 +162,31 @@ export async function entityImages(entity, { fetchImpl = fetch } = {}) {
 }
 
 /** The file is visibly about the entity: canonical, or the name in the file title. */
+const BINOMIAL_RE = /\(\s*[A-Z][a-z]{3,}\s+[a-z]{3,}\s*\)/; // "(Amazona aestiva)" — a species, never the subject
 export function aboutEntity(candidate, entity) {
   if (candidate.via === 'canonical') return true;
-  const title = String(candidate.title || '').toLowerCase();
+  const raw = String(candidate.title || '');
+  // A lowercase "amazon" in a bird's name is not the company: the subject has to appear as a name, capitalised,
+  // and the file must not be a species entry.
+  if (BINOMIAL_RE.test(raw)) return false;
   const names = [entity.label, entity.name, ...(entity.aliases || []), entity.kind === 'person' ? String(entity.label).split(' ').pop() : ''].filter((n) => n && n.length >= 3);
-  return names.some((n) => title.includes(n.toLowerCase()));
+  return names.some((n) => {
+    const re = new RegExp(`(?:^|[^\\p{L}])${String(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:[^\\p{L}]|$)`, 'u');
+    const m = re.exec(raw);
+    return Boolean(m) && /\p{Lu}/u.test(m[0].replace(/[^\p{L}]/gu, '').charAt(0));
+  });
 }
 
 /** Editorial rules on top of the unchanged technical/licence checks; returns a reason when rejected. */
+// A plaque, a filming-location marker, a staircase or a book cover is a picture of something *about* the
+// subject, not a picture of it. Those read as "the site does not know what it is looking at".
+const NOT_THE_SUBJECT_RE = /\b(plaque|marker|historical marker|staircase|steps|filming location|tour|walk of fame|book cover|cover of|portada|cubierta|edici[oó]n|edition of|poster for the)\b/i;
 export function representativeProblem(c, entity, { legal = false } = {}) {
   const tech = visualCandidateProblems(c);
   if (tech.length) return tech[0];
   if (!aboutEntity(c, entity)) return 'does not name the subject';
   const text = `${c.title} ${c.description}`;
+  if (NOT_THE_SUBJECT_RE.test(text)) return 'shows something about the subject, not the subject';
   if (RESTRAINT_RE.test(text)) return 'sensational or conflict imagery';
   if (entity.kind === 'person' && c.via !== 'canonical' && OTHER_PEOPLE_RE.test(String(c.title))) return 'shows other people or an occasion';
   if (entity.kind === 'person' && OCCASION_RE.test(String(c.title))) return 'a specific occasion (visit, speech, ceremony)';
@@ -149,7 +198,7 @@ export function representativeProblem(c, entity, { legal = false } = {}) {
   return null;
 }
 
-export function selectRepresentative(candidates, entity, { minScore = 64, legal = false } = {}) {
+export function selectRepresentative(candidates, entity, { minScore = 70, legal = false } = {}) {
   const ranked = [];
   for (const c of candidates) {
     if (representativeProblem(c, entity, { legal })) continue;
@@ -173,6 +222,9 @@ export function selectRepresentative(candidates, entity, { minScore = 64, legal 
     if (entity.kind === 'person' && /^[\p{L} .'’-]+(?:\s*\(\d+\))?(?:\s+\d{1,4})?\.(jpe?g|png|webp)$/iu.test(String(c.title))) score += 6; // plain named portrait
     if (entity.kind !== 'person' && / and [A-Z]/.test(String(c.title))) score -= 12; // shared with another subject
     if (String(c.title).length > 70) score -= 8; // a specific scene rather than the subject
+    // A picture of a picture, or of a plaque about the subject, is not the subject.
+    if (/\b(graffiti|mural|street art|cosplay|statue|figurine|toy|replica|drawing|sketch|painting)\b/i.test(`${c.title} ${c.description}`)) score -= 14;
+    if (/\b(plaque|memorial|historical marker|marker|signboard|inscription)\b/i.test(`${c.title} ${c.description}`)) score -= 20;
     if (entity.kind === 'person' && /\b(portrait|official)\b/i.test(c.title)) score += 6;
     ranked.push({ ...c, representativeScore: score });
   }

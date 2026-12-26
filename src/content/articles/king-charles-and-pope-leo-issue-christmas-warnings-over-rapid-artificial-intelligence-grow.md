@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/king-charles-and-pope-leo-issue-christmas-warnings-over-rapid-artificial-intelligence-grow.jpg"
+imageAlt: "Official portrait of Charles, Prince of Wales in New Zealand, 2019"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Official portrait of Charles, Prince of Wales in New Zealand, 2019. Image of Charles III, not of the events reported."
+imageCredit: "Mark Tantrum"
+imageLicense: "CC BY 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Prince_Charles_in_Aotearoa.jpg"
+imageFocus: "50% 18%"
 ---
 
 During their respective Christmas addresses, King Charles III and Pope Leo XIV cautioned that the rapid expansion of artificial intelligence and technology must not diminish humanity. Their remarks followed a series of high-level meetings earlier in the year involving major technology executives and religious figures regarding the future and regulation of artificial intelligence.
