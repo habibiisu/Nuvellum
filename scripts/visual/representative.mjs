@@ -198,12 +198,14 @@ export function representativeProblem(c, entity, { legal = false } = {}) {
   return null;
 }
 
-export function selectRepresentative(candidates, entity, { minScore = 70, legal = false } = {}) {
+export function selectRepresentative(candidates, entity, { minScore = 70, legal = false, storyYear = 0 } = {}) {
   const ranked = [];
   for (const c of candidates) {
     if (representativeProblem(c, entity, { legal })) continue;
     let score = editorialVisualScore(c, { mode: 'photo', title: `${entity.label} ${entity.description}`, entities: [entity.label] });
-    if (c.via === 'canonical') score += 12;
+    // The item's own image is the portrait its encyclopaedia entry leads with; for a person that is the one
+    // picture a reader is meant to recognise, so it outranks an incidental shot of the same face.
+    if (c.via === 'canonical') score += entity.kind === 'person' ? 18 : 12;
     if (c.via === 'depicts') score += 8;
     if (entity.kind !== 'person' && VENUE_HINT_RE.test(c.title)) score += 10;
     if (entity.kind === 'event' && /\b(sign|signage|banners?)\b/i.test(c.title)) score += 6; // official event branding first
@@ -214,7 +216,13 @@ export function selectRepresentative(candidates, entity, { minScore = 70, legal 
     // People change: a recent photograph represents them better than a decade-old one.
     if (entity.kind === 'person') {
       const years = `${c.title} ${c.description}`.match(/\b(19[5-9]\d|20[0-4]\d)\b/g);
-      if (years) score += Math.max(0, Math.min(6, Math.round((Math.max(...years.map(Number)) - 2012) / 2)));
+      if (years) {
+        const newest = Math.max(...years.map(Number));
+        score += Math.max(0, Math.min(6, Math.round((newest - 2012) / 2)));
+        // An old picture is an archive snapshot, not a picture of the person now: a 2007 convention photo must
+        // not represent someone in 2026 just because it happens to be a clean landscape crop.
+        if (storyYear && newest < storyYear - 6) score -= Math.min(14, Math.round((storyYear - newest - 6) * 1.5));
+      }
     }
     // An institution is better shown by its campus or grounds than by one utility building.
     if ((entity.kind === 'institution' || entity.kind === 'place') && /\b(campus|aerial|quad|panorama|skyline|hall|library|tower)\b/i.test(String(c.title))) score += 6;
@@ -255,7 +263,7 @@ export async function findRepresentative(article, { fetchImpl = fetch, bodyText 
     if (legal && entity.kind === 'person') { tried.push({ name, entity: `${entity.id} ${entity.label}`, skipped: 'legal story: no person imagery' }); continue; }
     let candidates = [];
     try { candidates = await entityImages(entity, { fetchImpl }); } catch (e) { tried.push({ name, error: e.message }); continue; }
-    const pick = selectRepresentative(candidates, entity, { legal });
+    const pick = selectRepresentative(candidates, entity, { legal, storyYear: Number(String(article.publishedAt || article.date || '').slice(0, 4)) || 0 });
     tried.push({ name, entity: `${entity.id} ${entity.label} (${entity.kind})`, candidates: candidates.length, top: pick.ranked.slice(0, 3).map((c) => `${c.title} [${c.via}] ${c.representativeScore}`) });
     if (pick.best) return { outcome: 'selected', candidate: pick.best, entity, fallbackType: FALLBACK_TYPE[entity.kind], tried };
   }

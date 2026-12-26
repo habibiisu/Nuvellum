@@ -5,6 +5,11 @@ const AUTOMATION_SVG_RE = /^\/generated\/ai\/.+\.svg$/i;
 // Nuvellum house section plates are the fallback, not a real visual: acquisition should still try to replace them.
 const HOUSE_VISUAL_RE = /^\/uploads\/house\/[a-z-]+\.svg$/i;
 
+// A representative photograph is captioned so it cannot be read as the scene reported: "File photo: <what it
+// shows>. Image of <subject>, not of the events reported." The same pattern decides whether the layout shows the
+// image (src/lib/story-image.js) and whether acquisition may keep it.
+export const LABELLED_REPRESENTATIVE_RE = /^File photo: .+?\.\s*Image of .+?, not of the events reported\.?\s*$/i;
+
 export const ALLOWED_LICENSES = Object.freeze([
   'public domain','cc0',
   'cc by 4.0','cc by 3.0','cc by 2.0',
@@ -120,9 +125,11 @@ export function editorialVisualScore(candidate, brief = {}) {
   const text = [candidate?.title,candidate?.description,brief?.title,...(brief?.entities || [])].filter(Boolean).join(' ');
   let score = 50;
   const width=Number(candidate?.width||0), height=Number(candidate?.height||0), ratio=width&&height?width/height:0;
+  // A portrait is not a worse lead picture: the layout crops it to 16:9 around a face focus point (#875, #876).
+  // Penalising every portrait pushed a story's subject photograph below an unrelated landscape snapshot.
   if (ratio >= 1.35 && ratio <= 2.05) score += 12;
   else if (ratio >= 1.15 && ratio <= 2.35) score += 5;
-  else if (ratio) score -= 8;
+  else if (ratio && ratio < 0.7) score -= 8;
   if (width >= 1800) score += 8; else if (width >= 1400) score += 4;
   if (PREMIUM_HINT_RE.test(text)) score += 12;
   if (GENERIC_STOCK_RE.test(text)) score -= 22;
