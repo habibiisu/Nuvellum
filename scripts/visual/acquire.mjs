@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node
 import { basename, dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from '../lib/editorial.mjs';
-import { buildVisualBrief, chooseVisualMode, selectBestVisual, focusFor } from './core.mjs';
+import { buildVisualBrief, chooseVisualMode, selectBestVisual, focusFor, LABELLED_REPRESENTATIVE_RE } from './core.mjs';
 import { searchWikimedia } from './wikimedia.mjs';
 import { findRepresentative, representativeCaption } from './representative.mjs';
 import { preflightArticle } from '../lib/editorial-preflight.mjs';
@@ -77,7 +77,13 @@ export async function acquireForArticle(path,{doApply=false,search=searchWikimed
   const src=preflightArticle(original);if(doApply&&src!==original)writeFileSync(abs,src);
   const data=parseFrontmatter(src)||{};
   const slug=basename(path).replace(/\.md$/,'');data.slug=slug;
-  if(/not of the events? reported/i.test(String(data.imageCaption||''))){
+  if(/not of the events? reported/i.test(String(data.imageCaption||''))&&!LABELLED_REPRESENTATIVE_RE.test(String(data.imageCaption||''))){
+    // Only an UNLABELLED archive photo is removed here. A labelled representative photograph ("File photo: …
+    // Image of X, not of the events reported.") is the sanctioned fallback that representative.mjs installs and
+    // the publish gate allows, and it has to survive a second pass: this branch used to strip it too, and since
+    // the workflow's own commit re-triggers the pass, run two deleted the picture run one had just installed
+    // (story #883, 2026-12-26 — published with no picture).
+
     if(doApply){writeFileSync(abs,removeVisualMetadata(src));const image=String(data.image||'');const photo=join(root,'public',image);if(existsSync(photo)&&['jpg','jpeg','png','webp'].some(ext=>image===`/uploads/articles/${slug}.${ext}`))rmSync(photo);}
     return{outcome:'text-led',slug,fallbackType:'text-led'};
   }

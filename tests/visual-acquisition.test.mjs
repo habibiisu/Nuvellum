@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chooseVisualMode, hasRealVisual, licenseAllowed, selectBestVisual, visualCandidateProblems } from '../scripts/visual/core.mjs';
+import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { normalizeCommonsPage } from '../scripts/visual/wikimedia.mjs';
-import { applyVisualMetadata, cleanDescription, removeVisualMetadata } from '../scripts/visual/acquire.mjs';
+import { acquireForArticle, applyVisualMetadata, cleanDescription, removeVisualMetadata } from '../scripts/visual/acquire.mjs';
 
 test('only open Commons-friendly licences are accepted',()=>{
   assert.equal(licenseAllowed('CC BY-SA 4.0'),true);
@@ -53,4 +54,60 @@ test('text-led cleanup removes all visual frontmatter but preserves article body
   assert.ok(!/^image(?:Alt|Kind|Provider)?:/m.test(out));
   assert.match(out,/status: "published"/);
   assert.match(out,/Body remains here\./);
+});
+
+const REP_CAPTION = 'File photo: Brandon Sanderson at CONduit 17 in Salt Lake City, Utah. Image of Brandon Sanderson, not of the events reported.';
+function tempArticle(name, extra) {
+  const disk = new URL(`./.tmp-${name}.md`, import.meta.url);
+  writeFileSync(disk, `---
+title: "Readers rank top-rated books by fantasy author Brandon Sanderson"
+dek: "A roundup of fan ratings on Goodreads."
+section: "Gaming"
+type: "News"
+date: "2026-12-26"
+publishedAt: "2026-12-26T10:30:20Z"
+status: "published"
+tags: ["books","fantasy","publishing"]
+countries: []
+risk: "low"
+${extra}---
+
+Body remains here.
+`);
+  return { path: `tests/.tmp-${name}.md`, disk };
+}
+
+test('a labelled representative photograph survives a second acquisition pass', async (t) => {
+  // The workflow's own visual commit re-triggers the pass, so a picture has to be idempotent. Run two used to
+  // delete the labelled representative photo run one had installed, and #883 published text-led because of it.
+  const { path, disk } = tempArticle('labelled-rep', `image: "/uploads/articles/.tmp-labelled-rep.png"
+imageAlt: "Brandon Sanderson at CONduit 17 in Salt Lake City, Utah"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: ${JSON.stringify(REP_CAPTION)}
+imageCredit: "Nihonjoe"
+imageLicense: "CC BY 3.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Brandon_Sanderson_at_CONduit_2007.png"
+`);
+  t.after(() => rmSync(disk, { force: true }));
+  const r = await acquireForArticle(path, { doApply: true, search: async () => { throw new Error('must not search'); }, representative: async () => { throw new Error('must not search'); } });
+  assert.equal(r.outcome, 'already-acquired');
+  const after = readFileSync(disk, 'utf8');
+  assert.match(after, /image: "\/uploads\/articles\/\.tmp-labelled-rep\.png"/, 'the representative picture is kept');
+  assert.match(after, /imageCaption: "File photo: Brandon Sanderson/, 'its caption is kept');
+});
+
+test('an unlabelled archive photo is still cleared to a text-led layout', async (t) => {
+  const { path, disk } = tempArticle('archive-photo', `image: "/uploads/articles/.tmp-archive-photo.jpg"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "A 2010 awards ceremony, not of the events reported"
+`);
+  t.after(() => rmSync(disk, { force: true }));
+  const r = await acquireForArticle(path, { doApply: true, search: async () => { throw new Error('must not search'); }, representative: async () => { throw new Error('must not search'); } });
+  assert.equal(r.outcome, 'text-led');
+  const after = readFileSync(disk, 'utf8');
+  assert.ok(!/^image(?:Alt|Provider|Kind|Caption|Credit|License|LicenseUrl|SourcePage)?:/m.test(after), 'visual frontmatter is removed');
+  assert.match(after, /Body remains here\./);
 });

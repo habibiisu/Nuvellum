@@ -125,6 +125,17 @@ test('organisations and events: photographs of the subject before logos, never a
   assert.match(representativeProblem(norm(file('Some Unrelated Stadium.jpg')), cinemacon), /does not name the subject/, 'no generic imagery');
 });
 
+test('a person gets their portrait, not an older landscape snapshot of the same face', () => {
+  const sanderson = { id: 'Q457608', label: 'Brandon Sanderson', name: 'Brandon Sanderson', kind: 'person', description: 'American fantasy writer (born 1975)' };
+  // #883: the clean landscape crop from a 2007 convention outranked the item's own portrait, because every
+  // portrait was penalised for being tall and nothing marked an old photograph as old.
+  const snapshot = { ...norm(file('Brandon Sanderson at CONduit 2007.png', { width: 1800, height: 1260, desc: 'Brandon Sanderson at CONduit 17 in Salt Lake City, Utah.' })), via: 'depicts' };
+  const portrait = { ...norm(file('Brandon Sanderson by Gage Skidmore.jpg', { width: 3348, height: 4159, desc: 'Brandon Sanderson speaking at an event in Salt Lake City, Utah' })), via: 'canonical' };
+  const recent = { ...norm(file('Brandon Sanderson at MCM Comic Con London 22 May 2026 01.jpg', { width: 3000, height: 4000, desc: 'Brandon Sanderson at MCM Comic Con London 22 May 2026' })), via: 'depicts' };
+  const pick = selectRepresentative([snapshot, portrait, recent], sanderson, { storyYear: 2026 });
+  assert.equal(pick.best.title, 'Brandon Sanderson by Gage Skidmore.jpg');
+});
+
 test('captions say whose image it is and that it is not of the events reported', () => {
   const c = representativeCaption('Official portrait at the White House.', { label: 'Donald Trump' });
   assert.equal(c, 'File photo: Official portrait at the White House. Image of Donald Trump, not of the events reported.');

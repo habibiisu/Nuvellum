@@ -55,6 +55,14 @@ jobs:
             echo "path=" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # This pass commits its own work ("visual: ..."), and that push re-triggers this workflow. A second
+          # pass must not re-decide the same story: on 2026-12-26 the second run deleted the picture the first
+          # had just installed and #883 published text-led. A visual commit is final for the branch.
+          if git log -1 --format=%s | grep -q '^visual: '; then
+            echo "Visual pass already committed on this branch: nothing more to acquire."
+            echo "path=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git fetch origin main --depth=1
           mapfile -t files < <(git diff --name-only --diff-filter=A origin/main...HEAD | grep -E '^src/content/articles/[a-z0-9-]+\.md$' || true)
           if [ "${#files[@]}" -eq 0 ]; then
