@@ -1,0 +1,82 @@
+{
+  "slug": "marvel-announces-fresh-start-for-the-hulk-with-a-new-2027-series",
+  "url": "https://www.nuvellum.news/article/marvel-announces-fresh-start-for-the-hulk-with-a-new-2027-series",
+  "title": "Marvel announces fresh start for the Hulk with a new 2027 series",
+  "risk": "low",
+  "firstSeenAt": "2026-12-26T20:34:43.026Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T20:34:43.026Z",
+      "remoteId": "264",
+      "remoteUrl": "https://t.me/nuvellum/264",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T20:34:43.026Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T20:34:43.026Z",
+      "remoteId": "6b3024e63b7750b7ea265d4f",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-26T20:34:43.026Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T20:34:43.026Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T20:34:43.026Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T20:34:43.026Z",
+      "remoteId": "18139213871499050",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T20:34:43.026Z"
+    },
+    "threads": {
+      "containerId": "17961465657321818",
+      "containerCreatedAt": "2026-12-26T20:35:07.215Z",
+      "kind": "card",
+      "updatedAt": "2026-12-26T20:34:43.026Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T20:34:43.026Z",
+      "remoteId": "17969781390246562",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T20:34:43.026Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T20:34:43.026Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-26T20:34:43.026Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
