@@ -1,0 +1,130 @@
+{
+  "version": 2,
+  "slug": "bears-clinch-play-off-berth-as-bills-close-in-on-afc-top-seed",
+  "url": "https://nuvellum.vercel.app/article/bears-clinch-play-off-berth-as-bills-close-in-on-afc-top-seed",
+  "title": "Bears clinch play-off berth as Bills close in on AFC top seed",
+  "section": "Sports",
+  "variant": "standard",
+  "media": {
+    "mode": "photo",
+    "label": "FILE PHOTO",
+    "credit": "Photo: Ank kumar / CC BY-SA 4.0",
+    "usedBy": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  },
+  "quote": {
+    "skipped": "disabled"
+  },
+  "assets": [
+    {
+      "format": "square",
+      "width": 1080,
+      "height": 1080,
+      "variant": "standard",
+      "image": "photo",
+      "headline": {
+        "size": 64,
+        "lines": 2,
+        "layout": "normal",
+        "clipped": false
+      },
+      "imageHeight": 497,
+      "path": "engines/out/social-cards/bears-clinch-play-off-berth-as-bills-close-in-on-afc-top-seed/square.svg",
+      "use": "feed (X, Facebook, LinkedIn, Threads, Telegram)",
+      "safeZone": {
+        "x": 72,
+        "y": 36,
+        "width": 936,
+        "height": 1008
+      }
+    },
+    {
+      "format": "landscape",
+      "width": 1200,
+      "height": 630,
+      "variant": "standard",
+      "image": "photo",
+      "headline": {
+        "size": 52,
+        "lines": 3,
+        "layout": "normal",
+        "clipped": false
+      },
+      "path": "engines/out/social-cards/bears-clinch-play-off-berth-as-bills-close-in-on-afc-top-seed/landscape.svg",
+      "use": "link card / og:image, Telegram, X summary_large_image",
+      "safeZone": {
+        "x": 60,
+        "y": 30,
+        "width": 1080,
+        "height": 570
+      }
+    },
+    {
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "variant": "standard",
+      "image": "photo",
+      "dek": {
+        "size": 30,
+        "lines": 2,
+        "layout": "normal",
+        "clipped": false
+      },
+      "headline": {
+        "size": 70,
+        "lines": 3,
+        "layout": "normal",
+        "clipped": false
+      },
+      "imageHeight": 648,
+      "path": "engines/out/social-cards/bears-clinch-play-off-berth-as-bills-close-in-on-afc-top-seed/portrait.svg",
+      "use": "Instagram / Facebook feed",
+      "safeZone": {
+        "x": 72,
+        "y": 36,
+        "width": 936,
+        "height": 1278
+      }
+    },
+    {
+      "format": "story",
+      "width": 1080,
+      "height": 1920,
+      "variant": "standard",
+      "image": "photo",
+      "dek": {
+        "size": 38,
+        "lines": 2,
+        "layout": "normal",
+        "clipped": true
+      },
+      "headline": {
+        "size": 86,
+        "lines": 3,
+        "layout": "normal",
+        "clipped": false
+      },
+      "imageHeight": 567,
+      "path": "engines/out/social-cards/bears-clinch-play-off-berth-as-bills-close-in-on-afc-top-seed/story.svg",
+      "use": "Instagram/Facebook Story, Reel/Short cover, TikTok cover",
+      "safeZone": {
+        "x": 80,
+        "y": 250,
+        "width": 920,
+        "height": 1350
+      }
+    }
+  ],
+  "clipped": false,
+  "sourceMode": "photo",
+  "square": "engines/out/social-cards/bears-clinch-play-off-berth-as-bills-close-in-on-afc-top-seed/square.svg",
+  "portrait": "engines/out/social-cards/bears-clinch-play-off-berth-as-bills-close-in-on-afc-top-seed/portrait.svg",
+  "landscape": "engines/out/social-cards/bears-clinch-play-off-berth-as-bills-close-in-on-afc-top-seed/landscape.svg",
+  "story": "engines/out/social-cards/bears-clinch-play-off-berth-as-bills-close-in-on-afc-top-seed/story.svg",
+  "rasterNeededForLivePosting": true
+}
