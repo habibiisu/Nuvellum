@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-26"
 publishedAt: "2026-12-26T10:30:15Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "review"
 tags: ["Ebola", "health", "disease", "Democratic Republic of the Congo"]
 regions: ["sub-saharan-africa"]
