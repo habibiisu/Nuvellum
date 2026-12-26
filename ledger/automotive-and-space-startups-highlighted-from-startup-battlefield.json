@@ -1,0 +1,82 @@
+{
+  "slug": "automotive-and-space-startups-highlighted-from-startup-battlefield",
+  "url": "https://www.nuvellum.news/article/automotive-and-space-startups-highlighted-from-startup-battlefield",
+  "title": "Automotive and space startups highlighted from startup battlefield",
+  "risk": "low",
+  "firstSeenAt": "2026-12-26T16:40:49.618Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T16:40:49.618Z",
+      "remoteId": "262",
+      "remoteUrl": "https://t.me/nuvellum/262",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T16:40:49.618Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T16:40:49.618Z",
+      "remoteId": "6b2fee1508ffecf39e89ce81",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-26T16:40:49.618Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T16:40:49.618Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T16:40:49.618Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T16:40:49.618Z",
+      "remoteId": "17981510555939714",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T16:40:49.618Z"
+    },
+    "threads": {
+      "containerId": "17961445536321818",
+      "containerCreatedAt": "2026-12-26T16:41:15.504Z",
+      "kind": "card",
+      "updatedAt": "2026-12-26T16:40:49.618Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T16:40:49.618Z",
+      "remoteId": "18020054777974261",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T16:40:49.618Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T16:40:49.618Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-26T16:40:49.618Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
