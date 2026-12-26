@@ -1,12 +1,12 @@
 ---
 title: "Nicolas Cage crime thriller finds new life on Netflix streaming charts"
 dek: "The 2023 action film The Retirement Plan has climbed onto the Netflix charts after earning only $1.6 million during its initial box office run."
-section: "Gaming"
+section: "Film & TV"
 type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-26"
 publishedAt: "2026-12-26T23:56:41Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Nicolas Cage", "Netflix", "The Retirement Plan", "streaming"]
 regions: ["north-america"]
@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/nicolas-cage-crime-thriller-finds-new-life-on-netflix-streaming-charts.jpg"
+imageAlt: "Nicolas Cage at TIFF 2022 (52393471243)"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Nicolas Cage at TIFF 2022 (52393471243). Image of Nicolas Cage, not of the events reported."
+imageCredit: "Peter Kudlacz"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Nicolas_Cage_at_TIFF_2022_(52393471243).jpg"
 ---
 
 ## A slow start at the box office
