@@ -71,6 +71,18 @@ test('workflows alert on two consecutive failures, not one; a failed build on ma
   assert.deepEqual(build.alerts.map((a) => a.key), ['workflow:Build Nuvellum']);
 });
 
+test('the gate is watched on every branch, while the build alert stays a main-branch rule', () => {
+  const gate = (c, h) => run('Auto-publish verified editorial stories', c, h);
+  const onBranch = evaluateAlerts({ ...quiet, runs: [], anyRuns: [gate('failure', 1), gate('failure', 2)] });
+  assert.deepEqual(onBranch.alerts.map((a) => a.key), ['workflow:Auto-publish verified editorial stories'],
+    'the gate publishes from the incoming branch, so its failures never reach the main-branch list');
+  const fallback = evaluateAlerts({ ...quiet, runs: [gate('failure', 1), gate('failure', 2)] });
+  assert.deepEqual(fallback.alerts.map((a) => a.key), ['workflow:Auto-publish verified editorial stories'],
+    'without anyRuns the main-branch list is still used');
+  const prBuild = evaluateAlerts({ ...quiet, runs: [run('Build Nuvellum', 'success')], anyRuns: [run('Build Nuvellum', 'failure', 1)] });
+  assert.deepEqual(prBuild.alerts.map((a) => a.key), [], 'a failed PR build is not "Build failing on main"');
+});
+
 test('stuck newsroom PRs and a silent newsroom alert only while autopublish is on', () => {
   const pr = (n, hoursAgo, labels = []) => ({ number: n, title: `Story ${n}`, head: { ref: `incoming/s-${n}` }, created_at: iso(hoursAgo), labels });
   const s = { ...quiet, pulls: [pr(1, STUCK_PR_HOURS + 1), pr(2, 1), pr(3, 30, [{ name: 'hold' }])] };

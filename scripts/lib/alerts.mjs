@@ -27,6 +27,9 @@ const AUTH_RE = /HTTP 40[13]\b|unauthori[sz]ed|invalid[_ ]?token|expired|OAuthEx
  * @param {number} s.now
  * @param {boolean} s.autopublish
  * @param {Array|null} s.runs          workflow runs on main, newest first ({name, status, conclusion, html_url, created_at}); null = unavailable
+ * @param {Array|null} [s.anyRuns]      the same shape across every branch; the publication gate runs on the
+ *                                      incoming branch it publishes, so its failures never appear in s.runs.
+ *                                      Defaults to s.runs when absent.
  * @param {Array|null} s.pulls         open PRs; null = unavailable
  * @param {string} [s.lastAutoMergeAt] merged_at of the newest automatically published incoming PR
  * @param {string|null} s.latestAutomatedAt  publishedAt of the newest automated story on main
@@ -46,8 +49,9 @@ export function evaluateAlerts(s) {
 
   if (s.runs === null) unknown.push('workflow:');
   else {
+    const watched = s.anyRuns || s.runs;
     for (const name of WATCHED_WORKFLOWS) {
-      const done = s.runs.filter((r) => r.name === name && r.status === 'completed' && !['cancelled', 'skipped'].includes(r.conclusion));
+      const done = watched.filter((r) => r.name === name && r.status === 'completed' && !['cancelled', 'skipped'].includes(r.conclusion));
       if (done.length >= 2 && done[0].conclusion === 'failure' && done[1].conclusion === 'failure') {
         add(`workflow:${name}`, `"${name}" keeps failing`, `The last two runs of **${name}** failed. Latest: ${done[0].html_url}`);
       }
