@@ -160,9 +160,13 @@ for (const [i, pr] of candidates.entries()) {
   // workflow_run that fires when the last one finishes, or the next 20-minute sweep, sees them green.
   // Gated on !dryRun because only a real run can label: a dry run keeps reporting the pending check as a
   // hold, which is what a diagnostic should show.
-  const onlyChecksPending = result.reasons.length > 0
-    && result.reasons.every(reason => /^required check "[^"]+" (?:has not run|is (?:queued|in_progress|waiting|pending|requested))$/.test(reason));
-  if (!result.publish && !dryRun && onlyChecksPending) {
+  // A check that has not finished, or one that finished badly, is a CI matter, not an editorial one. CI is
+  // re-run; a "needs-human" label is permanent, and turning a transient failure into one is how the site went
+  // quiet on 26 Dec 2026 (a GitHub API rate limit failed CodeQL, the story was labelled for a person who does
+  // not exist, and it would never have published again). Wait and let the next check run or the sweep re-judge it.
+  const checksNotGreen = result.reasons.length > 0
+    && result.reasons.every(reason => /^required check "[^"]+" (?:has not run|is (?:queued|in_progress|waiting|pending|requested)|concluded (?:failure|cancelled|timed_out|action_required|stale))$/.test(reason));
+  if (!result.publish && !dryRun && checksNotGreen) {
     console.log(`WAIT  ${label}\n      - ${result.reasons.join('\n      - ')}`);
     summary.push(`| #${pr.number} | waiting on checks | ${result.reasons.join('<br>')} |`);
     continue;
@@ -170,8 +174,10 @@ for (const [i, pr] of candidates.entries()) {
   if (!result.publish) {
     // Explicit editorial/safety blocks need a person, not repeated automatic
     // retries. Mark them so observability excludes them from the stuck queue.
+    // Only editorial and safety blocks deserve a person. A failed check never lands here (see checksNotGreen
+    // above): it waits for the check to be re-run instead of becoming a hold nobody will clear.
     const humanReviewRequired = result.reasons.some(reason =>
-      /legal-risk hold|parked for human review|sensitive story verification|reviewedBy is not|status is "review"|editorialReview is|human-led formats|reclassification required|required check .* (?:concluded failure|has not run)/i.test(reason)
+      /legal-risk hold|parked for human review|sensitive story verification|reviewedBy is not|status is "review"|editorialReview is|human-led formats|reclassification required/i.test(reason)
     );
     if (!dryRun && humanReviewRequired && !(pr.labels || []).some(l => HOLD_LABELS.has(String(l.name || l).toLowerCase()))) {
       try {

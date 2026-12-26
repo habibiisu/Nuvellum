@@ -213,7 +213,7 @@ test('auto-publish: a time-sensitive candidate waiting over 6h is closed as stal
   } finally { server.close(); }
 });
 
-test('auto-publish: failed required CI is held and labelled for human repair, never merged', async () => {
+test('auto-publish: failed required CI waits for a re-run instead of becoming a permanent human hold', async () => {
   const state = scenario();
   state.runs['sha-low'] = state.runs['sha-low'].map(run =>
     run.name === 'Security checks' ? { ...run, conclusion: 'failure' } : run
@@ -223,10 +223,12 @@ test('auto-publish: failed required CI is held and labelled for human repair, ne
     const r = await run('auto-publish.mjs', { GITHUB_API_URL: url, NUVELLUM_AUTOPUBLISH: 'on' });
     assert.equal(r.code, 0, r.out);
     assert.ok(!state.merged.some(m => m.number === 1), 'a failed CI story must never merge');
-    assert.ok(state.labels.some(x => x.number === 1 && x.labels.includes('needs-human')),
-      'failed CI is explicitly held for human repair');
+    // A "needs-human" label is permanent and there is no human: a transient CI failure (a rate-limited API, a
+    // flaky runner) must not convert a publishable story into one that can never publish.
+    assert.ok(!(state.labels || []).some(x => x.number === 1 && x.labels.includes('needs-human')),
+      'a failed check is retried, not parked for a person');
     assert.deepEqual(state.merged.map(m => m.number), [2], 'the verified sensitive story takes the slot');
-    assert.match(r.out, /FLAGGED PR #1 .* for human review or CI repair/);
+    assert.match(r.out, /WAIT {2}PR #1[\s\S]*concluded failure/);
   } finally { server.close(); }
 });
 

@@ -49,7 +49,9 @@ test('auto-publish flags articles requiring human judgement instead of calling t
   assert.match(publisher, /name: 'needs-human'/);
   assert.match(publisher, /human editorial review or correction/);
   assert.match(publisher, /legal-risk hold\|parked for human review/);
-  assert.match(publisher, /required check \..*concluded failure\|has not run/);
+  // A failed check is a CI matter: it waits for a re-run instead of becoming a permanent hold.
+  assert.match(publisher, /concluded \(\?:failure\|cancelled/);
+  assert.doesNotMatch(publisher, /reclassification required\|required check \.\* \(\?:concluded failure/);
 });
 
 test('the admin learns the GitHub token expiry from GitHub and the desk warns before it lapses', async () => {
