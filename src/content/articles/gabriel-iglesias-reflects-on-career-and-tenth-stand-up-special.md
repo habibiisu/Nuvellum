@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/gabriel-iglesias-reflects-on-career-and-tenth-stand-up-special.jpg"
+imageAlt: "Gabriel Iglesias speaking at the 2025 San Diego Comic-Con International in San Diego, California"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Gabriel Iglesias speaking at the 2025 San Diego Comic-Con International in San Diego, California. Image of Gabriel Iglesias, not of the events reported."
+imageCredit: "Gage Skidmore"
+imageLicense: "CC BY-SA 3.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Gabriel_Iglesias_by_Gage_Skidmore.jpg"
+imageFocus: "50% 18%"
 ---
 
 ## A Milestone Special in Texas

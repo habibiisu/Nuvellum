@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/ashley-park-hints-at-potential-future-for-emily-in-paris-beyond-season-6.jpg"
+imageAlt: "Ashley Park celebrates the final season of Emily in Paris at the Paley Museum in NYC"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Ashley Park celebrates the final season of Emily in Paris at the Paley Museum in NYC. Image of Ashley Park, not of the events reported."
+imageCredit: "Colleen Sturtevant"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Ashley_Park_Emily_in_Paris.jpg"
+imageFocus: "50% 18%"
 ---
 
 ## Approaching the final season
