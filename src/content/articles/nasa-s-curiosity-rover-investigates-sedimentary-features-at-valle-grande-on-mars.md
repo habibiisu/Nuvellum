@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/nasa-s-curiosity-rover-investigates-sedimentary-features-at-valle-grande-on-mars.jpg"
+imageAlt: "Curiosity Robot Geologist and Chemist in One!"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Curiosity Robot Geologist and Chemist in One!"
+imageCredit: "NASA/JPL-Caltech"
+imageLicense: "Public domain"
+imageLicenseUrl: "https://commons.wikimedia.org/wiki/File:Curiosity_-_Robot_Geologist_and_Chemist_in_One!.jpg"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Curiosity_-_Robot_Geologist_and_Chemist_in_One!.jpg"
 ---
 
 ## Climbing 'Valle Grande'
