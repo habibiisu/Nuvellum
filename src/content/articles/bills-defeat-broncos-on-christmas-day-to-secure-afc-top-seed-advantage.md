@@ -17,15 +17,6 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
-image: "/uploads/articles/bills-defeat-broncos-on-christmas-day-to-secure-afc-top-seed-advantage.jpg"
-imageAlt: "Arsenal Football Club , Emirates stadium"
-imageProvider: "wikimedia"
-imageKind: "photo"
-imageCaption: "File photo: Arsenal Football Club , Emirates stadium. Image of Arsenal F.C., not of the events reported."
-imageCredit: "Ank kumar"
-imageLicense: "CC BY-SA 4.0"
-imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
-imageSourcePage: "https://commons.wikimedia.org/wiki/File:Arsenal_Football_Club_,_Emirates_stadium_11.jpg"
 ---
 
 ## Late game heroics decide Christmas matchup
