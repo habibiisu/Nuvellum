@@ -58,6 +58,9 @@ const evaluation = evaluateAlerts({
   now,
   autopublish: String(process.env.NUVELLUM_AUTOPUBLISH || '').toLowerCase() === 'on',
   runs: repo && token ? (await attempt(() => gh('/actions/runs?branch=main&per_page=100')))?.workflow_runs ?? null : null,
+  // The publication gate runs on the incoming branch it publishes (since 2026-12-27), so a gate that keeps
+  // failing is invisible in the main-branch list above; watch every branch for the watched-workflow check.
+  anyRuns: repo && token ? (await attempt(() => gh('/actions/runs?per_page=100')))?.workflow_runs ?? null : null,
   pulls: repo && token ? await attempt(() => gh('/pulls?state=open&per_page=100')) : null,
   latestAutomatedAt: summarizeArticles(articles).latestAutomatedAt || null,
   smoke: process.env.SMOKE_OUTCOME || null,
