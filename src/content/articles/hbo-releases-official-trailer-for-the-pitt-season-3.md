@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/hbo-releases-official-trailer-for-the-pitt-season-3.png"
+imageAlt: "Noah Wyle, who plays Dr. Robby in The Pitt, on the Still Here Hollywood podcast in 2024"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Noah Wyle, who plays Dr. Robby in The Pitt, on the Still Here Hollywood podcast in 2024. Image of Noah Wyle, not of the events reported."
+imageCredit: "Still Here Hollywood"
+imageLicense: "CC BY 3.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Noah_Wyle_on_the_Still_Here_Hollywood_podcast.png"
+imageFocus: "50% 27%"
 ---
 
 HBO has released the official trailer for the third season of its medical drama series, *The Pitt*, offering a look at upcoming conflicts and the resolution of previous season-ending cliffhangers.

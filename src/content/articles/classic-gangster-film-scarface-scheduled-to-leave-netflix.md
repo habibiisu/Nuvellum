@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/classic-gangster-film-scarface-scheduled-to-leave-netflix.jpg"
+imageAlt: "Al Pacino, who plays Tony Montana in Scarface, at a reception in 2016"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Al Pacino, who plays Tony Montana in Scarface, at a reception in 2016. Image of Al Pacino, not of the events reported."
+imageCredit: "Embajada de EEUU en la Argentina"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Al_Pacino_in_2016.jpg"
+imageFocus: "50% 40%"
 ---
 
 ## Departure from Netflix

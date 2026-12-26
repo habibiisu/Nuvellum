@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/george-russell-beats-kimi-antonelli-to-qatar-grand-prix-pole-position.jpg"
+imageAlt: "George Russell drives his Mercedes in qualifying for the 2026 Chinese Grand Prix"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: George Russell drives his Mercedes in qualifying for the 2026 Chinese Grand Prix. Image of George Russell, not of the events reported."
+imageCredit: "Liauzh"
+imageLicense: "CC BY 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Mercedes_-_George_Russell_-_Qualifying.jpg"
 ---
 
 ## Russell tops qualifying after practice pace
