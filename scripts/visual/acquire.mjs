@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node
 import { basename, dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from '../lib/editorial.mjs';
-import { buildVisualBrief, chooseVisualMode, selectBestVisual } from './core.mjs';
+import { buildVisualBrief, chooseVisualMode, selectBestVisual, focusFor } from './core.mjs';
 import { searchWikimedia } from './wikimedia.mjs';
 import { findRepresentative, representativeCaption } from './representative.mjs';
 import { preflightArticle } from '../lib/editorial-preflight.mjs';
@@ -13,9 +13,18 @@ const UA='NuvellumVisualEngine/1.0 (https://nuvellum.vercel.app)';
 
 // A representative image's Commons description was written about some other occasion; one that refers to an
 // unnamed "he"/"she" would read as if it meant the person in our story, so the file title is used instead.
+// Commons descriptions arrive in whatever language the uploader used; an English publication cannot print a
+// Russian or Spanish caption. Anything that is not plainly English falls back to the file title.
+const LATIN_ONLY=/^[\p{Script=Latin}\p{N}\p{P}\p{Zs}\p{S}]+$/u;
+const NOT_ENGLISH=/\b(de|la|el|los|las|del|una|para|con|por|ao|do|da|dos|das|em|com|um|uma|sur|sous|avec|pour|des|les|une|et|der|die|das|und|mit|von|im|een|van|het)\b/gi;
+export function looksEnglish(text){
+  const t=String(text||'');
+  if(!LATIN_ONLY.test(t))return false;
+  return (t.match(NOT_ENGLISH)||[]).length<2;
+}
 export function cleanDescription(candidate,{representative=false}={}){
   const d=String(candidate?.description||'').replace(/\s+/g,' ').trim();
-  if(d.length>=18&&d.length<=220&&!(representative&&/\b(he|she|his|her|him|they|their|them)\b/i.test(d)))return d.replace(/[.\s]+$/,'');
+  if(d.length>=18&&d.length<=220&&looksEnglish(d)&&!(representative&&/\b(he|she|his|her|him|they|their|them)\b/i.test(d)))return d.replace(/[.\s]+$/,'');
   return String(candidate?.title||'Editorial photograph').replace(/\.[A-Za-z0-9]{2,5}$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
 }
 export function applyVisualMetadata(src,fields){
@@ -31,7 +40,7 @@ export function applyVisualMetadata(src,fields){
   return `---\n${lines.join('\n')}\n---${src.slice(end+4)}`;
 }
 
-const VISUAL_KEYS=new Set(['image','imageAlt','imageProvider','imageKind','imageCaption','imageCredit','imageLicense','imageLicenseUrl','imageSourcePage','imageGenerationMode']);
+const VISUAL_KEYS=new Set(['image','imageAlt','imageProvider','imageKind','imageCaption','imageCredit','imageLicense','imageLicenseUrl','imageSourcePage','imageGenerationMode','imageFocus']);
 export function removeVisualMetadata(src){
   if(!String(src).startsWith('---'))throw new Error('article is missing frontmatter');
   const end=src.indexOf('\n---',3);if(end<0)throw new Error('article frontmatter is not closed');
@@ -96,9 +105,10 @@ export async function acquireForArticle(path,{doApply=false,search=searchWikimed
   const minC=strict?86:78,minS=strict?18:12;
   let candidate=pick.best&&!notTheStory(pick.best)?pick.best:(pick.ranked.find(c=>c.selectionConfidence>=minC&&c.semanticScore>=minS&&!notTheStory(c))||null);
   let fallbackType='story-photo',entity=null,repTried=null;
-  // Automated news cannot replace the reported subject with an emblematic
-  // venue, logo or archive occasion. That fallback disagreed with the gate.
-  if(!candidate&&data.origin!=='automation'){
+  // No photograph of the events: fall back to a licensed picture of the story's subject, captioned so no reader
+  // can mistake it for the scene reported. This applies to automated stories too (Sam, 2026-12-26: the site ran
+  // with no pictures at all); the caption carries the disclosure and the gate checks it.
+  if(!candidate){
     try{
       const rep=await representative({...data},{bodyText:src.slice(src.indexOf('\n---',3)+4)});
       if(rep.outcome==='selected'){candidate=rep.candidate;fallbackType=rep.fallbackType;entity=rep.entity;}
@@ -127,6 +137,8 @@ export async function acquireForArticle(path,{doApply=false,search=searchWikimed
   mkdirSync(dirname(disk),{recursive:true});writeFileSync(disk,dl.bytes);
   const desc=cleanDescription(candidate,{representative:Boolean(entity)});
   const fields={image:publicPath,imageAlt:desc.slice(0,220),imageProvider:'wikimedia',imageKind:'photo',imageCaption:entity?representativeCaption(desc,entity):`File photo: ${desc}`.slice(0,280),imageCredit:candidate.credit,imageLicense:candidate.license,imageLicenseUrl:candidate.licenseUrl||candidate.sourcePage,imageSourcePage:candidate.sourcePage};
+  const focus=focusFor(candidate);
+  if(focus)fields.imageFocus=focus;
   writeFileSync(abs,applyVisualMetadata(src,fields));
   const ai=join(root,'public','generated','ai',`${slug}.svg`);
   if(existsSync(ai))rmSync(ai);

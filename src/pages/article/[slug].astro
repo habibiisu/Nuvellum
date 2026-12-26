@@ -89,7 +89,7 @@ const manualCredit = !inlineCredit && article.origin === 'manual' && article.ima
   author: article.imageCredit || '', license: article.imageLicense || '', licenseUrl: article.imageLicenseUrl || '', descriptionUrl: article.imageSourcePage || '', path: article.image
 } : null;
 const credit = inlineCredit || manualCredit || storedCredit;
-const focus = imageFocus(article.slug, article.image);
+const focus = imageFocus(article.slug, article.image, article.imageFocus);
 const caption = credit?.caption ? credit.caption : manualCredit ? '' : article.origin === 'automation' && String(article.image).startsWith('/generated/ai/') ? 'AI-generated editorial illustration' : article.origin === 'automation' ? 'Original editorial illustration' : 'Illustrative launch image';
 const [leadRelated, ...moreRelated] = related;
 const tools = [
