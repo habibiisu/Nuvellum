@@ -1,0 +1,84 @@
+{
+  "slug": "doja-cat-releases-surprise-girljunk-mixtape-featuring-previously-leaked-tracks",
+  "url": "https://www.nuvellum.news/article/doja-cat-releases-surprise-girljunk-mixtape-featuring-previously-leaked-tracks",
+  "title": "Doja Cat releases surprise 'Girljunk Mixtape' featuring previously leaked tracks",
+  "risk": "low",
+  "firstSeenAt": "2026-12-26T21:26:52.314Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T21:26:52.314Z",
+      "remoteId": "265",
+      "remoteUrl": "https://t.me/nuvellum/265",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T21:26:52.314Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T21:26:52.314Z",
+      "remoteId": "6b3031223b7750b7ea2b6eed",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-26T21:26:52.314Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T21:26:52.314Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-26T21:26:52.314Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T21:26:52.314Z",
+      "remoteId": "18158512264553084",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-26T21:26:52.314Z"
+    },
+    "threads": {
+      "containerId": "17961468759321818",
+      "containerCreatedAt": "2026-12-26T21:27:20.845Z",
+      "kind": "card",
+      "updatedAt": "2026-12-26T21:26:52.314Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-26T21:26:52.314Z",
+      "remoteId": "18118059701153131",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T21:26:52.314Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-26T21:26:52.314Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-26T21:26:52.314Z",
+    "variant": "culture",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
