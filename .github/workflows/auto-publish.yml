@@ -4,23 +4,28 @@ name: Auto-publish verified editorial stories
 # says it is cleared AND every required check is green on its head commit.
 #
 # Triggers:
-# - workflow_run: when any required check finishes on an incoming/** branch.
-#   (The checks are started by n8n's push, not by GITHUB_TOKEN, so this fires.)
-# - schedule: a sweep that catches PRs opened after their checks finished.
+# - push to incoming/**: one run per story commit. The run waits for the PR to
+#   appear (Auto-open editorial PR makes it ~20s later) and for the required
+#   checks to finish, then evaluates and merges.
+# - schedule: a sweep that catches anything a push missed: checks re-run by
+#   hand, a PR opened without a push, a run that gave up waiting.
 # - workflow_dispatch: manual evaluation, optionally as a dry run.
+#
+# Why not workflow_run (changed 2026-12-27): each of the five required
+# workflows completes twice per story commit (its push run and its
+# pull_request run), so one push fanned out into ten gate runs at once. With
+# `cancel-in-progress: false` GitHub runs one, keeps one pending and cancels
+# the rest, so a single story push produced a dozen run records and eleven
+# cancellations. On 2026-12-26 two stories landing together fired 74 runs in
+# two minutes and mailed the owner for every one of them. One push trigger per
+# commit, with a bounded wait for the checks, gives the same latency with a
+# tenth of the runs.
 #
 # Kill switch: nothing is merged unless the repository variable
 # NUVELLUM_AUTOPUBLISH is set to "on". Label a PR "hold" to exclude it.
 
 on:
-  workflow_run:
-    workflows:
-      - Acquire editorial visual
-      - Build Nuvellum
-      - Security checks
-      - CodeQL
-      - Editorial duplicate guard
-    types: [completed]
+  push:
     branches:
       - "incoming/**"
   schedule:
@@ -42,6 +47,9 @@ permissions:
   actions: write   # read check runs; dispatch the social-card workflow after a merge
 
 concurrency:
+  # One gate at a time, never cancelled mid-merge. Every run evaluates all open
+  # incoming PRs, so a run superseded by a newer one loses nothing; GitHub
+  # reuses the single pending slot instead of stacking runs.
   group: auto-publish
   cancel-in-progress: false
 
@@ -57,6 +65,56 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+
+      # A push starts the checks a second after it lands and they take 50-80s,
+      # so a gate that fires on the push alone reads "required check ... is
+      # in_progress" and merges nothing. Wait for the checks here instead of
+      # depending on which workflow happens to finish last.
+      - name: Wait for the story's required checks
+        if: github.event_name == 'push'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          WAIT_SECONDS: ${{ vars.NUVELLUM_GATE_WAIT_SECONDS || '300' }}
+        run: |
+          set -euo pipefail
+          deadline=$(( $(date +%s) + WAIT_SECONDS ))
+          pr=""
+          while :; do
+            pr=$(gh pr list --repo "$REPO" --head "$BRANCH" --state open \
+                   --json number,headRefOid --jq '.[0] // empty')
+            [ -n "$pr" ] && break
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "No open PR for $BRANCH yet; the next sweep picks it up."
+              exit 0
+            fi
+            sleep 10
+          done
+          sha=$(printf '%s' "$pr" | jq -r .headRefOid)
+          echo "PR for $BRANCH is at ${sha:0:7}; waiting for its required checks."
+          while :; do
+            stats=$(gh api "repos/$REPO/actions/runs?head_sha=$sha&per_page=100" --jq '
+              [ .workflow_runs[]
+                | select(.event == "push")
+                | select(.name == "Acquire editorial visual" or .name == "Build Nuvellum"
+                         or .name == "Security checks" or .name == "CodeQL"
+                         or .name == "Editorial duplicate guard") ] as $r
+              | "\($r | map(.name) | unique | length) \($r | map(select(.status != "completed")) | length)"')
+            present=${stats%% *}
+            pending=${stats##* }
+            if [ "$present" -ge 5 ] && [ "$pending" -eq 0 ]; then
+              echo "All five required checks have finished."
+              break
+            fi
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "Still waiting after ${WAIT_SECONDS}s ($present/5 checks present, $pending unfinished); the gate evaluates now and the next sweep retries."
+              break
+            fi
+            sleep 15
+          done
+
       - name: Evaluate and publish cleared stories
         env:
           GITHUB_TOKEN: ${{ github.token }}
