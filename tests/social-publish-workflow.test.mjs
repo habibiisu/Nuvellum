@@ -56,8 +56,11 @@ test('primary trigger: the card workflow starts one social sweep right after pos
   assert.match(cards, /permissions:\n  contents: write\n  actions: write/);
   const step = cards.slice(cards.indexOf('- name: Start the social publisher'));
   assert.match(step, /if: steps\.publish\.outcome == 'success'/, 'only after the cards were stored successfully');
-  assert.match(step, /"inputs":\{"after_cards":"true"\}/);
-  assert.match(step, /actions\/workflows\/social-publish\.yml\/dispatches/);
+  assert.match(step, /gh workflow run social-publish\.yml --repo "\$REPO" --ref main -f after_cards=true/);
+  // A dispatch must not multiply: skip when a sweep is already in flight, since that sweep posts the newest
+  // actionable story itself. Without this, a burst of card runs queued publisher runs that GitHub cancelled.
+  assert.match(step, /gh run list --repo "\$REPO" --workflow social-publish\.yml/);
+  assert.match(step, /select\(\.status == "in_progress" or \.status == "queued"\)/);
   assert.match(cards, /- name: Publish cards to social-assets branch\n        id: publish\n/);
   // The publisher treats that dispatch exactly like the (backup) schedule: one story, newest actionable first.
   assert.match(wf, /after_cards:\n        description: [^\n]+\n        type: boolean\n        default: false/);
