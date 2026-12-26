@@ -135,7 +135,9 @@ export async function acquireForArticle(path,{doApply=false,search=searchWikimed
   const publicPath=`/uploads/articles/${slug}.${ext}`;
   const disk=join(root,'public',publicPath);
   mkdirSync(dirname(disk),{recursive:true});writeFileSync(disk,dl.bytes);
-  const desc=cleanDescription(candidate,{representative:Boolean(entity)});
+  // Captions stay free of double quotes: the frontmatter writer JSON-quotes scalars, and a quote inside the
+  // description comes back escaped on the next parse (the admin round-trip check caught that).
+  const desc=cleanDescription(candidate,{representative:Boolean(entity)}).replace(/"/g,"'");
   const fields={image:publicPath,imageAlt:desc.slice(0,220),imageProvider:'wikimedia',imageKind:'photo',imageCaption:entity?representativeCaption(desc,entity):`File photo: ${desc}`.slice(0,280),imageCredit:candidate.credit,imageLicense:candidate.license,imageLicenseUrl:candidate.licenseUrl||candidate.sourcePage,imageSourcePage:candidate.sourcePage};
   const focus=focusFor(candidate);
   if(focus)fields.imageFocus=focus;

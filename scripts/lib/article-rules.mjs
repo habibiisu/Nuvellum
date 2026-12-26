@@ -258,7 +258,7 @@ export function articleErrors(src, name, ctx = {}) {
 // Serialization: the same flat frontmatter the newsroom writes (JSON-quoted scalars and arrays).
 // ---------------------------------------------------------------------------
 export const FIELD_ORDER = Object.freeze(['title','dek','section','type','author','date','publishedAt','updated','readingTime',
-  'image','imageAlt','imageProvider','imageKind','imageCaption','imageCredit','imageLicense','imageLicenseUrl','imageSourcePage',
+  'image','imageAlt','imageProvider','imageKind','imageCaption','imageCredit','imageLicense','imageLicenseUrl','imageSourcePage','imageFocus',
   'status','tags','regions','countries','sourceUrls','sourceNote','origin','risk','editorialReview','verification','reviewedBy','humanReview']);
 
 function fmValue(v) {

@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/golden-eve-event-relocates-to-larger-venue-amid-high-demand.png"
+imageAlt: "Logo of the Golden Globe Awards as of 2024"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Logo of the Golden Globe Awards as of 2024. Image of Golden Globes, not of the events reported."
+imageCredit: "Golden Globe Foundation"
+imageLicense: "Public domain"
+imageLicenseUrl: "https://commons.wikimedia.org/wiki/File:Golden_Globes_(2024,_logo).png"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Golden_Globes_(2024,_logo).png"
 ---
 
 High demand forced organizers of the second annual "Golden Eve" celebration to relocate the event to a larger space within the Beverly Hilton. Even after the venue change, the gathering filled every seat as Hollywood figures assembled to celebrate Cecil B. DeMille Award recipient Sylvester Stallone and Carol Burnett Award honoree Melissa McCarthy.
