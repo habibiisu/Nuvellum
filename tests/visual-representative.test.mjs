@@ -1,13 +1,14 @@
 import test from 'node:test';
 import { writeFileSync, rmSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { subjectCandidates, resolveEntity, representativeProblem, selectRepresentative, representativeCaption, findRepresentative, LEGAL_RE } from '../scripts/visual/representative.mjs';
+import { subjectCandidates, resolveEntity, entityImages, representativeProblem, selectRepresentative, representativeCaption, findRepresentative, LEGAL_RE } from '../scripts/visual/representative.mjs';
 import { normalizeCommonsPage } from '../scripts/visual/wikimedia.mjs';
 import { visualCandidateProblems } from '../scripts/visual/core.mjs';
 import { acquireForArticle } from '../scripts/visual/acquire.mjs';
 
 // ---------- a fake Wikidata + Commons ----------
 const ENTITIES = {
+  Q123516815: { label: 'TechCrunch Disrupt', desc: 'annual technology conference hosted by TechCrunch', p31: ['Q15900647'] },
   Q22686: { label: 'Donald Trump', desc: 'President of the United States (2017–2021; since 2025)', p31: ['Q5'] },
   Q27947481: { label: 'Donald Trump', desc: 'American physician', p31: ['Q5'] },
   Q23548: { label: 'National Aeronautics and Space Administration', aliases: ['NASA'], desc: 'American space and aeronautics agency', p31: ['Q17505024'] },
@@ -19,7 +20,7 @@ const ENTITIES = {
   Q49115: { label: 'Cornell University', aliases: ['Cornell'], desc: 'private research university in Ithaca, New York', p31: ['Q902104'] },
   Q457608: { label: 'Brandon Sanderson', desc: 'American fantasy writer (born 1975)', p31: ['Q5'] }
 };
-const SEARCH = { 'Donald Trump': ['Q22686', 'Q27947481'], NASA: ['Q309751', 'Q23548'], Netflix: ['Q907311', 'Q63523678'], Icebreaker: ['Q2636040'], 'Artificial intelligence': ['Q11660'], 'Cornell University': ['Q49115'], 'Brandon Sanderson': ['Q457608'] };
+const SEARCH = { 'TechCrunch Disrupt': ['Q123516815'], 'Donald Trump': ['Q22686', 'Q27947481'], NASA: ['Q309751', 'Q23548'], Netflix: ['Q907311', 'Q63523678'], Icebreaker: ['Q2636040'], 'Artificial intelligence': ['Q11660'], 'Cornell University': ['Q49115'], 'Brandon Sanderson': ['Q457608'] };
 const file = (title, over = {}) => ({ title: `File:${title}`, canonicalurl: `https://commons.wikimedia.org/wiki/File:${title.replace(/ /g, '_')}`, imageinfo: [{ thumburl: `https://thumb.wikimedia.org/x/1600px-${encodeURIComponent(title)}`, url: 'https://upload.wikimedia.org/x', width: over.width ?? 3000, height: over.height ?? 2000, thumbwidth: 1600, thumbheight: 1067, mime: 'image/jpeg', extmetadata: { Artist: { value: over.credit ?? 'Photographer' }, LicenseShortName: { value: over.license ?? 'CC BY-SA 4.0' }, LicenseUrl: { value: 'https://creativecommons.org/licenses/by-sa/4.0/' }, ImageDescription: { value: over.desc ?? '' } } }] });
 const DEPICTS = {
   Q22686: [file('Donald Trump official portrait (cropped wide).jpg', { license: 'Public domain', credit: 'The White House', desc: 'Official portrait at the White House' }), file('President Trump Visits St. John\'s Episcopal Church (1).jpg', { license: 'Public domain' }), file('2025 Official portraits Trump-Vance.png', { desc: 'Official portraits of President Donald Trump (left) and VP JD Vance (right)' }), file('President Trump at the G20 (2).jpg', { desc: 'President Trump meets with President Xi' })],
@@ -68,6 +69,27 @@ test('entities: exact names of real subjects only, disambiguated by the story', 
   const trump = await resolveEntity('Donald Trump', 'Trump President United States AI', { fetchImpl: fakeFetch });
   assert.equal(trump.id, 'Q22686', 'the president, not the physician of the same name');
   assert.equal((await resolveEntity('Brandon Sanderson', 'magic systems in games', { fetchImpl: fakeFetch })).id, 'Q457608', 'a unique person name needs no overlap');
+});
+
+test('recognizes a named convention series as an event subject', async () => {
+  const entity = await resolveEntity('TechCrunch Disrupt', 'The TechCrunch Disrupt annual technology conference', { fetchImpl: fakeFetch });
+  assert.equal(entity.id, 'Q123516815');
+  assert.equal(entity.kind, 'event');
+});
+
+test('Commons search failure does not discard a canonical or exact-category photo', async () => {
+  const entity = { id: 'Q123516815', label: 'TechCrunch Disrupt', kind: 'event', images: ['TechCrunch Disrupt stage.jpg'], category: 'TechCrunch Disrupt' };
+  const fetchImpl = async value => {
+    const query = new URL(value).searchParams;
+    const titles = query.get('titles');
+    const category = query.get('gcmtitle');
+    if (titles) return Response.json({ query: { pages: { 1: file('TechCrunch Disrupt stage.jpg') } } });
+    if (category === 'Category:TechCrunch Disrupt') return Response.json({ query: { pages: { 2: file('TechCrunch Disrupt entrance.jpg') } } });
+    return Response.json({ error: { code: 'search-unavailable' } });
+  };
+  const images = await entityImages(entity, { fetchImpl });
+  assert.deepEqual(images.map(i => [i.title, i.via]), [['TechCrunch Disrupt stage.jpg', 'canonical'], ['TechCrunch Disrupt entrance.jpg', 'category']]);
+  assert.equal(selectRepresentative(images, entity).best.title, 'TechCrunch Disrupt stage.jpg');
 });
 
 test('licence, size and host checks are unchanged and now judged on the ORIGINAL file', () => {

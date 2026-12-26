@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/techcrunch-announces-2027-event-calendar-leading-to-disrupt.jpg"
+imageAlt: "Attendees at TechCrunch Disrupt in San Francisco in 2018"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Attendees at TechCrunch Disrupt in San Francisco in 2018. Image of TechCrunch Disrupt, not of the events reported."
+imageCredit: "Steve Jennings/Getty Images for TechCrunch"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:TechCrunch_Disrupt_San_Francisco_2018_-_day_1_(29563933477).jpg"
 ---
 
 TechCrunch has released its event schedule for 2027, highlighting a multi-city lineup leading up to its flagship Disrupt conference.

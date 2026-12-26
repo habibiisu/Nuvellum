@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/avengers-doomsday-holds-box-office-lead-as-jumanji-3-opens-strong.jpg"
+imageAlt: "Robert Downey Jr. at the Lincoln Center Theater gala in May 2026"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Robert Downey Jr. at the Lincoln Center Theater gala in May 2026. Image of Robert Downey Jr., not of the events reported."
+imageCredit: "PhilipRomano"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:RobertDowneyJr-byPhilipRomano.jpg"
+imageFocus: "50% 22%"
 ---
 
 ## Box office leaders over the holiday weekend

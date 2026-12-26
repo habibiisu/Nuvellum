@@ -1293,3 +1293,8 @@ Owner asked for a Telegram bot with a model behind it: the BotFather bot had no 
 - Requests must carry the `X-Telegram-Bot-Api-Secret-Token` header that Telegram copies from `setWebhook`'s `secret_token`; anything else gets 403. The endpoint answers 503 until `TELEGRAM_BOT_TOKEN` and `GEMINI_API_KEY` are set. Gemini calls use `store: false`. No secret is in the repository: they are Vercel environment variables only.
 - Added `tests/telegram.test.mjs` (nine cases, stubbed fetch, no network) and `docs/TELEGRAM_BOT.md` (setup, webhook registration, how to edit the persona).
 - Validation: `node --test tests/telegram.test.mjs` 9 passed locally; CI runs `npm test` and `npm run build` on the pull request. Deployment and webhook registration are separate operational steps, not part of this commit.
+
+## 2026-12-26: retain usable results when Commons search is unavailable
+
+- Query a known Commons category directly, independent of the full-text index. Keep successful canonical, category and search results if another lookup fails, and report partial failures. Recognize Wikidata convention series as events (including TechCrunch Disrupt).
+- The existing relevance, licensing, sensitive-story and scoring checks still apply. No placeholder art or new publication hold.

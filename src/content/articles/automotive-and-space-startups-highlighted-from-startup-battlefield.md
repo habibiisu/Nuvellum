@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/automotive-and-space-startups-highlighted-from-startup-battlefield.jpg"
+imageAlt: "The audience watches Startup Battlefield at TechCrunch Disrupt San Francisco in 2019"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: The audience watches Startup Battlefield at TechCrunch Disrupt San Francisco in 2019. Image of Startup Battlefield, not of the events reported."
+imageCredit: "Steve Jennings/Getty Images for TechCrunch"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Disrupt_SF_TechCrunch_Disrupt_San_Francisco_2019_-_Day_2_(48839207966).jpg"
 ---
 
 TechCrunch highlighted 17 emerging companies spanning the automotive, transportation, space, and defense sectors from its Startup Battlefield 200 selection. The annual pitch contest draws thousands of applicants before narrowing down contenders for its stage competition.
