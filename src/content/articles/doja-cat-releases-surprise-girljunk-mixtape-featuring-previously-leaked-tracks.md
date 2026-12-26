@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-26"
 publishedAt: "2026-12-26T20:29:54Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Doja Cat", "music", "streaming", "mixtape"]
 regions: ["north-america"]
@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/doja-cat-releases-surprise-girljunk-mixtape-featuring-previously-leaked-tracks.jpg"
+imageAlt: "Doja Cat performing 'Streets' at The Day Party 's July 4th Doja Cat event at Coney Art Walls in Coney Island, New York City, 2021"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Doja Cat performing 'Streets' at The Day Party 's July 4th Doja Cat event at Coney Art Walls in Coney Island, New York City, 2021. Image of Doja Cat, not of the events reported."
+imageCredit: "Naz (@dojaclouds)"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Doja_Cat_Planet_Her_Day_Party_2.jpg"
 ---
 
 Pop artist Doja Cat closed out the year by releasing a surprise 20-track project titled "Girljunk Mixtape" on streaming platforms. The singer announced the release on social media, writing that the collection consisted entirely of leaked material. 
