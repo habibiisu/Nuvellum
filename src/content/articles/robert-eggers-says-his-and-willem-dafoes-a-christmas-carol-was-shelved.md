@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/robert-eggers-says-his-and-willem-dafoes-a-christmas-carol-was-shelved.jpg"
+imageAlt: "Q&A- The Witch,Fantastic Fest 2015-1667.jpg"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Q&A- The Witch,Fantastic Fest 2015-1667.jpg. Image of Robert Eggers, not of the events reported."
+imageCredit: "Anna Hanks from Austin, Texas, USA"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Robert_Eggers_-_The_Witch,Fantastic_Fest_2015-1667_(28894993650)_(cropped).jpg"
+imageFocus: "50% 40%"
 ---
 
 ## Shelved adaptation
