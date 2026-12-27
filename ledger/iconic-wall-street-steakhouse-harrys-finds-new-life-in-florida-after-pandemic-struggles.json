@@ -1,0 +1,82 @@
+{
+  "slug": "iconic-wall-street-steakhouse-harrys-finds-new-life-in-florida-after-pandemic-struggles",
+  "url": "https://www.nuvellum.news/article/iconic-wall-street-steakhouse-harrys-finds-new-life-in-florida-after-pandemic-struggles",
+  "title": "Iconic wall street steakhouse harry’s finds new life in florida after pandemic struggles",
+  "risk": "low",
+  "firstSeenAt": "2026-12-27T15:17:18.429Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T15:17:18.429Z",
+      "remoteId": "270",
+      "remoteUrl": "https://t.me/nuvellum/270",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T15:17:18.429Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T15:17:18.429Z",
+      "remoteId": "6b312c023e18cd5004bbab84",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-27T15:17:18.429Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T15:17:18.429Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T15:17:18.429Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T15:17:18.429Z",
+      "remoteId": "18125095601101912",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T15:17:18.429Z"
+    },
+    "threads": {
+      "containerId": "17961558867321818",
+      "containerCreatedAt": "2026-12-27T15:17:40.329Z",
+      "kind": "card",
+      "updatedAt": "2026-12-27T15:17:18.429Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T15:17:18.429Z",
+      "remoteId": "18146224684722736",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T15:17:18.429Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T15:17:18.429Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-27T15:17:18.429Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
