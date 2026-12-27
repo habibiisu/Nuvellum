@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/glasgow-defeat-edinburgh-with-late-try-to-claim-top-spot-in-united-rugby-championship.jpg"
+imageAlt: "After a year in lockdown, this is Edinburgh"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: After a year in lockdown, this is Edinburgh. Image of Edinburgh, not of the events reported."
+imageCredit: "Gary Campbell-Hall from Edinburgh, UK"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:2021_Edinburgh_Project_Gary_Campbell-Hall_(51084560971).jpg"
 ---
 
 ## Late try secures derby victory
