@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-27"
 publishedAt: "2026-12-27T11:38:46Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["restaurants", "wall-street", "hospitality", "business"]
 regions: ["north-america"]
