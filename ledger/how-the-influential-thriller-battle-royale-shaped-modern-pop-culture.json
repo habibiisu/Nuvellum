@@ -1,0 +1,82 @@
+{
+  "slug": "how-the-influential-thriller-battle-royale-shaped-modern-pop-culture",
+  "url": "https://www.nuvellum.news/article/how-the-influential-thriller-battle-royale-shaped-modern-pop-culture",
+  "title": "how the influential thriller 'battle royale' shaped modern pop culture",
+  "risk": "sensitive",
+  "firstSeenAt": "2026-12-27T11:41:42.151Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T11:41:42.151Z",
+      "remoteId": "268",
+      "remoteUrl": "https://t.me/nuvellum/268",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T11:41:42.151Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T11:41:42.151Z",
+      "remoteId": "6b30f9797ef1858d85112412",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-27T11:41:42.151Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T11:41:42.151Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T11:41:42.151Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T11:41:42.151Z",
+      "remoteId": "18424313539083127",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T11:41:42.151Z"
+    },
+    "threads": {
+      "containerId": "17961538140321818",
+      "containerCreatedAt": "2026-12-27T11:42:06.793Z",
+      "kind": "card",
+      "updatedAt": "2026-12-27T11:41:42.151Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T11:41:42.151Z",
+      "remoteId": "17950371597389228",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T11:41:42.151Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T11:41:42.151Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-27T11:41:42.151Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
