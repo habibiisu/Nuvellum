@@ -1,0 +1,82 @@
+{
+  "slug": "vodafone-discloses-customer-data-breach-following-cyberattack",
+  "url": "https://www.nuvellum.news/article/vodafone-discloses-customer-data-breach-following-cyberattack",
+  "title": "Vodafone discloses customer data breach following cyberattack",
+  "risk": "sensitive",
+  "firstSeenAt": "2026-12-27T17:36:04.765Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T17:36:04.765Z",
+      "remoteId": "271",
+      "remoteUrl": "https://t.me/nuvellum/271",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T17:36:04.765Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T17:36:04.765Z",
+      "remoteId": "6b314c894276e63d63a0259f",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-27T17:36:04.765Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T17:36:04.765Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T17:36:04.765Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T17:36:04.765Z",
+      "remoteId": "17944187211123659",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T17:36:04.765Z"
+    },
+    "threads": {
+      "containerId": "17961575490321818",
+      "containerCreatedAt": "2026-12-27T17:36:25.139Z",
+      "kind": "card",
+      "updatedAt": "2026-12-27T17:36:04.765Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T17:36:04.765Z",
+      "remoteId": "18669036676054868",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T17:36:04.765Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T17:36:04.765Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-27T17:36:04.765Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
