@@ -1,0 +1,82 @@
+{
+  "slug": "glasgow-defeat-edinburgh-with-late-try-to-claim-top-spot-in-united-rugby-championship",
+  "url": "https://www.nuvellum.news/article/glasgow-defeat-edinburgh-with-late-try-to-claim-top-spot-in-united-rugby-championship",
+  "title": "Glasgow defeat Edinburgh with late try to claim top spot in United Rugby Championship",
+  "risk": "low",
+  "firstSeenAt": "2026-12-27T19:55:52.115Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T19:55:52.115Z",
+      "remoteId": "272",
+      "remoteUrl": "https://t.me/nuvellum/272",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T19:55:52.115Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T19:55:52.115Z",
+      "remoteId": "6b316d4dcd21efd262b64e9d",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-27T19:55:52.115Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T19:55:52.115Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T19:55:52.115Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T19:55:52.115Z",
+      "remoteId": "18444575806148208",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T19:55:52.115Z"
+    },
+    "threads": {
+      "containerId": "17961591561321818",
+      "containerCreatedAt": "2026-12-27T19:56:20.911Z",
+      "kind": "card",
+      "updatedAt": "2026-12-27T19:55:52.115Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T19:55:52.115Z",
+      "remoteId": "18075561677788523",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T19:55:52.115Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T19:55:52.115Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-27T19:55:52.115Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
