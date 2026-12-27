@@ -18,6 +18,15 @@ risk: "sensitive"
 editorialReview: "passed"
 reviewedBy: "Nuvellum Verification Pipeline"
 verification: "cleared"
+image: "/uploads/articles/geoffrey-hinton-says-he-would-repeat-his-1980s-ai-work-regrets-missing-superintelligence-r.jpg"
+imageAlt: "Geoffrey Hinton at the 2024 Nobel Lectures for Physics, Chemistry, and Economic Sciences, taking place at Stockholm University"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Geoffrey Hinton at the 2024 Nobel Lectures for Physics, Chemistry, and Economic Sciences, taking place at Stockholm University. Image of Geoffrey Hinton, not of the events reported."
+imageCredit: "Jay Dixit"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_at_the_2024_Nobel_Lectures_3.jpg"
 ---
 
 ## Reflecting on foundational research
