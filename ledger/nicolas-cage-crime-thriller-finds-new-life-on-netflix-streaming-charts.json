@@ -1,0 +1,84 @@
+{
+  "slug": "nicolas-cage-crime-thriller-finds-new-life-on-netflix-streaming-charts",
+  "url": "https://www.nuvellum.news/article/nicolas-cage-crime-thriller-finds-new-life-on-netflix-streaming-charts",
+  "title": "Nicolas Cage crime thriller finds new life on Netflix streaming charts",
+  "risk": "low",
+  "firstSeenAt": "2026-12-27T01:44:31.200Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T01:44:31.200Z",
+      "remoteId": "266",
+      "remoteUrl": "https://t.me/nuvellum/266",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T01:44:31.200Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T01:44:31.200Z",
+      "remoteId": "6b306d833b7750b7ea407da3",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-27T01:44:31.200Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T01:44:31.200Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T01:44:31.200Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T01:44:31.200Z",
+      "remoteId": "18118278317069175",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T01:44:31.200Z"
+    },
+    "threads": {
+      "containerId": "17961485061321818",
+      "containerCreatedAt": "2026-12-27T01:44:53.915Z",
+      "kind": "card",
+      "updatedAt": "2026-12-27T01:44:31.200Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T01:44:31.200Z",
+      "remoteId": "17928031302226118",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T01:44:31.200Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T01:44:31.200Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-27T01:44:31.200Z",
+    "variant": "culture",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
