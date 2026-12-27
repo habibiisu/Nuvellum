@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-27"
 publishedAt: "2026-12-27T21:34:50Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["Wuthering Heights", "Emerald Fennell", "Margot Robbie", "Jacob Elordi", "IMDb"]
 regions: ["north-america"]
@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/emerald-fennell-s-wuthering-heights-ranks-among-the-biggest-films-of-2026.jpg"
+imageAlt: "Emerald Fennell25 03 2013 MarkJones"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Emerald Fennell25 03 2013 MarkJones. Image of Emerald Fennell, not of the events reported."
+imageCredit: "Mark Jones"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Emerald_Fennell25-03-2013_MarkJones.jpg"
+imageFocus: "50% 40%"
 ---
 
 ## A divisive adaptation proves commercially successful
