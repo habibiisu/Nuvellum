@@ -1,0 +1,82 @@
+{
+  "slug": "aisha-tyler-unpacks-the-1808-wilderness-origin-flashback-in-yellowjackets-season-4",
+  "url": "https://www.nuvellum.news/article/aisha-tyler-unpacks-the-1808-wilderness-origin-flashback-in-yellowjackets-season-4",
+  "title": "Aisha Tyler unpacks the 1808 wilderness origin flashback in ‘Yellowjackets’ season 4",
+  "risk": "low",
+  "firstSeenAt": "2026-12-27T06:25:00.634Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T06:25:00.634Z",
+      "remoteId": "267",
+      "remoteUrl": "https://t.me/nuvellum/267",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T06:25:00.634Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T06:25:00.634Z",
+      "remoteId": "6b30af407c55a0d3257ea960",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-27T06:25:00.634Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T06:25:00.634Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T06:25:00.634Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T06:25:00.634Z",
+      "remoteId": "18029476022949382",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T06:25:00.634Z"
+    },
+    "threads": {
+      "containerId": "17961506802321818",
+      "containerCreatedAt": "2026-12-27T06:25:25.689Z",
+      "kind": "card",
+      "updatedAt": "2026-12-27T06:25:00.634Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T06:25:00.634Z",
+      "remoteId": "18425600758080692",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T06:25:00.634Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T06:25:00.634Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-27T06:25:00.634Z",
+    "variant": "culture",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
