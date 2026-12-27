@@ -1,0 +1,82 @@
+{
+  "slug": "emerald-fennell-s-wuthering-heights-ranks-among-the-biggest-films-of-2026",
+  "url": "https://www.nuvellum.news/article/emerald-fennell-s-wuthering-heights-ranks-among-the-biggest-films-of-2026",
+  "title": "Emerald Fennell's Wuthering Heights ranks among the biggest films of 2026",
+  "risk": "low",
+  "firstSeenAt": "2026-12-27T23:42:34.448Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T23:42:34.448Z",
+      "remoteId": "274",
+      "remoteUrl": "https://t.me/nuvellum/274",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T23:42:34.448Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T23:42:34.448Z",
+      "remoteId": "6b31a26d463a1e36789d2c60",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-27T23:42:34.448Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T23:42:34.448Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T23:42:34.448Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T23:42:34.448Z",
+      "remoteId": "18003719208023227",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T23:42:34.448Z"
+    },
+    "threads": {
+      "containerId": "17961604635321818",
+      "containerCreatedAt": "2026-12-27T23:43:00.177Z",
+      "kind": "card",
+      "updatedAt": "2026-12-27T23:42:34.448Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T23:42:34.448Z",
+      "remoteId": "18121059344269655",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T23:42:34.448Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T23:42:34.448Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-27T23:42:34.448Z",
+    "variant": "culture",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
