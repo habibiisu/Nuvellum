@@ -1,0 +1,84 @@
+{
+  "slug": "horror-movies-slate-for-2027-auteurs-indie-breakouts-and-franchise-returns",
+  "url": "https://www.nuvellum.news/article/horror-movies-slate-for-2027-auteurs-indie-breakouts-and-franchise-returns",
+  "title": "Horror movies slate for 2027: Auteurs, indie breakouts and franchise returns",
+  "risk": "low",
+  "firstSeenAt": "2026-12-27T21:37:36.269Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T21:37:36.269Z",
+      "remoteId": "273",
+      "remoteUrl": "https://t.me/nuvellum/273",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T21:37:36.269Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T21:37:36.269Z",
+      "remoteId": "6b3185237b4f623d929f5e78",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-27T21:37:36.269Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T21:37:36.269Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T21:37:36.269Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T21:37:36.269Z",
+      "remoteId": "18513521098098300",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T21:37:36.269Z"
+    },
+    "threads": {
+      "containerId": "17961598281321818",
+      "containerCreatedAt": "2026-12-27T21:38:00.634Z",
+      "kind": "card",
+      "updatedAt": "2026-12-27T21:37:36.269Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T21:37:36.269Z",
+      "remoteId": "18491469193191314",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T21:37:36.269Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T21:37:36.269Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-27T21:37:36.269Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
