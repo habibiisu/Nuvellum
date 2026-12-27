@@ -1,0 +1,82 @@
+{
+  "slug": "robert-eggers-says-his-and-willem-dafoes-a-christmas-carol-was-shelved",
+  "url": "https://www.nuvellum.news/article/robert-eggers-says-his-and-willem-dafoes-a-christmas-carol-was-shelved",
+  "title": "Robert Eggers says his and Willem Dafoe’s ‘A Christmas Carol’ was shelved",
+  "risk": "low",
+  "firstSeenAt": "2026-12-27T13:53:19.315Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T13:53:19.315Z",
+      "remoteId": "269",
+      "remoteUrl": "https://t.me/nuvellum/269",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T13:53:19.315Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T13:53:19.315Z",
+      "remoteId": "6b311854bdeb193644b942fc",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-27T13:53:19.315Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T13:53:19.315Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-27T13:53:19.315Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T13:53:19.315Z",
+      "remoteId": "18473567107149265",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-27T13:53:19.315Z"
+    },
+    "threads": {
+      "containerId": "17961550362321818",
+      "containerCreatedAt": "2026-12-27T13:53:44.980Z",
+      "kind": "card",
+      "updatedAt": "2026-12-27T13:53:19.315Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-27T13:53:19.315Z",
+      "remoteId": "18123677840045553",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T13:53:19.315Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-27T13:53:19.315Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-27T13:53:19.315Z",
+    "variant": "culture",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
