@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-28"
 publishedAt: "2026-12-28T01:44:20Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["James Bond", "Robert Pattinson", "Denis Villeneuve", "Amazon MGM Studios"]
 regions: ["north-america"]
@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/robert-pattinson-cast-as-james-bond-in-denis-villeneuve-s-bond-26.jpg"
+imageAlt: "Robert Pattinson attends the 'Primetime' Screening during the 83rd Venice International Film Festival at Sala Grande on September 05, 2026 in Venice, Italy"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Robert Pattinson attends the 'Primetime' Screening during the 83rd Venice International Film Festival at Sala Grande on September 05, 2026 in Venice, Italy. Image of Robert Pattinson, not of the events reported."
+imageCredit: "Colleen Sturtevant"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Robert_Pattinson_Venice_Film_Festival_(3x4_cropped).jpg"
+imageFocus: "50% 40%"
 ---
 
 ## Villeneuve Explains the Casting Decision
