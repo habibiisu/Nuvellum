@@ -1,0 +1,82 @@
+{
+  "slug": "robert-pattinson-cast-as-james-bond-in-denis-villeneuve-s-bond-26",
+  "url": "https://www.nuvellum.news/article/robert-pattinson-cast-as-james-bond-in-denis-villeneuve-s-bond-26",
+  "title": "Robert Pattinson cast as James Bond in Denis Villeneuve's Bond 26",
+  "risk": "low",
+  "firstSeenAt": "2026-12-28T03:12:42.114Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-28T03:12:42.114Z",
+      "remoteId": "275",
+      "remoteUrl": "https://t.me/nuvellum/275",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-28T03:12:42.114Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-28T03:12:42.114Z",
+      "remoteId": "6b31d3afcd21efd262ddf4cc",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-28T03:12:42.114Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-28T03:12:42.114Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-28T03:12:42.114Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-28T03:12:42.114Z",
+      "remoteId": "18663217528058727",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-28T03:12:42.114Z"
+    },
+    "threads": {
+      "containerId": "17961622605321818",
+      "containerCreatedAt": "2026-12-28T03:13:11.503Z",
+      "kind": "card",
+      "updatedAt": "2026-12-28T03:12:42.114Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-28T03:12:42.114Z",
+      "remoteId": "18065224121588825",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-28T03:12:42.114Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-28T03:12:42.114Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-28T03:12:42.114Z",
+    "variant": "culture",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
