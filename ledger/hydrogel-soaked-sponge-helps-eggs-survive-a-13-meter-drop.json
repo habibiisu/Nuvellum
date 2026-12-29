@@ -1,0 +1,84 @@
+{
+  "slug": "hydrogel-soaked-sponge-helps-eggs-survive-a-13-meter-drop",
+  "url": "https://www.nuvellum.news/article/hydrogel-soaked-sponge-helps-eggs-survive-a-13-meter-drop",
+  "title": "Hydrogel-soaked sponge helps eggs survive a 13-meter drop",
+  "risk": "low",
+  "firstSeenAt": "2026-12-29T21:29:18.455Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-29T21:29:18.455Z",
+      "remoteId": "278",
+      "remoteUrl": "https://t.me/nuvellum/278",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-29T21:29:18.455Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-29T21:29:18.455Z",
+      "remoteId": "6b342631816c717eb75198e7",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-29T21:29:18.455Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-29T21:29:18.455Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-29T21:29:18.455Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-29T21:29:18.455Z",
+      "remoteId": "17910886239356798",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-29T21:29:18.455Z"
+    },
+    "threads": {
+      "containerId": "17961838308321818",
+      "containerCreatedAt": "2026-12-29T21:29:39.256Z",
+      "kind": "card",
+      "updatedAt": "2026-12-29T21:29:18.455Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-29T21:29:18.455Z",
+      "remoteId": "17996763401865461",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-29T21:29:18.455Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-29T21:29:18.455Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-29T21:29:18.455Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
