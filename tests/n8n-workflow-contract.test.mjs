@@ -67,7 +67,9 @@ const DRAFT = { title: 'Egypt says ceasefire talks will resume on Thursday', dek
   tags: ['Egypt', 'Diplomacy'], bodyMarkdown: sourceText, regions: ['middle-east-north-africa'], countries: ['Egypt'] };
 function runChain(draft, { sensitive = false } = {}) {
   const store = { 'Prepare Source': SOURCE };
-  const parsed = runNode('Parse Draft & Build Markdown', gemini(draft), store);
+  // Every new story has to clear the substance floor: a second outlet or a citation in the body.
+  const draftWithCitation = { ...draft, bodyMarkdown: `${draft.bodyMarkdown}\n\nThe ministry statement is [published here](https://www.bbc.co.uk/news/articles/c1234567890o).` };
+  const parsed = runNode('Parse Draft & Build Markdown', gemini(draftWithCitation), store);
   if (parsed.draftFailed) return { failedClosed: parsed.draftError };
   runNode('Parse Editorial Review', gemini({ approved: true, risk_score: 5, issues: [], sensitive, decision_reason: 'clean' }), store);
   if (sensitive) runNode('Parse Sensitive Verification', gemini({ publishable: true, risk_score: 3, issues: [] }), store);

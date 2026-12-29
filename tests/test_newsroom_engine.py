@@ -138,7 +138,9 @@ def valid_draft():
             "dek": "NASA has reported scientific findings from new observations.",
             "section": "Science", "type": "News", "risk": "low",
             "tags": ["NASA", "research"], "countries": [], "regions": [],
-            "bodyMarkdown": "## Context\n" + SENTENCE * 7 + "\n\n## Findings\n" + SENTENCE * 8}
+            # The publication floor needs a second outlet or a citation in the body; this draft carries the citation.
+            "bodyMarkdown": "## Context\n" + SENTENCE * 7 + "\n\n## Findings\n" + SENTENCE * 8
+                            + "\n\nThe findings are [published here](https://nasa.gov/news/quality-check)."}
 
 
 class SensitiveVerdictTests(unittest.TestCase):

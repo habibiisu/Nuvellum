@@ -100,7 +100,8 @@ import { evaluatePublication, contentPolicyErrors, parseFrontmatter, REQUIRED_CH
 const story = (over = {}) => ({
   title: 'Iran says Strait of Hormuz could reopen within seven days', dek: 'Tehran set out conditions through Qatar.',
   section: 'World', date: '2026-09-26', publishedAt: '2026-09-26T10:05:00Z',
-  bodyMarkdown: 'Iran says it has proposed an agreement to the United States. '.repeat(25),
+  // A story publishes only if it adds something: a second outlet or a citation in the body.
+  bodyMarkdown: 'Iran says it has proposed an agreement to the United States. '.repeat(25) + ' Tehran set out the terms in [its statement](https://www.bbc.co.uk/news/articles/cqgmrr9ekr7ko).',
   tags: ['Iran'], regions: ['middle-east-north-africa'], countries: ['Iran'],
   sourceUrls: ['https://www.bbc.co.uk/news/articles/cqgmrr9ekr7ko?at_medium=RSS'], sourceOutlet: 'BBC', aiArt: true,
   review: { editorialReview: 'passed', risk: 'sensitive' }, verification: { verification: 'cleared' }, ...over
