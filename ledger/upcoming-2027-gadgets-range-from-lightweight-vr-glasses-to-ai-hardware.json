@@ -1,0 +1,84 @@
+{
+  "slug": "upcoming-2027-gadgets-range-from-lightweight-vr-glasses-to-ai-hardware",
+  "url": "https://www.nuvellum.news/article/upcoming-2027-gadgets-range-from-lightweight-vr-glasses-to-ai-hardware",
+  "title": "Upcoming 2027 gadgets range from lightweight VR glasses to AI hardware",
+  "risk": "low",
+  "firstSeenAt": "2026-12-29T03:20:25.165Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-29T03:20:25.165Z",
+      "remoteId": "276",
+      "remoteUrl": "https://t.me/nuvellum/276",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-29T03:20:25.165Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-29T03:20:25.165Z",
+      "remoteId": "6b3326fd28d8733306dcc425",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-29T03:20:25.165Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-29T03:20:25.165Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-29T03:20:25.165Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-29T03:20:25.165Z",
+      "remoteId": "18352217413274646",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-29T03:20:25.165Z"
+    },
+    "threads": {
+      "containerId": "17961743148321818",
+      "containerCreatedAt": "2026-12-29T03:20:52.315Z",
+      "kind": "card",
+      "updatedAt": "2026-12-29T03:20:25.165Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-29T03:20:25.165Z",
+      "remoteId": "18189021574381931",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-29T03:20:25.165Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-29T03:20:25.165Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-29T03:20:25.165Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
