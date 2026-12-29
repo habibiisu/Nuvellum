@@ -95,18 +95,27 @@ for (const { slug, data } of published) {
   if (!/<time datetime="\d{4}-\d{2}-\d{2}T[^"]+">/.test(h)) errors.push(`${slug}: <time datetime> missing`);
   if (!/"@type":"(News)?Article"/.test(h)) errors.push(`${slug}: Article JSON-LD missing`);
   if (GENERIC_ART_RE.test(h)) errors.push(`${slug}: generic section art is rendered as a story image`);
-  // Internal source metadata stays private, but an editor may deliberately
-  // link to a named outlet inside the article body. Do not reject that citation.
+  // The sources line is the page's proof that it reports rather than rewrites: every story that carries
+  // source URLs must link them from the block at the foot of the article. The internal sourceNote and any
+  // other metadata stay private.
   const bodyStart = h.indexOf('id="articleBody"');
   const bodyEnd = h.indexOf('class="story-end"', bodyStart);
   const articleBody = bodyStart >= 0 && bodyEnd > bodyStart ? h.slice(bodyStart, bodyEnd) : '';
-  for (const u of Array.isArray(data.sourceUrls) ? data.sourceUrls : []) {
+  const sources = Array.isArray(data.sourceUrls) ? data.sourceUrls : [];
+  const sourcesStart = h.indexOf('class="story-sources"');
+  const sourcesEnd = h.indexOf('class="story-end"', Math.max(sourcesStart, 0));
+  const sourcesBlock = sourcesStart >= 0 && sourcesEnd > sourcesStart ? h.slice(sourcesStart, sourcesEnd) : '';
+  if (sources.length && !sourcesBlock) errors.push(`${slug}: sources block missing`);
+  for (const u of sources) {
     const escaped = String(u).replace(/&/g, '&amp;');
-    if (h.includes(escaped) && !articleBody.includes('href="' + escaped + '"')) {
-      errors.push(`${slug}: ingestion source ${u} is exposed outside an intentional in-text attribution`);
+    if (sourcesBlock && !sourcesBlock.includes('href="' + escaped + '"')) errors.push(`${slug}: source ${u} is not linked from the sources block`);
+    // A source URL anywhere else on the page (JSON-LD, a data attribute, the source note) is still a leak.
+    const outside = sourcesBlock ? h.split(sourcesBlock).join('') : h;
+    if (outside.includes(escaped) && !articleBody.includes('href="' + escaped + '"')) {
+      errors.push(`${slug}: ingestion source ${u} is exposed outside the sources block or an in-text attribution`);
     }
   }
-  if (h.includes('class="context sources"') || h.includes('"isBasedOn"')) errors.push(`${slug}: public sources block or isBasedOn present`);
+  if (h.includes('class="context sources"') || h.includes('"isBasedOn"')) errors.push(`${slug}: legacy sources block or isBasedOn present`);
   if (data.sourceNote && h.includes(String(data.sourceNote).replace(/&/g, '&amp;'))) errors.push(`${slug}: internal sourceNote is exposed on the page`);
 }
 

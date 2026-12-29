@@ -289,7 +289,55 @@ function newStoryQualityProblems(data, body, { slug, branch, hasAiArt } = {}) {
     else if (!slug.startsWith(m[1])) p.push(`branch slug "${m[1]}" does not match article slug "${slug}"`);
   }
   if (hasAiArt && slug && data.image !== `/generated/ai/${slug}.svg`) p.push(`AI art was committed but image is "${data.image}"`);
+  // Volume alone made the site worse: hundreds of single-source rewrites that search engines will not index.
+  p.push(...substanceProblems(data, body));
   return p;
+}
+
+// ---------------------------------------------------------------------------
+// Adds something: the floor a new story has to clear to be worth publishing
+// ---------------------------------------------------------------------------
+
+// A two-label public suffix is not a domain of its own, so a source under one keeps three labels. A small
+// fixed list beats a dependency here: the check only ever asks "is this the same outlet as that one?".
+const MULTI_LABEL_SUFFIX = new Set(['co.uk','org.uk','ac.uk','gov.uk','com.au','net.au','org.au','co.jp','co.in','co.nz','co.za','com.br','com.mx','com.tr','com.cn','com.sg','com.hk','co.kr','com.eg','com.my','com.pk','com.ng']);
+
+/** The outlet a source URL belongs to: host without www, cut back to its registrable domain. */
+function sourceOutlet(value) {
+  let host;
+  try { host = new URL(String(value).trim()).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; }
+  const labels = host.split('.');
+  if (labels.length <= 2) return host;
+  const suffix = labels.slice(-2).join('.');
+  return MULTI_LABEL_SUFFIX.has(suffix) ? labels.slice(-3).join('.') : suffix;
+}
+
+/** Outbound links written into the article body (markdown links and autolinks), excluding Nuvellum's own. */
+function bodyCitations(body) {
+  const text = String(body || '');
+  const urls = [];
+  for (const m of text.matchAll(/\]\(\s*(https?:\/\/[^)\s]+)/gi)) urls.push(m[1]);
+  for (const m of text.matchAll(/<(https?:\/\/[^>\s]+)>/gi)) urls.push(m[1]);
+  return urls.filter((u) => !/(^|\.)nuvellum\.(?:news|vercel\.app)$/i.test(sourceOutlet(u)));
+}
+
+/**
+ * Why a new story adds nothing its source did not already publish. Empty when it adds something.
+ *
+ * A story may publish when it either reports more than one outlet (so the reader gets comparison, not a
+ * rewrite) or links the reporting it cites from its own text. "A better angle" is the third thing the
+ * editorial standard allows, but no program can judge it, so it is not accepted here: a story that only
+ * has an angle still has to show a second outlet or a citation.
+ */
+function substanceProblems(data, body) {
+  const urls = (Array.isArray(data.sourceUrls) ? data.sourceUrls : []).filter(Boolean);
+  const outlets = new Set(urls.map(sourceOutlet).filter(Boolean));
+  if (outlets.size >= 2) return [];
+  if (bodyCitations(body).length) return [];
+  return [
+    `adds nothing beyond its source: ${outlets.size ? `${outlets.size} outlet` : 'no outlets'} in sourceUrls and no citation in the body; `
+    + 'publish only a story that compares more than one outlet or links the reporting it cites'
+  ];
 }
 
 // ---------------------------------------------------------------------------

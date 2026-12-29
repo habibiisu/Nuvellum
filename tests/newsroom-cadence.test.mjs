@@ -11,12 +11,12 @@ function recent(minutesAgo) {
 }
 
 test('15-minute newsroom schedule uses one story per cadence slot and safe daily cap', () => {
-  assert.equal(DEFAULT_DAILY_CAP, 72);
+  assert.equal(DEFAULT_DAILY_CAP, 4);
   assert.equal(HOURLY_CAP, 1);
   assert.equal(MIN_GAP_MINUTES, 12);
-  assert.equal(dailyCap(''), 72);
-  assert.equal(dailyCap('24'), 24);
-  assert.equal(dailyCap('100'), 72, 'configured cap cannot exceed free-hosting safety limit');
+  assert.equal(dailyCap(''), 4);
+  assert.equal(dailyCap('2'), 2);
+  assert.equal(dailyCap('100'), 4, 'a configured cap cannot raise the ceiling above four a day');
   assert.equal(dailyCap('0'), 0, 'allow an emergency zero cap');
 });
 
@@ -27,10 +27,10 @@ test('automated merge blocked during 12-minute gap, then allowed', () => {
   assert.equal(remainingNow([recent(13)], 72, NOW), 1);
 });
 
-test('rolling daily cap blocks a 73rd publication regardless of time gap', () => {
-  const publications = Array.from({ length: 72 }, (_, i) => recent(15 + i * 15));
-  assert.equal(remainingNow(publications, 72, NOW), 0);
-  assert.equal(remainingNow(publications.slice(0, 71), 72, NOW), 1);
+test('rolling daily cap blocks a fifth publication regardless of time gap', () => {
+  const publications = Array.from({ length: 4 }, (_, i) => recent(15 + i * 15));
+  assert.equal(remainingNow(publications, 4, NOW), 0);
+  assert.equal(remainingNow(publications.slice(0, 3), 4, NOW), 1);
 });
 
 test('irrelevant closed PRs and old publications do not count', () => {
