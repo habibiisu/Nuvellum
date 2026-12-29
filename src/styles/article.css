@@ -95,6 +95,16 @@ body.night .strip-mark{color:var(--wine-ink)}
 .body hr{border:0;border-top:1px solid var(--hair);margin:2em 0}
 .body img{margin:1.4em 0}
 
+/* ---- Sources ---- */
+/* The reporting this story was written from, linked at the foot of the article. Quiet, but a real link: it is
+   what separates a published report from a rewrite with no way back to the original. */
+.story-sources{margin-top:34px;padding-top:12px;border-top:1px solid var(--hair)}
+.story-sources .eyebrow{display:block;margin:0 0 7px}
+.story-sources ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;padding:0;margin:0;font-size:14.5px;line-height:1.4;color:var(--muted)}
+.story-sources li{margin:0}
+.story-sources a{color:var(--wine-ink);border-bottom:1px solid var(--hair);padding-bottom:1px}
+.story-sources a:hover{border-bottom-color:var(--wine-ink)}
+
 /* ---- End of story ---- */
 .story-end{margin-top:46px}
 .end-mark{display:flex;align-items:center;gap:16px;color:var(--wine-ink);margin-bottom:18px}
