@@ -10,9 +10,10 @@
 // - DRY_RUN=1 evaluates and reports without merging.
 // - A PR labelled hold / do-not-publish / needs-human is never merged.
 // - 15-minute cadence: at most one story per MIN_GAP_MINUTES (12) and at most
-//   NUVELLUM_PUBLISH_DAILY_CAP (default and maximum 72) in any rolling 24 hours.
-//   The cap reserves production build headroom for Vercel Hobby (100 deployments/day).
-//   Further approved stories remain open and wait.
+//   NUVELLUM_PUBLISH_DAILY_CAP (default and maximum 4) in any rolling 24 hours.
+//   The ceiling is a content decision: a handful of stories worth indexing beats a stream of
+//   single-source rewrites, which is what search engines stopped indexing. Further approved
+//   stories remain open and wait.
 // - Freshness: newest first. Time-sensitive candidates (News, breaking/developing) that have waited more than
 //   STALE_HOURS (6) are closed as stale with a "stale" label and a comment; the branch and article are kept.
 //   Long-life formats (Explainer, Analysis, Review, Essay, Opinion, Ideas) do not expire this way.

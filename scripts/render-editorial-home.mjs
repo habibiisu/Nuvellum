@@ -21,6 +21,12 @@ const articlesDir = join(root, 'src', 'content', 'articles');
 const homePath = join(buildPublicDir, 'index.html');
 const site = (process.env.SITE_URL || 'https://nuvellum.vercel.app').replace(/\/$/, '');
 
+// WebP derivatives and their intrinsic sizes, written by scripts/optimize-images.mjs. Absent (a dev run
+// without that step) simply means the page falls back to the original file with no srcset.
+const HOME_IMAGES = (() => {
+  try { return JSON.parse(readFileSync(join(root, '.build', 'home-images.json'), 'utf8')); } catch { return {}; }
+})();
+
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
@@ -86,7 +92,25 @@ function meta(article) {
   const parts = [timeTag(article), article.readingTime ? `${esc(article.readingTime)} read` : ''].filter(Boolean);
   return `<div class="story-meta">${parts.join(' <span>•</span> ')}</div>`;
 }
-const img = (article, cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="${art(article)}" alt="${attr(article.imageAlt || article.title)}"${focusAttr(article)} loading="lazy" decoding="async">`;
+// A story image, with the WebP srcset and intrinsic size when the optimizer produced them. The size
+// attributes let the browser reserve the box before the bytes arrive; the stylesheets set the rendered
+// height per slot, so the attributes never distort a picture.
+const CARD_SIZES = '(max-width:620px) 92vw, (max-width:1180px) 46vw, 32vw';
+function imageSource(article, sizes) {
+  const original = art(article);
+  const entry = HOME_IMAGES[original];
+  if (!entry || !Array.isArray(entry.variants) || !entry.variants.length) return { src: original, attrs: '' };
+  const largest = entry.variants[entry.variants.length - 1];
+  // src is only what a browser that ignores srcset downloads, so it is the middle step rather than the
+  // biggest file; a current browser picks from srcset against sizes and usually takes the smallest.
+  const fallback = entry.variants[Math.min(1, entry.variants.length - 1)];
+  const srcset = entry.variants.map(v => `${v.url} ${v.w}w`).join(', ');
+  return { src: fallback.url, attrs: ` srcset="${srcset}" sizes="${sizes}" width="${largest.w}" height="${largest.h}"` };
+}
+const img = (article, cls = '', sizes = CARD_SIZES) => {
+  const { src, attrs } = imageSource(article, sizes);
+  return `<img${cls ? ` class="${cls}"` : ''} src="${src}"${attrs} alt="${attr(article.imageAlt || article.title)}"${focusAttr(article)} loading="lazy" decoding="async">`;
+};
 const BOOKMARK = '<svg viewBox="0 0 17 20" aria-hidden="true"><path d="M2 1.5h13v17l-6.5-5-6.5 5z"/></svg>';
 
 // TEXT-LED: a story without an acceptable image keeps its slot but is set in type (section label,
@@ -516,7 +540,7 @@ ${REVEAL_CSS}
 <main class="shell home-layout">
   <div class="left-col">
     <article class="hero${heroImage ? '' : ' is-text'}">
-      ${heroImage ? `<a href="${route(hero)}"><img src="${heroImage}" alt="${attr(hero.imageAlt || hero.title)}"${focusAttr(hero)}></a>` : MARK}
+      ${heroImage ? `<a href="${route(hero)}">${img(hero, '', '100vw').replace(' loading="lazy"', ' fetchpriority="high"')}</a>` : MARK}
       <div class="hero-copy">
         <div class="hero-kicker">${esc(hero.section)}</div>
         <h1><a href="${route(hero)}">${esc(hero.title)}</a></h1>

@@ -609,6 +609,18 @@ def verify_sensitive(article, candidate, source, api_key):
     return verdict
 
 
+def citation_block(candidate):
+    """The draft renders the reporting it came from.
+
+    A story has to add something to publish: a second outlet, or a link to what it cites. The
+    newsroom works from one source at a time, so it always writes that source into the story. The
+    article page also lists it under Sources; this is the in-text citation a reader can follow.
+    """
+    outlet = str(candidate.get("outlet") or "").strip() or "the original outlet"
+    link = str(candidate["link"]).strip()
+    return f"The reporting this story draws on is [published by {outlet}]({link})."
+
+
 def frontmatter(article, candidate, *, published, verification="", human_review=""):
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     published_at = now.isoformat().replace("+00:00", "Z")
@@ -639,7 +651,7 @@ def frontmatter(article, candidate, *, published, verification="", human_review=
             return json.dumps(v, ensure_ascii=False)
         # The existing frontmatter parser strips only outer quotes.
         return json.dumps(str(v).replace('"', "”").replace("<", "").replace(">", ""), ensure_ascii=False)
-    markdown = "---\n" + "\n".join(f"{key}: {quote(value)}" for key, value in fields) + "\n---\n\n" + article["body"] + "\n"
+    markdown = "---\n" + "\n".join(f"{key}: {quote(value)}" for key, value in fields) + "\n---\n\n" + article["body"] + "\n" + citation_block(candidate) + "\n"
     return slug, markdown
 
 
