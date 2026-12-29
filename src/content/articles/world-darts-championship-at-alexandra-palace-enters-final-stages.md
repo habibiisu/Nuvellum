@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/world-darts-championship-at-alexandra-palace-enters-final-stages.jpg"
+imageAlt: "Entrance to the East Court at Alexandra Palace, London"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Entrance to the East Court at Alexandra Palace, London. Image of Alexandra Palace, not of the events reported."
+imageCredit: "The wub"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Alexandra_Palace_East_Court_entrance_-_2022-09-02.jpg"
 ---
 
 The World Darts Championship at Alexandra Palace has advanced toward its concluding rounds, with daily fixtures broadcast live on dedicated platform Sky Sports Darts. 
