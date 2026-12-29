@@ -1,10 +1,14 @@
 // What happens around an automatic publication, kept pure so it can be tested:
-//  - the daily publication cap that keeps unattended publishing inside the Vercel Hobby deployment budget
-//    (every published story is one production build; the plan allows 100 deployments a day), and
+//  - the daily publication cap that keeps unattended publishing to a volume the reporting can support
+//    (it used to track the Vercel Hobby deployment budget; the ceiling is now set by content quality), and
 //  - which stories still need branded social cards on the social-assets branch.
 
-// Leave room beneath Vercel Hobby's 100-deployment/day budget for other builds.
-export const DEFAULT_DAILY_CAP = 72;
+// Publishing volume is a content decision, not a hosting one. The site's problem is that search engines
+// treat its stories as commodity rewrites: Google has indexed the homepage and none of the stories. Four
+// a day is the ceiling while the newsroom proves it can produce reporting worth indexing; raise it once
+// stories are indexed again. The deployment budget is no longer the limit that binds.
+export const MAX_DAILY_CAP = 4;
+export const DEFAULT_DAILY_CAP = MAX_DAILY_CAP;
 // The newsroom checks every 15 minutes. An approved story may merge after a 12-minute gap,
 // leaving three minutes' tolerance for the usual GitHub Actions scheduling / PR-check drift.
 // HOURLY_CAP is retained as a backwards-compatible name for the per-cadence-slot cap.
@@ -17,7 +21,7 @@ const DAY = 86400000;
 /** The cap from the repository variable; anything unusable falls back to the default, never "unlimited". */
 export function dailyCap(value) {
   const n = Number.parseInt(String(value ?? '').trim(), 10);
-  return Number.isFinite(n) && n >= 0 && n <= DEFAULT_DAILY_CAP ? n : DEFAULT_DAILY_CAP;
+  return Number.isFinite(n) && n >= 0 && n <= MAX_DAILY_CAP ? n : DEFAULT_DAILY_CAP;
 }
 
 /** Automatic publications (merged incoming/** PRs) in the 24 hours before `now`. */
