@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "npm run validate && node scripts/prepare-public.mjs && node scripts/restore-v5.mjs && node scripts/generate-editorial-art.mjs && node scripts/render-editorial-home.mjs && astro dev",
-    "build": "npm run validate && node scripts/prepare-public.mjs && node scripts/restore-v5.mjs && node scripts/generate-editorial-art.mjs && node scripts/render-editorial-home.mjs && astro build && node scripts/instrument-analytics.mjs && node scripts/write-ads-txt.mjs",
+    "dev": "npm run validate && node scripts/prepare-public.mjs && node scripts/restore-v5.mjs && node scripts/generate-editorial-art.mjs && node scripts/optimize-images.mjs && node scripts/render-editorial-home.mjs && astro dev",
+    "build": "npm run validate && node scripts/prepare-public.mjs && node scripts/restore-v5.mjs && node scripts/generate-editorial-art.mjs && node scripts/optimize-images.mjs && node scripts/render-editorial-home.mjs && astro build && node scripts/instrument-analytics.mjs && node scripts/write-ads-txt.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "validate": "node scripts/validate-content.mjs && node scripts/check-n8n-exports.mjs && node scripts/build-n8n-snippets.mjs --check",
@@ -28,7 +28,8 @@
   "devDependencies": {
     "typescript": "5.9.2",
     "@astrojs/check": "0.9.10",
-    "adm-zip": "0.6.1"
+    "adm-zip": "0.6.1",
+    "sharp": "0.35.5"
   },
   "overrides": {
     "css-select": "7.0.0",
