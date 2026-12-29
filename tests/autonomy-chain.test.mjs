@@ -32,7 +32,7 @@ test('the gate dispatches card rendering after merging and waits (never fails) a
   const src = readFileSync('scripts/auto-publish.mjs', 'utf8');
   assert.match(src, /actions\/workflows\/\$\{CARD_WORKFLOW\}\/dispatches/);
   assert.match(src, /CARD_WORKFLOW = 'social-card-assets\.yml'/);
-  assert.match(src, /allowance <= 0/);
+  assert.match(src, /remainingToday\(publications, cap\) <= 0/);
   const wf = readFileSync('.github/workflows/auto-publish.yml', 'utf8');
   assert.match(wf, /actions: write/);
   assert.match(wf, /NUVELLUM_PUBLISH_DAILY_CAP: \$\{\{ vars\.NUVELLUM_PUBLISH_DAILY_CAP \}\}/);
@@ -146,14 +146,14 @@ test('every gate run sweeps all open incoming PRs, so a dropped pending run cann
   assert.doesNotMatch(wf, /HEAD_BRANCH: \$\{\{ github\.event_name == 'workflow_run'/);
 });
 
-test('15-minute cadence: one publication per 12-minute gap, inside the daily cap', () => {
+test('spaced publication: one story per three-hour slot, inside the daily cap', () => {
   assert.equal(HOURLY_CAP, 1);
-  assert.equal(MIN_GAP_MINUTES, 12);
+  assert.equal(MIN_GAP_MINUTES, 180);
   const merged = (minsAgo) => ({ head: { ref: 'incoming/x' }, merged_at: new Date(NOW - minsAgo * 60000).toISOString() });
-  assert.equal(remainingNow([], 24, NOW), 1, 'nothing merged lately: one may go');
-  assert.equal(publishedInLastHour([merged(11)], NOW), 1);
-  assert.equal(remainingNow([merged(11)], 24, NOW), 0, 'previous merge under 12 minutes ago: the rest wait');
-  assert.equal(remainingNow([merged(14)], 24, NOW), 1, 'next quarter-hour slot can merge with jitter tolerance');
+  assert.equal(remainingNow([], 4, NOW), 1, 'nothing merged lately: one may go');
+  assert.equal(publishedInLastHour([merged(179)], NOW), 1);
+  assert.equal(remainingNow([merged(179)], 4, NOW), 0, 'a story published under three hours ago: the rest wait');
+  assert.equal(remainingNow([merged(181)], 4, NOW), 1, 'the next slot opens as the gap expires');
   assert.equal(remainingNow([merged(55), merged(120)], 2, NOW), 0, 'the daily cap still applies');
 });
 

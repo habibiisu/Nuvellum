@@ -30,9 +30,9 @@ test('the ticker has its own kill switch and leaves the existing ones alone', ()
   assert.doesNotMatch(ticker, /contents: write|pull-requests: write/, 'the ticker dispatches, it never writes');
 });
 
-test('the default interval does not outrun the gate publication gap', () => {
+test('the default interval is short enough to catch a publication slot as it opens', () => {
   const interval = Number(ticker.match(/NUVELLUM_TICK_INTERVAL_MINUTES \|\| '(\d+)'/)[1]);
-  assert.ok(interval >= MIN_GAP_MINUTES, `a ${interval}-minute tick would queue inside the ${MIN_GAP_MINUTES}-minute gap`);
+  assert.ok(interval <= MIN_GAP_MINUTES, `a ${interval}-minute tick must land inside the ${MIN_GAP_MINUTES}-minute gap so the next slot is used promptly`);
   assert.ok(interval < 60, 'a slower tick than an hour would leave cleared stories waiting');
   const newsroomEvery = Number(ticker.match(/NUVELLUM_TICK_NEWSROOM_EVERY \|\| '(\d+)'/)[1]);
   assert.ok(newsroomEvery >= 1, 'every tick, or slower');
