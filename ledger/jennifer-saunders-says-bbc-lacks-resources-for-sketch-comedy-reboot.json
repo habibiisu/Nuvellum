@@ -1,0 +1,82 @@
+{
+  "slug": "jennifer-saunders-says-bbc-lacks-resources-for-sketch-comedy-reboot",
+  "url": "https://www.nuvellum.news/article/jennifer-saunders-says-bbc-lacks-resources-for-sketch-comedy-reboot",
+  "title": "Jennifer Saunders says BBC lacks resources for sketch comedy reboot",
+  "risk": "low",
+  "firstSeenAt": "2026-12-29T13:54:00.573Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-29T13:54:00.573Z",
+      "remoteId": "277",
+      "remoteUrl": "https://t.me/nuvellum/277",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-29T13:54:00.573Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-29T13:54:00.573Z",
+      "remoteId": "6b33bb7b2a68e87cc6580449",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-29T13:54:00.573Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-29T13:54:00.573Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-29T13:54:00.573Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-29T13:54:00.573Z",
+      "remoteId": "17974728870077109",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-29T13:54:00.573Z"
+    },
+    "threads": {
+      "containerId": "17961795882321818",
+      "containerCreatedAt": "2026-12-29T13:54:23.990Z",
+      "kind": "card",
+      "updatedAt": "2026-12-29T13:54:00.573Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-29T13:54:00.573Z",
+      "remoteId": "18109972289527855",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-29T13:54:00.573Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-29T13:54:00.573Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-29T13:54:00.573Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
