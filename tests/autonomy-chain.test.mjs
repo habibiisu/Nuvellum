@@ -10,7 +10,7 @@ const iso = (hoursAgo) => new Date(NOW - hoursAgo * H).toISOString();
 
 // ---------- publication cap ----------
 test('daily cap: a usable number or the default, never unlimited', () => {
-  assert.equal(dailyCap('30'), 30);
+  assert.equal(dailyCap('3'), 3);
   assert.equal(dailyCap('0'), 0, 'zero pauses publishing');
   for (const bad of [undefined, '', 'lots', '-1', '999']) assert.equal(dailyCap(bad), DEFAULT_DAILY_CAP);
 });

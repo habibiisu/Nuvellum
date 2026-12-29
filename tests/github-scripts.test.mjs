@@ -14,7 +14,8 @@ const b64 = (s) => Buffer.from(s).toString('base64');
 function md(fields) {
   const normalized = { regions: [], countries: [], ...fields };
   const fm = Object.entries(normalized).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n');
-  return `---\n${fm}\n---\n\n${'A measured, sourced paragraph of reporting with names and figures. '.repeat(20)}\n`;
+  // The publication floor needs a citation in the body or a second outlet; these fixtures carry the citation.
+  return `---\n${fm}\n---\n\n${'A measured, sourced paragraph of reporting with names and figures. '.repeat(20)}\n\nThe figures are from [the original report](https://example.com/report).\n`;
 }
 
 // Minimal GitHub API mock. `state` describes branches, PRs and runs.
@@ -148,7 +149,7 @@ test('auto-publish: merges ONE cleared story per cadence gap, pinned to head SHA
     assert.equal(state.merged[0].merge_method, 'squash');
     assert.equal(state.merged[0].sha, 'sha-low');
     assert.deepEqual(state.deleted, ['incoming/low-1a2b3c4d']);
-    assert.match(r.out, /WAIT {2}3 open incoming PR\(s\): publication limit reached \(1 per cadence slot, 12 min apart; 72 per 24h\)/);
+    assert.match(r.out, /WAIT {2}3 open incoming PR\(s\): publication limit reached \(1 per cadence slot, 12 min apart; 4 per 24h\)/);
     assert.equal(state.prs.find(p => p.number === 2).state, 'open', 'the approved sensitive story waits for the next cadence slot, not for a person');
   } finally { server.close(); }
 });
