@@ -31,7 +31,9 @@ const publishedTime = article.publishedAt && article.publishedAt.startsWith(arti
 const modifiedDate = article.updated || correction?.date || article.date;
 const modifiedTime = article.updated || correction ? `${modifiedDate}T00:00:00Z` : publishedTime;
 // sourceUrls / sourceNote stay in the content metadata for the newsroom, verification and duplicate
-// checks; they are not published on the page. Attribution belongs in the story text where the reporting needs it.
+// checks. The outlet names are published under the byline, and the reporting itself is linked from the
+// sources block at the foot of the story (see story-sources below): a page that never links the
+// reporting it summarises reads as a rewrite, which is why search engines would not index these stories.
 const authorIsDesk = /desk|team|staff/i.test(article.author);
 const articleSchema = {
   '@context':'https://schema.org',
@@ -174,6 +176,17 @@ const tools = [
       <div class="reading-col">
         <div class="body" id="articleBody"><Content /></div>
         {correction && <p class="story-correction" role="note"><strong>Editorial update · {correction.date}:</strong> {correction.note}</p>}
+
+        {sourceLinks.length > 0 && (
+          <section class="story-sources" aria-labelledby="sources-heading">
+            <h2 class="eyebrow" id="sources-heading">Sources</h2>
+            <ul>
+              {sourceLinks.map((source) => (
+                <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <footer class="story-end">
           <div class="end-mark" aria-hidden="true"><span>✦</span></div>
