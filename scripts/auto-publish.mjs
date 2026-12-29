@@ -9,8 +9,9 @@
 // - Nothing is merged unless the repository variable NUVELLUM_AUTOPUBLISH is "on".
 // - DRY_RUN=1 evaluates and reports without merging.
 // - A PR labelled hold / do-not-publish / needs-human is never merged.
-// - 15-minute cadence: at most one story per MIN_GAP_MINUTES (12) and at most
-//   NUVELLUM_PUBLISH_DAILY_CAP (default and maximum 4) in any rolling 24 hours.
+// - Spaced publication: at most one story per MIN_GAP_MINUTES (180, three hours) and at most
+//   NUVELLUM_PUBLISH_DAILY_CAP (default and maximum 4) in any rolling 24 hours. A breaking or
+//   developing story skips the spacing gap — only the daily cap binds it.
 //   The ceiling is a content decision: a handful of stories worth indexing beats a stream of
 //   single-source rewrites, which is what search engines stopped indexing. Further approved
 //   stories remain open and wait.
@@ -22,7 +23,7 @@
 // no push workflows, so nothing downstream would otherwise notice the new story.
 
 import { evaluatePublication, parseFrontmatter, HOLD_LABELS } from './lib/editorial.mjs';
-import { dailyCap, remainingNow, recentClosedPulls, HOURLY_CAP, MIN_GAP_MINUTES, STALE_HOURS, staleReason } from './lib/publication-chain.mjs';
+import { dailyCap, remainingToday, publishedInGap, recentClosedPulls, MIN_GAP_MINUTES, STALE_HOURS, staleReason, isBreaking } from './lib/publication-chain.mjs';
 
 const token = process.env.GITHUB_TOKEN;
 const repo = process.env.GITHUB_REPOSITORY;
@@ -96,9 +97,10 @@ const summary = [];
 const merged = [];
 if (!enabled) console.log('NUVELLUM_AUTOPUBLISH is not "on": evaluating only, nothing will be merged.');
 
-// Publications already made count against the rolling-hour limit and the daily cap. If they cannot be
+// Publications already made count against the spacing gap and the daily cap. If they cannot be
 // counted, nothing is merged this run (fail closed; the next sweep tries again).
-let allowance = 0;
+let publications = [];
+let countingFailed = false;
 try {
   // GitHub sorts closed PRs by updated_at descending, and a PR cannot be
   // merged after its last update. Stop once an older PR is encountered: none
@@ -108,9 +110,9 @@ try {
   const closed = await recentClosedPulls(
     (page) => gh(`/repos/${repo}/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=${page}`)
   );
-  allowance = remainingNow(closed, cap);
+  publications = closed;
 }
-catch (err) { console.warn(`Could not count recent publications (${err.message}); merging nothing this run.`); }
+catch (err) { countingFailed = true; console.warn(`Could not count recent publications (${err.message}); merging nothing this run.`); }
 
 // Freshness sweep: close time-sensitive candidates that have waited too long. Only PRs older than STALE_HOURS
 // are inspected, and held PRs are a person's decision, so they are left alone. Nothing is deleted.
@@ -146,10 +148,10 @@ for (const pr of await candidatePrs()) { // newest first: the freshest approved 
 for (const [i, pr] of candidates.entries()) {
   // Limit reached: everything still open stays queued for the next sweep. Stop here instead of evaluating
   // the rest, so a growing queue cannot exhaust the GITHUB_TOKEN API budget.
-  if (!dryRun && allowance <= 0) {
+  if (!dryRun && (countingFailed || remainingToday(publications, cap) <= 0)) {
     const queued = candidates.length - i;
-    console.log(`WAIT  ${queued} open incoming PR(s): publication limit reached (${HOURLY_CAP} per cadence slot, ${MIN_GAP_MINUTES} min apart; ${cap} per 24h); queued for the next sweep`);
-    summary.push(`| ${queued} open | queued | ${HOURLY_CAP} per ${MIN_GAP_MINUTES} min or ${cap}/24h limit reached |`);
+    console.log(`WAIT  ${queued} open incoming PR(s): daily limit reached (${cap} per 24h); queued for the next sweep`);
+    summary.push(`| ${queued} open | queued | ${cap}/24h limit reached |`);
     break;
   }
   const result = await evaluate(pr);
@@ -207,6 +209,14 @@ for (const [i, pr] of candidates.entries()) {
     summary.push(`| #${pr.number} | ready (dry run) | all rules passed |`);
     continue;
   }
+  // Spacing: a routine story waits for the next slot rather than following the previous one by minutes.
+  // Breaking and developing stories skip this; they are the reason a queue must not hold anything.
+  const urgent = isBreaking(parseFrontmatter((await articleOf(pr)).article) || {});
+  if (!urgent && publishedInGap(publications) > 0) {
+    console.log(`QUEUE ${label}\n      - next publication slot opens within ${MIN_GAP_MINUTES} minutes; this story waits for it`);
+    summary.push(`| #${pr.number} | queued | spaced publication: one story per ${MIN_GAP_MINUTES} minutes |`);
+    continue;
+  }
   try {
     // Pinning `sha` makes GitHub refuse the merge if anything was pushed
     // after this evaluation.
@@ -219,8 +229,8 @@ for (const [i, pr] of candidates.entries()) {
         commit_message: 'Automatically published by the Nuvellum publication gate after editorial clearance and all required repository checks passed.'
       })
     });
-    console.log(`MERGED ${label}`);
-    allowance -= 1;
+    console.log(`MERGED ${label}${urgent ? ' (breaking/developing: spacing gap skipped)' : ''}`);
+    publications = [...publications, { head: { ref: pr.head.ref }, merged_at: new Date().toISOString() }];
     if (result.slug) merged.push(result.slug);
     summary.push(`| #${pr.number} | merged | all rules passed |`);
     if (deleteBranch) {

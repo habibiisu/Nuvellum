@@ -139,7 +139,7 @@ function legalScenario() {
   return state;
 }
 
-test('auto-publish: merges ONE cleared story per cadence gap, pinned to head SHA; the rest stay queued', async () => {
+test('auto-publish: merges ONE cleared story per spacing gap, pinned to head SHA; the rest stay queued', async () => {
   const state = scenario();
   const { server, url } = await mockGitHub(state);
   try {
@@ -149,21 +149,21 @@ test('auto-publish: merges ONE cleared story per cadence gap, pinned to head SHA
     assert.equal(state.merged[0].merge_method, 'squash');
     assert.equal(state.merged[0].sha, 'sha-low');
     assert.deepEqual(state.deleted, ['incoming/low-1a2b3c4d']);
-    assert.match(r.out, /WAIT {2}3 open incoming PR\(s\): publication limit reached \(1 per cadence slot, 12 min apart; 4 per 24h\)/);
-    assert.equal(state.prs.find(p => p.number === 2).state, 'open', 'the approved sensitive story waits for the next cadence slot, not for a person');
+    assert.match(r.out, /QUEUE PR #2[\s\S]*next publication slot opens within 180 minutes/, 'a routine story waits for the next spaced slot');
+    assert.equal(state.prs.find(p => p.number === 2).state, 'open', 'the approved sensitive story waits for the next slot, not for a person');
   } finally { server.close(); }
 });
 
-test('auto-publish: after the cadence gap a verified sensitive story publishes; the legal-risk one stays parked', async () => {
+test('auto-publish: after the spacing gap a verified sensitive story publishes; the legal-risk one stays parked', async () => {
   const state = legalScenario();
   const { server, url } = await mockGitHub(state);
   try {
     await run('auto-publish.mjs', { GITHUB_API_URL: url, NUVELLUM_AUTOPUBLISH: 'on' });
     assert.deepEqual(state.merged.map(m => m.number), [1], 'the low-risk story takes the first slot');
-    state.prs.find(p => p.number === 1).merged_at = new Date(Date.now() - 57 * 60000).toISOString();
+    state.prs.find(p => p.number === 1).merged_at = new Date(Date.now() - 181 * 60000).toISOString();
     await run('auto-publish.mjs', { GITHUB_API_URL: url, NUVELLUM_AUTOPUBLISH: 'on' });
-    assert.deepEqual(state.merged.map(m => m.number), [1, 2], 'the verified sensitive story publishes automatically');
-    state.prs.find(p => p.number === 2).merged_at = new Date(Date.now() - 57 * 60000).toISOString();
+    assert.deepEqual(state.merged.map(m => m.number), [1, 2], 'the verified sensitive story publishes automatically once the gap opens');
+    state.prs.find(p => p.number === 2).merged_at = new Date(Date.now() - 181 * 60000).toISOString();
     const later = await run('auto-publish.mjs', { GITHUB_API_URL: url, NUVELLUM_AUTOPUBLISH: 'on' });
     assert.deepEqual(state.merged.map(m => m.number), [1, 2], 'the legal-risk story never merges on its own');
     assert.match(later.out, /HOLD {2}PR #5[\s\S]*legal-risk hold: reports a death/);
@@ -171,9 +171,9 @@ test('auto-publish: after the cadence gap a verified sensitive story publishes; 
   } finally { server.close(); }
 });
 
-test('auto-publish: the rolling daily cap still applies on top of the cadence limit', async () => {
+test('auto-publish: the rolling daily cap still applies on top of the spacing gap', async () => {
   const state = scenario();
-  const old = (n, mins) => ({ number: 100 + n, state: 'closed', head: { ref: `incoming/old-${n}` }, merged_at: new Date(Date.now() - mins * 60000).toISOString() });
+  const old = (n, mins) => ({ number: 100 + n, state: 'closed', head: { ref: `incoming/old-${n}` }, merged_at: new Date(Date.now() - mins * 60000).toISOString(), updated_at: new Date(Date.now() - mins * 60000).toISOString() });
   state.prs.push(old(1, 90), old(2, 150));
   const { server, url } = await mockGitHub(state);
   try {

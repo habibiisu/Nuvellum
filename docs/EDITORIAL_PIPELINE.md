@@ -52,9 +52,16 @@ The gate also requires all of the following:
 - New automated stories explicitly declare `regions` and `countries`. Missing or malformed geography metadata is held before publication.
 - **The story adds something** (`substanceProblems` in `scripts/lib/newsroom.mjs`): it either reports more than one outlet (`sourceUrls` covering two or more domains) or links the reporting it cites from its own text. The newsroom works from one source at a time, so `scripts/newsroom-engine.py` always writes that source into the story as a closing citation (`citation_block`); a single-source draft therefore publishes, with the link a reader can follow. A single-source rewrite with no citation never publishes, however clean the rest of its metadata is. "A better angle" is allowed by the editorial standard but cannot be judged by a program, so it does not satisfy this on its own.
 
-### Publishing volume
+### Publishing volume and spacing
 
-At most **4 stories a day** (`MAX_DAILY_CAP` in `scripts/lib/publication-chain.mjs`) and at most one per 12 minutes. The ceiling used to track the Vercel Hobby deployment budget; it now tracks what the reporting can support. Search engines indexed the homepage of this site and none of its stories, and a stream of single-source rewrites is what made that happen, so volume is a cost rather than a benefit until stories are being indexed again.
+At most **4 stories a day** (`MAX_DAILY_CAP` in `scripts/lib/publication-chain.mjs`), and at most one story every **three hours** (`MIN_GAP_MINUTES`). The ceiling used to track the Vercel Hobby deployment budget; it now tracks what the reporting can support. Search engines indexed the homepage of this site and none of its stories, and a stream of single-source rewrites is what made that happen, so volume is a cost rather than a benefit until stories are being indexed again.
+
+The spacing matters as much as the ceiling. GitHub delivers this repository's scheduled workflows two or three times a day whatever their cron asks for, so a run that clears three stories used to publish all three within half an hour and leave the front page untouched for eight. One story per three-hour slot spreads the same four across the day.
+
+Two rules keep the spacing from becoming its own problem:
+
+- The gap stays well inside the stale window (3 hours against `STALE_HOURS` 6), so a story waiting for a slot is never closed as stale while it waits. `publication-chain.mjs` checks the two constants against each other at import.
+- A story explicitly flagged **breaking** or **developing** (`isBreaking`) skips the spacing gap and is limited only by the daily cap. Plain `News` does not qualify — nearly every automated story is News, and treating that as urgent would make the spacing meaningless.
 
 Failed or uncertain stories never publish, and this is enforced in two places:
 
@@ -81,7 +88,7 @@ The deterministic escalation that marks a story sensitive in the first place is 
 
 - One run submits up to `--max-submissions` stories (default 3) from up to `--max-candidates` candidates (default 6), inside the per-run Gemini request budget. A run that exhausts the budget stops cleanly and reports `gemini_budget_exhausted`.
 - GitHub's scheduler is best-effort. Measured 2026-11-08 to 2026-12-12, this workflow ran two or three times a day whatever its cron asked for, and every other scheduled workflow in the repository behaved the same way, so the cadence is a platform limit rather than a cron bug. The workflow keeps the cron and also accepts `workflow_dispatch` with `mode: production`, which runs the same production path (`--write`, auto-publish, kill switch honoured). An external scheduler can drive that mode when GitHub drops runs.
-- The publication gate still merges at most one story per 12 minutes and at most four a day, so a multi-story run cannot publish more than the daily ceiling.
+- The publication gate still merges at most one story every three hours and at most four a day, so a multi-story run cannot publish more than the daily ceiling.
 
 ## What a published story shows
 

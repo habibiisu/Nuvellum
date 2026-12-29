@@ -10,25 +10,32 @@ function recent(minutesAgo) {
   return { head: { ref: 'incoming/editorial-story-abc12345' }, merged_at: new Date(NOW - minutesAgo * 60_000).toISOString() };
 }
 
-test('15-minute newsroom schedule uses one story per cadence slot and safe daily cap', () => {
+test('the newsroom publishes one story per three-hour slot, inside a safe daily cap', () => {
   assert.equal(DEFAULT_DAILY_CAP, 4);
   assert.equal(HOURLY_CAP, 1);
-  assert.equal(MIN_GAP_MINUTES, 12);
+  assert.equal(MIN_GAP_MINUTES, 180);
   assert.equal(dailyCap(''), 4);
   assert.equal(dailyCap('2'), 2);
   assert.equal(dailyCap('100'), 4, 'a configured cap cannot raise the ceiling above four a day');
   assert.equal(dailyCap('0'), 0, 'allow an emergency zero cap');
 });
 
-test('automated merge blocked during 12-minute gap, then allowed', () => {
-  assert.equal(publishedInLastHour([recent(11)], NOW), 1);
-  assert.equal(remainingNow([recent(11)], 72, NOW), 0);
-  assert.equal(publishedInLastHour([recent(13)], NOW), 0);
-  assert.equal(remainingNow([recent(13)], 72, NOW), 1);
+test('automated merge blocked during the three-hour gap, then allowed', () => {
+  assert.equal(publishedInLastHour([recent(179)], NOW), 1);
+  assert.equal(remainingNow([recent(179)], 4, NOW), 0);
+  assert.equal(publishedInLastHour([recent(181)], NOW), 0);
+  assert.equal(remainingNow([recent(181)], 4, NOW), 1);
+});
+
+test('a breaking story skips the spacing gap but not the daily cap', () => {
+  assert.equal(remainingNow([recent(30)], 4, NOW, true), 1, 'breaking news is never queued behind a feature');
+  assert.equal(remainingNow([recent(30)], 4, NOW, false), 0);
+  const fourToday = [recent(30), recent(200), recent(400), recent(600)];
+  assert.equal(remainingNow(fourToday, 4, NOW, true), 0, 'the daily cap still binds a breaking story');
 });
 
 test('rolling daily cap blocks a fifth publication regardless of time gap', () => {
-  const publications = Array.from({ length: 4 }, (_, i) => recent(15 + i * 15));
+  const publications = Array.from({ length: 4 }, (_, i) => recent(200 + i * 200));
   assert.equal(remainingNow(publications, 4, NOW), 0);
   assert.equal(remainingNow(publications.slice(0, 3), 4, NOW), 1);
 });

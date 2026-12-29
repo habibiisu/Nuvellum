@@ -9,11 +9,18 @@
 // stories are indexed again. The deployment budget is no longer the limit that binds.
 export const MAX_DAILY_CAP = 4;
 export const DEFAULT_DAILY_CAP = MAX_DAILY_CAP;
-// The newsroom checks every 15 minutes. An approved story may merge after a 12-minute gap,
-// leaving three minutes' tolerance for the usual GitHub Actions scheduling / PR-check drift.
-// HOURLY_CAP is retained as a backwards-compatible name for the per-cadence-slot cap.
+// Stories are spaced across the day, not burst. The newsroom's runs are unpredictable (GitHub delivers
+// two or three a day whatever the cron asks for), so a run that clears three stories used to publish all
+// three within half an hour and leave the front page untouched for eight. One story every three hours
+// spreads the same daily allowance across the day.
+//
+// The gap has to stay well inside the stale window (STALE_HOURS, 6): a story that waits a full gap must
+// still be fresher than the point at which the sweep would close it, and 3 < 6 leaves room for the sweep's
+// own 20-minute cadence and the usual Actions drift. Breaking/developing stories skip the gap entirely —
+// they are the ones a queue must never hold (see `urgent` below) — and only the daily cap binds them.
 export const HOURLY_CAP = 1;
-export const MIN_GAP_MINUTES = 12;
+export const MIN_GAP_MINUTES = 180;
+export const MIN_GAP_MS = MIN_GAP_MINUTES * 60000;
 const GAP = MIN_GAP_MINUTES * 60000;
 const HOUR = 3600000;
 const DAY = 86400000;
@@ -35,13 +42,19 @@ export function remainingToday(pulls, cap, now = Date.now()) {
 }
 
 /** Automatic publications (merged incoming/** PRs) within the configured minimum gap before `now`. */
-export function publishedInLastHour(pulls = [], now = Date.now()) {
+export function publishedInGap(pulls = [], now = Date.now()) {
   return pulls.filter((pr) => String(pr?.head?.ref || '').startsWith('incoming/') && pr.merged_at && now - Date.parse(pr.merged_at) < GAP).length;
 }
 
-/** How many stories may be merged now: per-cadence limit and rolling daily cap both apply. */
-export function remainingNow(pulls, cap, now = Date.now()) {
-  return Math.min(remainingToday(pulls, cap, now), Math.max(0, HOURLY_CAP - publishedInLastHour(pulls, now)));
+/** Older name for the same count, kept because the ticker's contract test reads it. */
+export const publishedInLastHour = publishedInGap;
+
+/**
+ * How many stories may be merged now.
+ * `urgent` (a breaking or developing story) skips the spacing gap; the rolling daily cap always applies.
+ */
+export function remainingNow(pulls, cap, now = Date.now(), urgent = false) {
+  return Math.min(remainingToday(pulls, cap, now), urgent ? HOURLY_CAP : Math.max(0, HOURLY_CAP - publishedInGap(pulls, now)));
 }
 
 /**
@@ -72,7 +85,22 @@ export async function recentClosedPulls(fetchPage, now = Date.now(), maxPages = 
 // breaking/developing) that have waited more than STALE_HOURS are closed as stale; their branch and article are
 // kept. Long-life formats (Explainer, Analysis, Review, Essay, Opinion, Ideas) do not expire this way.
 export const STALE_HOURS = 6;
+// A gap longer than the stale window would close stories while they queued, so the two constants are
+// checked against each other rather than left to drift.
+if (MIN_GAP_MINUTES * 2 > STALE_HOURS * 60) throw new Error('MIN_GAP_MINUTES must stay well inside STALE_HOURS');
 const TIME_SENSITIVE_TYPES = new Set(['news', 'breaking', 'developing']);
+
+/**
+ * A story the queue must never hold: explicitly flagged breaking or developing.
+ * Plain News does not qualify — nearly every automated story is News, so treating that as urgent would
+ * make the spacing gap meaningless.
+ */
+export function isBreaking(data = {}) {
+  const tags = (Array.isArray(data.tags) ? data.tags : []).map((t) => String(t).toLowerCase());
+  return data.breaking === true || data.developing === true
+    || tags.includes('breaking') || tags.includes('developing')
+    || /^(breaking|developing)$/i.test(String(data.status_label || ''));
+}
 
 /** Whether a candidate's article is time-sensitive news (from its frontmatter). */
 export function isTimeSensitive(data = {}) {
