@@ -26,6 +26,10 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Full history: the build dates each story from the commit that published it
+          # (scripts/lib/publication-times.mjs), which needs the merge commits, not just the tip.
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
