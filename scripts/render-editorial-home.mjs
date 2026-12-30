@@ -7,6 +7,7 @@ import { WORLD_MAP_GROUPS, WORLD_MAP_VIEWBOX } from '../src/lib/world-map-data.j
 import { THEME_HEAD, THEME_BODY } from '../src/lib/theme-boot.js';
 import { storyImage } from '../src/lib/story-image.js';
 import { selectHome, loadPublished, selectAcrossDesks, LATEST_ROWS } from './lib/home-selection.mjs';
+import { readPublicationTimes, withPublicationTimes } from './lib/publication-times.mjs';
 import { mastheadSections } from '../src/lib/section-nav.js';
 
 // Crop focus for backfilled article images (scripts/backfill-article-images.mjs).
@@ -58,8 +59,11 @@ const LEAD_PIN = (() => {
 })();
 
 // Placement rules live in scripts/lib/home-selection.mjs (tested there). Every published story takes part,
-// manual (Editorial Desk) and automated (newsroom) alike.
-const { articles, world, hero, supporting, onTop, latestFilters, focusStories } = selectHome(loadPublished(articlesDir), LEAD_PIN);
+// manual (Editorial Desk) and automated (newsroom) alike. Displayed publish times come from the commit that
+// published each story (scripts/lib/publication-times.mjs), not from the newsroom's draft stamp, so a story
+// merged hours after it was drafted is not shown as older than it is.
+const publicationTimes = readPublicationTimes();
+const { articles, world, hero, supporting, onTop, latestFilters, focusStories } = selectHome(withPublicationTimes(loadPublished(articlesDir), publicationTimes), LEAD_PIN);
 const [focusLead, ...focusSide] = focusStories;
 
 const regionMap = storiesByRegion(articles);
