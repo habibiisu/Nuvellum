@@ -1,5 +1,18 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { storyImage } from './story-image.js';
 import { readingTime } from './reading-time.js';
+
+// When each story actually went live, from the commit that published it (scripts/derive-publication-times.mjs).
+// The newsroom stamps publishedAt at draft time and the publication gate merges hours later, so the file's
+// own stamp can age a story that has only just appeared. Display only: the frontmatter is never rewritten.
+// Absent (a dev run without the build step) simply keeps the frontmatter time.
+const publicationTimes: Record<string, string> = (() => {
+  try {
+    const data = JSON.parse(readFileSync(join(process.cwd(), '.build', 'publication-times.json'), 'utf8'));
+    return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+  } catch { return {}; }
+})();
 
 export type ArticleHeading = {
   depth: number;
@@ -61,6 +74,7 @@ export async function getArticles(): Promise<Article[]> {
       // '' means no acceptable image: every surface then sets the story text-led.
       article.image = storyImage(article);
       if (!article.image) article.imageAlt = '';
+      if (publicationTimes[slug]) article.publishedAt = publicationTimes[slug];
       return article;
     })
     .filter((a) => a.status === 'published')
