@@ -1,0 +1,82 @@
+{
+  "slug": "world-darts-championship-at-alexandra-palace-enters-final-stages",
+  "url": "https://www.nuvellum.news/article/world-darts-championship-at-alexandra-palace-enters-final-stages",
+  "title": "World Darts Championship at Alexandra Palace enters final stages",
+  "risk": "low",
+  "firstSeenAt": "2026-12-30T09:48:37.956Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-30T09:48:37.956Z",
+      "remoteId": "280",
+      "remoteUrl": "https://t.me/nuvellum/280",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-30T09:48:37.956Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-30T09:48:37.956Z",
+      "remoteId": "6b34d37aea7c68aecb0ee9a7",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-30T09:48:37.956Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-30T09:48:37.956Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-30T09:48:37.956Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-30T09:48:37.956Z",
+      "remoteId": "17967603716997359",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-30T09:48:37.956Z"
+    },
+    "threads": {
+      "containerId": "17961891342321818",
+      "containerCreatedAt": "2026-12-30T09:49:01.751Z",
+      "kind": "card",
+      "updatedAt": "2026-12-30T09:48:37.956Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-30T09:48:37.956Z",
+      "remoteId": "18134045248907683",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-30T09:48:37.956Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-30T09:48:37.956Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-30T09:48:37.956Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
