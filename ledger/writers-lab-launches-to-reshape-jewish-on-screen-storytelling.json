@@ -1,0 +1,82 @@
+{
+  "slug": "writers-lab-launches-to-reshape-jewish-on-screen-storytelling",
+  "url": "https://www.nuvellum.news/article/writers-lab-launches-to-reshape-jewish-on-screen-storytelling",
+  "title": "writers lab launches to reshape jewish on-screen storytelling",
+  "risk": "sensitive",
+  "firstSeenAt": "2026-12-30T02:09:19.560Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-30T02:09:19.560Z",
+      "remoteId": "279",
+      "remoteUrl": "https://t.me/nuvellum/279",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-30T02:09:19.560Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-30T02:09:19.560Z",
+      "remoteId": "6b3467d3f825697b228b59cb",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-30T02:09:19.560Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-30T02:09:19.560Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-30T02:09:19.560Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-30T02:09:19.560Z",
+      "remoteId": "18040298672696640",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-30T02:09:19.560Z"
+    },
+    "threads": {
+      "containerId": "17961853830321818",
+      "containerCreatedAt": "2026-12-30T02:09:43.862Z",
+      "kind": "card",
+      "updatedAt": "2026-12-30T02:09:19.560Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-30T02:09:19.560Z",
+      "remoteId": "18122689096818925",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-30T02:09:19.560Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-30T02:09:19.560Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-30T02:09:19.560Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
