@@ -80,7 +80,7 @@ jobs:
           for slug in $SLUGS; do
             node engines/distribution/cli.mjs --slug "$slug"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: steps.stories.outputs.slugs != ''
         with:
           name: social-drafts-${{ github.run_id }}
