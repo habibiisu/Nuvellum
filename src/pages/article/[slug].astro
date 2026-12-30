@@ -7,7 +7,7 @@ import Story from '../../components/Story.astro';
 import '../../styles/article.css';
 import { getArticles, slugify } from '../../lib/articles';
 import { selectRelatedStories } from '../../lib/related-stories.js';
-import { initials, longDate } from '../../lib/interior';
+import { initials, longDate, isoDate } from '../../lib/interior';
 import { imageCredit, imageFocus } from '../../lib/image-credits.js';
 import corrections from '../../data/editorial-corrections.json';
 
@@ -27,7 +27,8 @@ const site = Astro.site ?? new URL('https://nuvellum.vercel.app');
 const articleUrl = new URL(`/article/${article.slug}`, site).toString();
 const imageUrl = article.image ? new URL(article.image, site).toString() : '';
 // publishedAt (automated stories) is the real publication time; older stories only have a date.
-const publishedTime = article.publishedAt && article.publishedAt.startsWith(article.date) ? article.publishedAt : `${article.date}T00:00:00Z`;
+// isoDate accepts it only when it belongs to the story's own date, within the validator's tolerance.
+const publishedTime = isoDate(article);
 const modifiedDate = article.updated || correction?.date || article.date;
 const modifiedTime = article.updated || correction ? `${modifiedDate}T00:00:00Z` : publishedTime;
 // sourceUrls / sourceNote stay in the content metadata for the newsroom, verification and duplicate
