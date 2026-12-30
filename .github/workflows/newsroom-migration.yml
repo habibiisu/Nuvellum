@@ -91,7 +91,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ssh-key: ${{ (inputs.mode == 'submit_for_review' || inputs.mode == 'production' || github.event_name == 'schedule') && secrets.NUVELLUM_DEPLOY_KEY || '' }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - uses: actions/setup-python@v7
