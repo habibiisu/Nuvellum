@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/marvel-studios-developing-canon-map-database-for-mcu-writers.jpg"
+imageAlt: "The Frank G. Wells Building at the Walt Disney Studios in Burbank, California. Photographed by user Coolcaesar on November 8, 2014"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: The Frank G. Wells Building at the Walt Disney Studios in Burbank, California. Photographed by user Coolcaesar on November 8, 2014. Image of Marvel Studios, not of the events reported."
+imageCredit: "Coolcaesar"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Frankgwellsbuilding.JPG"
 ---
 
 ## Building a centralized franchise database
