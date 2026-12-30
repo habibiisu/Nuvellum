@@ -4,6 +4,41 @@ Append new entries at the top. Record what changed, the commits, the tests with 
 
 ---
 
+## 2026-12-30: Show when a story was published, not when it was drafted
+
+**What changed.** The newsroom stamps `publishedAt` when it writes a draft, but a story only goes
+live when the publication gate squash-merges its PR, and the gate deliberately spaces stories three
+hours apart. A story merged at 08:31 carried `publishedAt` 02:53, so the front page aged it by six
+hours the moment it appeared (13 of 344 stamped stories had merged more than six hours after their
+draft, the worst by 20h10m). The displayed publication time now comes from the commit that published
+the story:
+
+- `scripts/lib/publication-times.mjs` — maps each story to the date of the first commit that added
+  its file to `main` (`git log --first-parent --diff-filter=A`), which for the gate's squash merges
+  is the merge itself. A time is used only when it cannot precede the draft, is not in the future,
+  and is within 72 hours of the draft (a migration or backfill re-adds old files, and dating those to
+  the backfill would make an old story look new). Commits at a shallow clone's boundary are skipped,
+  and a build without git history keeps the frontmatter time.
+- `scripts/derive-publication-times.mjs` — build step, writes `.build/publication-times.json`. It
+  deepens a shallow clone first (best effort), so a Vercel build gets exact times too.
+- `scripts/render-editorial-home.mjs` and `src/lib/articles.ts` apply the map before ordering, so the
+  homepage age labels, `<time>` elements, article `datePublished`, `article:published_time` and the
+  sitemap all agree.
+- `src/lib/interior.ts` / `src/pages/article/[slug].astro`: a publish time is accepted for display
+  when it is within the validator's 36-hour tolerance of the story date, so a story merged just after
+  midnight keeps its real time instead of falling back to midnight.
+- `.github/workflows/build.yml`: `fetch-depth: 0`, so CI sees the merge commits.
+
+Nothing in the frontmatter is rewritten and the gate is untouched: it still merges exactly the file
+it validated at the pinned head SHA, which is why the time is derived at build time instead of being
+stamped at merge time.
+
+**Tests.** `tests/publication-times.test.mjs` (7 tests: first-addition parsing, the real 2026-12-30
+case, refused times, shallow/no-git fallbacks, and a real temporary repository where a later edit does
+not move the publication time).
+
+---
+
 ## 2026-12-19: Ticker, masthead and image-credit fixes
 
 **What changed.** Three visible defects the owner and the site audit found:

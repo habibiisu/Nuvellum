@@ -192,7 +192,9 @@ test('images: manual stories show only their own image; text-led ones produce no
 
 test('renderer and legacy injector both place every origin, and never emit an image without a source', () => {
   const renderer = readFileSync(new URL('../scripts/render-editorial-home.mjs', import.meta.url), 'utf8');
-  assert.match(renderer, /selectHome\(loadPublished\(articlesDir\), LEAD_PIN\)/);
+  // Displayed publish times are applied to the loaded stories first (scripts/lib/publication-times.mjs),
+  // so the shared selection call may be wrapped; every origin still goes through it.
+  assert.match(renderer, /selectHome\((?:withPublicationTimes\()?loadPublished\(articlesDir\)/);
   assert.doesNotMatch(renderer, /origin\s*===\s*'automation'/);
   const injector = readFileSync(new URL('../scripts/inject-home-content.mjs', import.meta.url), 'utf8');
   assert.doesNotMatch(injector, /\.filter\(a => a\.origin === 'automation'\)/, 'no origin filter on homepage stories');

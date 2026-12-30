@@ -11,7 +11,15 @@ export const shortDate = (a: Article) => day(a).toLocaleDateString('en-GB', { da
 export const dayMonth = (a: Article) => day(a).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...UTC });
 export const weekday = (a: Article) => day(a).toLocaleDateString('en-GB', { weekday: 'long', ...UTC });
 export const longDate = (a: Article) => day(a).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', ...UTC });
-export const isoDate = (a: Article) => (a.publishedAt && a.publishedAt.startsWith(a.date) ? a.publishedAt : `${a.date}T00:00:00Z`);
+// The story's real publication time when it belongs to its own date, within the same 36-hour tolerance the
+// content validator applies (scripts/lib/article-rules.mjs), so a story merged just after midnight still
+// shows the moment it went live rather than midnight on its story date.
+export const isoDate = (a: Article) => {
+  const at = Date.parse(a.publishedAt || '');
+  if (!Number.isFinite(at)) return `${a.date}T00:00:00Z`;
+  if (Math.abs(at - Date.parse(`${a.date}T12:00:00Z`)) > 36 * 3600e3) return `${a.date}T00:00:00Z`;
+  return new Date(at).toISOString().replace(/\.\d{3}Z$/, 'Z');
+};
 
 export function initials(name: string) {
   const words = String(name || '').replace(/^By\s+/i, '').replace(/^Nuvellum\s+/i, '').split(/[\s.]+/).filter(Boolean);
