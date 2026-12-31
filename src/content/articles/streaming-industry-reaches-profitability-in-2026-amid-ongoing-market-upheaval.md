@@ -6,7 +6,7 @@ type: "News"
 author: "Nuvellum Global Desk"
 date: "2026-12-31"
 publishedAt: "2026-12-31T01:07:06Z"
-readingTime: "2 min"
+readingTime: "1 min"
 status: "published"
 tags: ["streaming", "entertainment", "media business", "television"]
 regions: ["north-america", "europe-central-asia"]
