@@ -1,0 +1,79 @@
+{
+  "slug": "nasa-astronomy-picture-of-the-day-highlights-a-year-of-rocket-launches",
+  "url": "https://www.nuvellum.news/article/nasa-astronomy-picture-of-the-day-highlights-a-year-of-rocket-launches",
+  "title": "Nasa astronomy picture of the day highlights a year of rocket launches",
+  "risk": "low",
+  "firstSeenAt": "2026-12-31T15:40:27.944Z",
+  "platforms": {
+    "telegram": {
+      "status": "queued",
+      "attempts": 1,
+      "error": "telegram: TypeError",
+      "reason": "will retry",
+      "updatedAt": "2026-12-31T15:40:27.944Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T15:40:27.944Z",
+      "remoteId": "6b36776f6fcef7f14c9be461",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-31T15:40:27.944Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-31T15:40:27.944Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-31T15:40:27.944Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T15:40:27.944Z",
+      "remoteId": "18215640343367162",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-31T15:40:27.944Z"
+    },
+    "threads": {
+      "containerId": "17962070748321818",
+      "containerCreatedAt": "2026-12-31T15:40:53.549Z",
+      "kind": "card",
+      "updatedAt": "2026-12-31T15:40:27.944Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T15:40:27.944Z",
+      "remoteId": "18125781679950129",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-31T15:40:27.944Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-31T15:40:27.944Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-31T15:40:27.944Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
