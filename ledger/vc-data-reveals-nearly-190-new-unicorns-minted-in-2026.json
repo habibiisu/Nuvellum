@@ -1,0 +1,82 @@
+{
+  "slug": "vc-data-reveals-nearly-190-new-unicorns-minted-in-2026",
+  "url": "https://www.nuvellum.news/article/vc-data-reveals-nearly-190-new-unicorns-minted-in-2026",
+  "title": "VC data reveals nearly 190 new unicorns minted in 2026",
+  "risk": "low",
+  "firstSeenAt": "2026-12-31T21:56:11.818Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T21:56:11.818Z",
+      "remoteId": "283",
+      "remoteUrl": "https://t.me/nuvellum/283",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-31T21:56:11.818Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T21:56:11.818Z",
+      "remoteId": "6b36cf7ebb0f54f22d1aef81",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-31T21:56:11.818Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-31T21:56:11.818Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-31T21:56:11.818Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T21:56:11.818Z",
+      "remoteId": "18104721926404182",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-31T21:56:11.818Z"
+    },
+    "threads": {
+      "containerId": "17962123308321818",
+      "containerCreatedAt": "2026-12-31T21:56:37.558Z",
+      "kind": "card",
+      "updatedAt": "2026-12-31T21:56:11.818Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T21:56:11.818Z",
+      "remoteId": "18082732067763589",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-31T21:56:11.818Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-31T21:56:11.818Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-31T21:56:11.818Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
