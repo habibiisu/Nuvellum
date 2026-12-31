@@ -18,6 +18,16 @@ risk: "sensitive"
 editorialReview: "passed"
 reviewedBy: "Nuvellum Verification Pipeline"
 verification: "cleared"
+image: "/uploads/articles/un-chief-praises-lebanon-peacekeepers-ahead-of-mandate-expiry.jpg"
+imageAlt: "Glomdalsmuseet Anno (Museum Elverum Norway 2025 03 26) Norwegian army International operations Soldier uniform personal equipment 2012 standard UN uniform cap neckerchief Lebanon Flag Normedcoy 1979 81 Medals IMG 5173"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Glomdalsmuseet Anno (Museum Elverum Norway 2025 03 26) Norwegian army International operations Soldier uniform personal equipment 2012 standard UN uniform cap neckerchief Lebanon Flag Normedcoy 1979 81 Medals IMG 5173"
+imageCredit: "Wolfmann"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Glomdalsmuseet_Anno_(Museum_Elverum_Norway_2025-03-26)_Norwegian_army_International_operations_Soldier_uniform_personal_equipment_2012_standard_UN_uniform_cap_neckerchief_Lebanon_Flag_Normedcoy_1979-81_Medals_IMG_5173.jpg"
+imageFocus: "50% 40%"
 ---
 
 ## Tribute to UNIFIL
