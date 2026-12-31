@@ -1,0 +1,84 @@
+{
+  "slug": "premier-league-transfer-notebook-latest-january-window-rumors",
+  "url": "https://www.nuvellum.news/article/premier-league-transfer-notebook-latest-january-window-rumors",
+  "title": "Premier League transfer notebook: Latest January window rumors",
+  "risk": "low",
+  "firstSeenAt": "2026-12-31T07:11:54.034Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T07:11:54.034Z",
+      "remoteId": "281",
+      "remoteUrl": "https://t.me/nuvellum/281",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-31T07:11:54.034Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T07:11:54.034Z",
+      "remoteId": "6b36003f5871fb99d5b9b1b7",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-31T07:11:54.034Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-31T07:11:54.034Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-31T07:11:54.034Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T07:11:54.034Z",
+      "remoteId": "18202609393396521",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-31T07:11:54.034Z"
+    },
+    "threads": {
+      "containerId": "17962012095321818",
+      "containerCreatedAt": "2026-12-31T07:12:21.790Z",
+      "kind": "card",
+      "updatedAt": "2026-12-31T07:11:54.034Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T07:11:54.034Z",
+      "remoteId": "18426819466085835",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-31T07:11:54.034Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-31T07:11:54.034Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-31T07:11:54.034Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
