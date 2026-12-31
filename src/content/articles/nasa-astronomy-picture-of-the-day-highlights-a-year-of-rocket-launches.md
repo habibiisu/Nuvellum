@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/nasa-astronomy-picture-of-the-day-highlights-a-year-of-rocket-launches.jpg"
+imageAlt: "NASA Wallops Supports First Rocket Lab HASTE Launch of 2026 (pad image feb 2026)"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: NASA Wallops Supports First Rocket Lab HASTE Launch of 2026 (pad image feb 2026)"
+imageCredit: "NASA/Danielle Johnson"
+imageLicense: "Public domain"
+imageLicenseUrl: "https://commons.wikimedia.org/wiki/File:NASA_Wallops_Supports_First_Rocket_Lab_HASTE_Launch_of_2026_(pad-image-feb-2026).jpg"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:NASA_Wallops_Supports_First_Rocket_Lab_HASTE_Launch_of_2026_(pad-image-feb-2026).jpg"
+imageFocus: "50% 40%"
 ---
 
 ## Capturing the Space Coast from Orlando
