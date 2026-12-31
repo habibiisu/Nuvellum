@@ -1,0 +1,35 @@
+name: IndexNow
+
+# Tells Bing, Yandex, Naver and Seznam about a story the moment it is published.
+# Google ignores IndexNow: it reads /news-sitemap.xml and /sitemap.xml instead.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/articles/**.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The job diffs HEAD^..HEAD to find the stories this push published.
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Submit new stories to IndexNow
+        env:
+          INDEXNOW_ORIGIN: https://www.nuvellum.news
+        run: node scripts/indexnow.mjs --wait-seconds 240

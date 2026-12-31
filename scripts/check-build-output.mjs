@@ -122,7 +122,7 @@ for (const { slug, data } of published) {
 // Sitemap: every published article, each with lastmod.
 const sitemap = read('sitemap.xml');
 for (const { slug } of published) {
-  if (!new RegExp(`<loc>${sitePattern}/article/${slug}</loc><lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod>`).test(sitemap)) errors.push(`sitemap: ${slug} missing or without lastmod`);
+  if (!new RegExp(`<loc>${sitePattern}/article/${slug}</loc><lastmod>\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z</lastmod>`).test(sitemap)) errors.push(`sitemap: ${slug} missing or without a full lastmod datetime`);
 }
 
 // Private admin shell: present, never indexed or listed, no third-party scripts, and nothing secret-shaped in it.
@@ -139,6 +139,33 @@ if (/\/admin/.test(sitemap)) errors.push('sitemap: /admin must not be listed');
 const robots = read('robots.txt');
 if (!/^Disallow: \/admin$/m.test(robots) || !/^Disallow: \/api\/$/m.test(robots)) errors.push('robots.txt: /admin and /api/ must be disallowed');
 if (/href="\/admin"/.test(home)) errors.push('index.html: the admin must not be linked from the public site');
+
+// News sitemap: the last 48 hours in the Google News format, declared in robots.txt.
+// Google treats a news sitemap that is really the whole archive as a mistake, so the
+// window, the required fields and the publication name are checked here.
+if (!existsSync(join(dist, 'news-sitemap.xml'))) errors.push('news-sitemap.xml: missing');
+else {
+  const news = read('news-sitemap.xml');
+  if (!news.includes('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"')) errors.push('news-sitemap.xml: news namespace missing');
+  const entries = news.split('<url>').slice(1);
+  if (entries.length > 1000) errors.push(`news-sitemap.xml: ${entries.length} URLs, over the 1000 Google allows`);
+  for (const entry of entries) {
+    if (!/<news:publication_date>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z<\/news:publication_date>/.test(entry)) errors.push('news-sitemap.xml: an entry has no W3C publication date');
+    if (!entry.includes('<news:name>Nuvellum</news:name>')) errors.push('news-sitemap.xml: an entry has the wrong publication name');
+    if (!entry.includes('<news:language>en</news:language>')) errors.push('news-sitemap.xml: an entry has the wrong language');
+    if (!/<news:title>[^<]+<\/news:title>/.test(entry)) errors.push('news-sitemap.xml: an entry has no title');
+  }
+  const cutoff = Date.now() - 49 * 3600 * 1000;
+  for (const m of news.matchAll(/<news:publication_date>([^<]+)<\/news:publication_date>/g)) {
+    if (new Date(m[1]).getTime() < cutoff) errors.push(`news-sitemap.xml: ${m[1]} is outside the 48-hour window`);
+  }
+  for (const m of news.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    if (!m[1].startsWith(`${site}/article/`)) { errors.push(`news-sitemap.xml: ${m[1]} is not an article URL`); continue; }
+    const slug = m[1].slice(`${site}/article/`.length);
+    if (!published.some((article) => article.slug === slug)) errors.push(`news-sitemap.xml: ${slug} is not a published article`);
+  }
+}
+if (!/^Sitemap: \S+\/news-sitemap\.xml$/m.test(robots)) errors.push('robots.txt: news-sitemap.xml must be declared');
 
 // The Nuvellum Brief: the front-page form asks for explicit consent and posts to /api/brief; the unsubscribe
 // page ships, is never indexed and is not listed.
