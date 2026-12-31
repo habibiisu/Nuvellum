@@ -1,0 +1,82 @@
+{
+  "slug": "jockey-billy-loughnane-secures-record-breaking-five-timer-at-lingfield",
+  "url": "https://www.nuvellum.news/article/jockey-billy-loughnane-secures-record-breaking-five-timer-at-lingfield",
+  "title": "Jockey Billy Loughnane secures record-breaking five-timer at Lingfield",
+  "risk": "low",
+  "firstSeenAt": "2026-12-31T22:07:12.913Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T22:07:12.913Z",
+      "remoteId": "284",
+      "remoteUrl": "https://t.me/nuvellum/284",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-31T22:07:12.913Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T22:07:12.913Z",
+      "remoteId": "6b36d21457624d7ef76c7383",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2026-12-31T22:07:12.913Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-31T22:07:12.913Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2026-12-31T22:07:12.913Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T22:07:12.913Z",
+      "remoteId": "18092612084715788",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2026-12-31T22:07:12.913Z"
+    },
+    "threads": {
+      "containerId": "17962124967321818",
+      "containerCreatedAt": "2026-12-31T22:07:38.326Z",
+      "kind": "card",
+      "updatedAt": "2026-12-31T22:07:12.913Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2026-12-31T22:07:12.913Z",
+      "remoteId": "17946922959386696",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-31T22:07:12.913Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2026-12-31T22:07:12.913Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2026-12-31T22:07:12.913Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
