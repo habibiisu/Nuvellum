@@ -1,0 +1,84 @@
+{
+  "slug": "bengals-claim-afc-north-title-with-overtime-win-against-ravens",
+  "url": "https://www.nuvellum.news/article/bengals-claim-afc-north-title-with-overtime-win-against-ravens",
+  "title": "Bengals claim AFC North title with overtime win against Ravens",
+  "risk": "low",
+  "firstSeenAt": "2027-01-01T11:45:12.368Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-01T11:45:12.368Z",
+      "remoteId": "286",
+      "remoteUrl": "https://t.me/nuvellum/286",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2027-01-01T11:45:12.368Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-01T11:45:12.368Z",
+      "remoteId": "6b3791cc57624d7ef7b51959",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2027-01-01T11:45:12.368Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2027-01-01T11:45:12.368Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2027-01-01T11:45:12.368Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-01T11:45:12.368Z",
+      "remoteId": "18007819004796737",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2027-01-01T11:45:12.368Z"
+    },
+    "threads": {
+      "containerId": "17962229670321818",
+      "containerCreatedAt": "2027-01-01T11:45:41.366Z",
+      "kind": "card",
+      "updatedAt": "2027-01-01T11:45:12.368Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-01T11:45:12.368Z",
+      "remoteId": "17930575371448570",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2027-01-01T11:45:12.368Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2027-01-01T11:45:12.368Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2027-01-01T11:45:12.368Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
