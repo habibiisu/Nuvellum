@@ -1,0 +1,84 @@
+{
+  "slug": "subhrajit-mitra-to-direct-two-part-biopic-on-19th-century-mystic-sri-ramakrishna",
+  "url": "https://www.nuvellum.news/article/subhrajit-mitra-to-direct-two-part-biopic-on-19th-century-mystic-sri-ramakrishna",
+  "title": "Subhrajit Mitra to direct two-part biopic on 19th-century mystic Sri Ramakrishna",
+  "risk": "low",
+  "firstSeenAt": "2027-01-01T03:08:36.788Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-01T03:08:36.788Z",
+      "remoteId": "285",
+      "remoteUrl": "https://t.me/nuvellum/285",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2027-01-01T03:08:36.788Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-01T03:08:36.788Z",
+      "remoteId": "6b3718b84ded4d9c91bba853",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2027-01-01T03:08:36.788Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2027-01-01T03:08:36.788Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2027-01-01T03:08:36.788Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-01T03:08:36.788Z",
+      "remoteId": "17920467342663709",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2027-01-01T03:08:36.788Z"
+    },
+    "threads": {
+      "containerId": "17962160331321818",
+      "containerCreatedAt": "2027-01-01T03:09:00.281Z",
+      "kind": "card",
+      "updatedAt": "2027-01-01T03:08:36.788Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-01T03:08:36.788Z",
+      "remoteId": "17924953938497982",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2027-01-01T03:08:36.788Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2027-01-01T03:08:36.788Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2027-01-01T03:08:36.788Z",
+    "variant": "culture",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
