@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/luke-littler-weighs-up-premier-league-darts-future.jpg"
+imageAlt: "BetMGM Premier League Darts 2025, night 9 of the preliminary round in the Uber Arena Berlin: Luke Littler"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: BetMGM Premier League Darts 2025, night 9 of the preliminary round in the Uber Arena Berlin: Luke Littler. Image of Luke Littler, not of the events reported."
+imageCredit: "Original: Sandro Halank, Wikimedia Commons ; Derivative work: Nagae Iku"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:2025-04-03_Premier_League_Darts_Berlin_2025_by_Sandro_Halank%E2%80%93122_(cropped).jpg"
+imageFocus: "50% 40%"
 ---
 
 ## Premier league participation under review
