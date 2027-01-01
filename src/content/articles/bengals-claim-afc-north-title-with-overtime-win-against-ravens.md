@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/bengals-claim-afc-north-title-with-overtime-win-against-ravens.png"
+imageAlt: "Map showing the divisions in which each county team participated during the 2024 National Football League"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Map showing the divisions in which each county team participated during the 2024 National Football League. Image of National Football League, not of the events reported."
+imageCredit: "Lollistop"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:National_Football_League_2024_map.png"
+imageFocus: "50% 40%"
 ---
 
 The Cincinnati Bengals secured the AFC North title on New Year's Eve after defeating the Baltimore Ravens 37-30 in an overtime thriller at Paycor Stadium. The victory moves Cincinnati to an 11-5 record and sends the franchise to the NFL playoffs for the first time since 2022.
