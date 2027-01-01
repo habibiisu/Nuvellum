@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/fortnite-adds-lord-of-the-rings-elements-for-new-year-s-event.jpg"
+imageAlt: "Fortnite Social Header"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Fortnite Social Header. Image of Fortnite, not of the events reported."
+imageCredit: "Unknown author Unknown author"
+imageLicense: "Public domain"
+imageLicenseUrl: "https://commons.wikimedia.org/wiki/File:Fortnite_Social_Header.jpg"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Fortnite_Social_Header.jpg"
 ---
 
 Epic Games has introduced elements from *The Lord of the Rings* into *Fortnite Infinite Season 1* as part of a New Year's celebration. The crossover brings iconic elements from the fantasy franchise into the battle royale game, including a special live event featuring the Eye of Sauron and the ability to acquire The One Ring.
