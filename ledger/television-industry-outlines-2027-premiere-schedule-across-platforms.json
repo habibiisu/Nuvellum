@@ -1,0 +1,82 @@
+{
+  "slug": "television-industry-outlines-2027-premiere-schedule-across-platforms",
+  "url": "https://www.nuvellum.news/article/television-industry-outlines-2027-premiere-schedule-across-platforms",
+  "title": "Television industry outlines 2027 premiere schedule across platforms",
+  "risk": "low",
+  "firstSeenAt": "2027-01-01T20:23:27.628Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-01T20:23:27.628Z",
+      "remoteId": "287",
+      "remoteUrl": "https://t.me/nuvellum/287",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2027-01-01T20:23:27.628Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-01T20:23:27.628Z",
+      "remoteId": "6b380b42bb0f54f22da1821b",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2027-01-01T20:23:27.628Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2027-01-01T20:23:27.628Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2027-01-01T20:23:27.628Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-01T20:23:27.628Z",
+      "remoteId": "18111812957198959",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2027-01-01T20:23:27.628Z"
+    },
+    "threads": {
+      "containerId": "17962287135321818",
+      "containerCreatedAt": "2027-01-01T20:23:51.577Z",
+      "kind": "card",
+      "updatedAt": "2027-01-01T20:23:27.628Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-01T20:23:27.628Z",
+      "remoteId": "18014830715782864",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2027-01-01T20:23:27.628Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2027-01-01T20:23:27.628Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2027-01-01T20:23:27.628Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  }
+}
