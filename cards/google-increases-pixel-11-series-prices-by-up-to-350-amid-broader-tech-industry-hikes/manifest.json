@@ -1,0 +1,120 @@
+{
+  "version": 2,
+  "slug": "google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes",
+  "url": "https://nuvellum.vercel.app/article/google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes",
+  "title": "Google increases Pixel 11 series prices by up to $350 amid broader tech industry hikes",
+  "section": "Technology",
+  "variant": "standard",
+  "media": {
+    "mode": "photo",
+    "label": "FILE PHOTO",
+    "credit": "Photo: Kowloonese at English Wikipedia / Public domain",
+    "usedBy": [
+      "square",
+      "landscape",
+      "portrait",
+      "story"
+    ]
+  },
+  "quote": {
+    "skipped": "disabled"
+  },
+  "assets": [
+    {
+      "format": "square",
+      "width": 1080,
+      "height": 1080,
+      "variant": "standard",
+      "image": "photo",
+      "headline": {
+        "size": 60,
+        "lines": 3,
+        "layout": "normal",
+        "clipped": false
+      },
+      "imageHeight": 497,
+      "path": "engines/out/social-cards/google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes/square.svg",
+      "use": "feed (X, Facebook, LinkedIn, Threads, Telegram)",
+      "safeZone": {
+        "x": 72,
+        "y": 36,
+        "width": 936,
+        "height": 1008
+      }
+    },
+    {
+      "format": "landscape",
+      "width": 1200,
+      "height": 630,
+      "variant": "standard",
+      "image": "photo",
+      "headline": {
+        "size": 48,
+        "lines": 4,
+        "layout": "normal",
+        "clipped": false
+      },
+      "path": "engines/out/social-cards/google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes/landscape.svg",
+      "use": "link card / og:image, Telegram, X summary_large_image",
+      "safeZone": {
+        "x": 60,
+        "y": 30,
+        "width": 1080,
+        "height": 570
+      }
+    },
+    {
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "variant": "standard",
+      "image": "photo",
+      "dek": null,
+      "headline": {
+        "size": 70,
+        "lines": 4,
+        "layout": "normal",
+        "clipped": false
+      },
+      "imageHeight": 648,
+      "path": "engines/out/social-cards/google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes/portrait.svg",
+      "use": "Instagram / Facebook feed",
+      "safeZone": {
+        "x": 72,
+        "y": 36,
+        "width": 936,
+        "height": 1278
+      }
+    },
+    {
+      "format": "story",
+      "width": 1080,
+      "height": 1920,
+      "variant": "standard",
+      "image": "photo",
+      "dek": null,
+      "headline": {
+        "size": 84,
+        "lines": 4,
+        "layout": "normal",
+        "clipped": false
+      },
+      "imageHeight": 567,
+      "path": "engines/out/social-cards/google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes/story.svg",
+      "use": "Instagram/Facebook Story, Reel/Short cover, TikTok cover",
+      "safeZone": {
+        "x": 80,
+        "y": 250,
+        "width": 920,
+        "height": 1350
+      }
+    }
+  ],
+  "clipped": false,
+  "sourceMode": "photo",
+  "square": "engines/out/social-cards/google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes/square.svg",
+  "portrait": "engines/out/social-cards/google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes/portrait.svg",
+  "landscape": "engines/out/social-cards/google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes/landscape.svg",
+  "story": "engines/out/social-cards/google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes/story.svg",
+  "rasterNeededForLivePosting": true
+}
