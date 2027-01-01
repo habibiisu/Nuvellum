@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/subhrajit-mitra-to-direct-two-part-biopic-on-19th-century-mystic-sri-ramakrishna.jpg"
+imageAlt: "Subhrajit Mitra - National Film Award Winning Director"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Subhrajit Mitra - National Film Award Winning Director. Image of Subhrajit Mitra, not of the events reported."
+imageCredit: "Subhrajit Mitra"
+imageLicense: "CC BY 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Subhrajit_Mitra.jpg"
+imageFocus: "50% 40%"
 ---
 
 ## New two-part cinematic project announced
