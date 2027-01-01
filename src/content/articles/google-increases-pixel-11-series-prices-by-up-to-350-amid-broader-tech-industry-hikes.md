@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes.jpg"
+imageAlt: "GoogleStreetViewCar Subaru Impreza at Google Campus"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: GoogleStreetViewCar Subaru Impreza at Google Campus. Image of Google, not of the events reported."
+imageCredit: "Kowloonese at English Wikipedia"
+imageLicense: "Public domain"
+imageLicenseUrl: "https://commons.wikimedia.org/wiki/File:GoogleStreetViewCar_Subaru_Impreza_at_Google_Campus.JPG"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:GoogleStreetViewCar_Subaru_Impreza_at_Google_Campus.JPG"
 ---
 
 ## Pixel 11 lineup sees widespread price increases
