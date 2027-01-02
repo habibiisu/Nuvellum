@@ -17,6 +17,15 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/blockbusters-drive-2026-u-k-and-ireland-box-office-to-1-78-billion.jpg"
+imageAlt: "Samuel Ireland Barnard's Inn B1977.14.9490 Yale Center for British Art"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Samuel Ireland Barnard's Inn B1977.14.9490 Yale Center for British Art. Image of Samuel Ireland, not of the events reported."
+imageCredit: "Samuel Ireland"
+imageLicense: "CC0"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Samuel_Ireland_-_Barnard%27s_Inn_-_B1977.14.9490_-_Yale_Center_for_British_Art.jpg"
 ---
 
 The box office across the United Kingdom and Ireland reached £1.33 billion ($1.78 billion) in 2026, fueled by major titles such as “Spider-Man: Brand New Day,” “The Odyssey,” and “Avengers: Doomsday.” Data from Rentrak shows the annual total rose 24% compared to the previous year, marking the territory's fourth-highest annual figure in sterling terms and its best performance since 2019. 
