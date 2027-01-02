@@ -18,6 +18,15 @@ risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
 humanReview: "names a minor or a person under 18"
+image: "/uploads/articles/greg-chappell-urges-india-to-select-15-year-old-sooryavanshi-for-test-series-against-austr.jpg"
+imageAlt: "The Indian national cricket team warm up before the match. 4 Test series vs Australia at Adelaide Oval"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: The Indian national cricket team warm up before the match. 4 Test series vs Australia at Adelaide Oval"
+imageCredit: "Riana"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Indian_cricket_team_warmup.jpg"
 ---
 
 Former Australia captain Greg Chappell has suggested that 15-year-old batting talent Vaibhav Sooryavanshi should be selected for India's upcoming Test series against Australia.
