@@ -17,6 +17,16 @@ origin: "automation"
 risk: "low"
 editorialReview: "passed"
 reviewedBy: ""
+image: "/uploads/articles/how-a-rain-bug-shaped-combat-in-indie-hit-mewgenics.jpg"
+imageAlt: "Edmund McMillen at Game Developers Conference in March, 2010"
+imageProvider: "wikimedia"
+imageKind: "photo"
+imageCaption: "File photo: Edmund McMillen at Game Developers Conference in March, 2010. Image of Edmund McMillen, not of the events reported."
+imageCredit: "Edmund_McMillen_-_Game_Developers_Conference_2010_-_Day_2.jpg : https://www.flickr.com/photos/officialgdc/ derivative work: KiD 38 ( talk )"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0"
+imageSourcePage: "https://commons.wikimedia.org/wiki/File:Edmund_McMillen_-_Game_Developers_Conference_2010_-_Day_2_cropped.jpg"
+imageFocus: "50% 40%"
 ---
 
 ## The rain bug that changed a boss fight
