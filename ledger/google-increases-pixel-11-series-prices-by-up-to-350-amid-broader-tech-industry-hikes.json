@@ -1,0 +1,84 @@
+{
+  "slug": "google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes",
+  "url": "https://www.nuvellum.news/article/google-increases-pixel-11-series-prices-by-up-to-350-amid-broader-tech-industry-hikes",
+  "title": "Google increases Pixel 11 series prices by up to $350 amid broader tech industry hikes",
+  "risk": "low",
+  "firstSeenAt": "2027-01-02T01:33:24.544Z",
+  "platforms": {
+    "telegram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-02T01:33:24.544Z",
+      "remoteId": "288",
+      "remoteUrl": "https://t.me/nuvellum/288",
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2027-01-02T01:33:24.544Z"
+    },
+    "facebook": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-02T01:33:24.544Z",
+      "remoteId": "6b3853ea85d68a419c856e40",
+      "remoteUrl": null,
+      "kind": "buffer-link",
+      "reason": null,
+      "updatedAt": "2027-01-02T01:33:24.544Z"
+    },
+    "linkedin": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2027-01-02T01:33:24.544Z"
+    },
+    "x": {
+      "status": "skipped",
+      "reason": "not configured",
+      "updatedAt": "2027-01-02T01:33:24.544Z"
+    },
+    "instagram": {
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-02T01:33:24.544Z",
+      "remoteId": "18129360970952139",
+      "remoteUrl": null,
+      "kind": "card",
+      "reason": null,
+      "updatedAt": "2027-01-02T01:33:24.544Z"
+    },
+    "threads": {
+      "containerId": "17962307352321818",
+      "containerCreatedAt": "2027-01-02T01:33:57.809Z",
+      "kind": "card",
+      "updatedAt": "2027-01-02T01:33:24.544Z",
+      "status": "sent",
+      "attempts": 1,
+      "sentAt": "2027-01-02T01:33:24.544Z",
+      "remoteId": "18067260944538839",
+      "remoteUrl": null,
+      "reason": null
+    },
+    "youtube": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2027-01-02T01:33:24.544Z"
+    },
+    "tiktok": {
+      "status": "skipped",
+      "reason": "video platform: Shorts are distributed by the Shorts autopilot",
+      "updatedAt": "2027-01-02T01:33:24.544Z"
+    }
+  },
+  "cards": {
+    "status": "rendered",
+    "at": "2027-01-02T01:33:24.544Z",
+    "variant": "standard",
+    "formats": [
+      "square",
+      "landscape",
+      "portrait",
+      "story",
+      "quote-square",
+      "quote-portrait"
+    ]
+  }
+}
